@@ -93,7 +93,7 @@ class BioThemes
         return ($value !== '' && preg_match('~^https?://[^\s\'"()<>]+$~', $value) === 1) ? $value : null;
     }
 
-    /** The 12 premium prebuilt templates. */
+    /** Prebuilt templates. */
     public static function templates(): array
     {
         $g = fn ($a, $b, $angle = 160) => ['type' => 'gradient', 'gradStart' => $a, 'gradStop' => $b, 'gradAngle' => $angle];
@@ -113,6 +113,12 @@ class BioThemes
             ['key' => 'cream', 'name' => 'Editorial', 'headerLayout' => 'row', 'font' => 'lora', 'textColor' => '#44403c', 'bg' => $c('#f4f1ea'), 'button' => ['color' => '#c2410c', 'textColor' => '#ffffff', 'style' => 'fill', 'shape' => 'rounded', 'shadow' => 'none', 'frosted' => false]],
             ['key' => 'slate', 'name' => 'Corporate', 'headerLayout' => 'row', 'font' => 'dm', 'textColor' => '#0f172a', 'bg' => $c('#f8fafc'), 'button' => ['color' => '#2563eb', 'textColor' => '#ffffff', 'style' => 'fill', 'shape' => 'rounded', 'shadow' => 'sm', 'frosted' => false]],
             ['key' => 'bubblegum', 'name' => 'Bubblegum', 'headerLayout' => 'classic', 'font' => 'poppins', 'textColor' => '#ffffff', 'bg' => $g('#f472b6', '#a78bfa'), 'button' => ['color' => '#ffffff', 'textColor' => '#9333ea', 'style' => 'soft', 'shape' => 'pill', 'shadow' => 'sm', 'frosted' => false]],
+            ['key' => 'sand', 'name' => 'Sand', 'headerLayout' => 'row', 'font' => 'dm', 'textColor' => '#422006', 'bg' => $g('#fef3c7', '#fed7aa', 135), 'button' => ['color' => '#9a3412', 'textColor' => '#ffffff', 'style' => 'fill', 'shape' => 'rounded', 'shadow' => 'sm', 'frosted' => false]],
+            ['key' => 'lavender', 'name' => 'Lavender', 'headerLayout' => 'classic', 'font' => 'poppins', 'textColor' => '#3b0764', 'bg' => $c('#faf5ff'), 'button' => ['color' => '#9333ea', 'textColor' => '#ffffff', 'style' => 'soft', 'shape' => 'pill', 'shadow' => 'sm', 'frosted' => false]],
+            ['key' => 'forest', 'name' => 'Forest', 'headerLayout' => 'banner', 'font' => 'lora', 'textColor' => '#ecfdf5', 'bg' => $g('#14532d', '#052e16', 145), 'button' => ['color' => '#d1fae5', 'textColor' => '#14532d', 'style' => 'soft', 'shape' => 'rounded', 'shadow' => 'none', 'frosted' => true]],
+            ['key' => 'creator', 'name' => 'Creator', 'headerLayout' => 'classic', 'font' => 'space', 'textColor' => '#172554', 'bg' => $g('#dbeafe', '#fce7f3', 125), 'button' => ['color' => '#4f46e5', 'textColor' => '#ffffff', 'style' => 'fill', 'shape' => 'pill', 'shadow' => 'lg', 'frosted' => false]],
+            ['key' => 'luxury', 'name' => 'Luxury', 'headerLayout' => 'row', 'font' => 'lora', 'textColor' => '#fef3c7', 'bg' => $c('#1c1917'), 'button' => ['color' => '#d6b36a', 'textColor' => '#1c1917', 'style' => 'fill', 'shape' => 'square', 'shadow' => 'none', 'frosted' => false]],
+            ['key' => 'cloud', 'name' => 'Cloud', 'headerLayout' => 'classic', 'font' => 'dm', 'textColor' => '#334155', 'bg' => $c('#f1f5f9'), 'button' => ['color' => '#ffffff', 'textColor' => '#334155', 'style' => 'soft', 'shape' => 'rounded', 'shadow' => 'lg', 'frosted' => false]],
         ];
     }
 }

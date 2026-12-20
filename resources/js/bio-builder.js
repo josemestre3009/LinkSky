@@ -63,6 +63,14 @@ function init(root) {
         $$('[data-tab-btn]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         $$('[data-tab]').forEach((p) => p.classList.toggle('hidden', p.dataset.tab !== tab));
     }));
+    $$('[data-design-select]').forEach((btn) => btn.addEventListener('click', () => {
+        const id = btn.dataset.designSelect;
+        const select = document.getElementById(id);
+        if (!select) return;
+        select.value = btn.dataset.value;
+        $$(`[data-design-select="${id}"]`).forEach((item) => item.setAttribute('aria-pressed', item === btn ? 'true' : 'false'));
+        sync();
+    }));
 
     // ---- design / settings gather ---------------------------------------
     const activeAttr = (sel, attr) => ($(`[${sel}][aria-pressed="true"]`)?.getAttribute(attr)) || null;
@@ -121,6 +129,7 @@ function init(root) {
         if (b.style) $('#bio-btn-style').value = b.style;
         if (b.shape) $('#bio-btn-shape').value = b.shape;
         if (b.shadow) $('#bio-btn-shadow').value = b.shadow;
+        ['bio-btn-style', 'bio-btn-shape', 'bio-btn-shadow'].forEach((id) => $$(`[data-design-select="${id}"]`).forEach((item) => item.setAttribute('aria-pressed', item.dataset.value === document.getElementById(id).value ? 'true' : 'false')));
         $('#bio-btn-frosted').checked = !!b.frosted;
         sync();
     }
