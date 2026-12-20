@@ -4,6 +4,7 @@ use App\Http\Middleware\DemoGuard;
 use App\Http\Middleware\EnsureInstalled;
 use App\Http\Middleware\EnsureNotInstalled;
 use App\Http\Middleware\EnsurePlanFeature;
+use App\Http\Middleware\EnforcePlanAccess;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
@@ -39,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Site-wide gate: registration toggle + maintenance mode (admin-controlled).
         $middleware->appendToGroup('web', SiteGate::class);
+        $middleware->appendToGroup('web', EnforcePlanAccess::class);
 
         // Demo mode: block destructive/config-changing writes (no-op on real installs).
         $middleware->appendToGroup('web', DemoGuard::class);

@@ -22,6 +22,12 @@ class PlanController extends Controller
 
     /** Plan feature flags: key => human label. */
     public const FEATURES = [
+        'links' => 'Links',
+        'campaigns' => 'Campaigns',
+        'analytics' => 'Analytics',
+        'qr_codes' => 'QR codes',
+        'bio_pages' => 'Bio pages',
+        'support' => 'Support tickets',
         'custom_domains' => 'Custom domains',
         'retargeting' => 'Retargeting pixels',
         'api' => 'API access',

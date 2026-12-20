@@ -50,6 +50,10 @@ class PlanGate
     /** Is a feature flag enabled on the user's plan? */
     public function allows(User $user, string $feature): bool
     {
+        if ($user->isAdmin()) {
+            return true;
+        }
+
         return (bool) $user->currentPlan()?->allows($feature);
     }
 

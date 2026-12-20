@@ -49,63 +49,63 @@
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 9-9 9 9"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg>
                         {{ __('Dashboard') }}
                     </a>
-                    <a href="{{ route('links.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('links.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('links.*')])>
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'links'))<a href="{{ route('links.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('links.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('links.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757"/><path d="M10.81 15.312a4.5 4.5 0 0 1-1.242-7.244l4.5-4.5a4.5 4.5 0 0 1 6.364 6.364l-1.757 1.757"/></svg>
                         {{ __('Links') }}
-                    </a>
-                    <a href="{{ route('campaigns.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('campaigns.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('campaigns.*')])>
+                    </a>@endif
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'campaigns'))<a href="{{ route('campaigns.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('campaigns.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('campaigns.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                         {{ __('Campaigns') }}
-                    </a>
-                    <a href="{{ route('analytics.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('analytics.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('analytics.*')])>
+                    </a>@endif
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'analytics'))<a href="{{ route('analytics.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('analytics.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('analytics.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg>
                         {{ __('Analytics') }}
-                    </a>
-                    <a href="{{ route('qr.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('qr.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('qr.*')])>
+                    </a>@endif
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'qr_codes'))<a href="{{ route('qr.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('qr.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('qr.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h.01M20 14v.01M14 20h6v-6"/></svg>
                         {{ __('QR Codes') }}
-                    </a>
-                    <a href="{{ route('pixels.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('pixels.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('pixels.*')])>
+                    </a>@endif
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'retargeting'))<a href="{{ route('pixels.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('pixels.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('pixels.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
                         {{ __('Pixels') }}
-                    </a>
-                    <a href="{{ route('bio.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('bio.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('bio.*')])>
+                    </a>@endif
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'bio_pages'))<a href="{{ route('bio.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('bio.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('bio.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 17.5a3.5 3.5 0 0 1 7 0M15 9h3M15 13h3"/></svg>
                         {{ __('Bio Pages') }}
-                    </a>
+                    </a>@endif
                 </div>
             </div>
             <div>
                 <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{{ __('Account') }}</p>
                 <div class="space-y-1">
-                    <a href="{{ route('domains.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('domains.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('domains.*')])>
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'custom_domains'))<a href="{{ route('domains.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('domains.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('domains.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
                         {{ __('Custom domains') }}
-                    </a>
+                    </a>@endif
                     <a href="{{ route('billing.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('billing.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('billing.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
                         {{ __('Billing') }}
                     </a>
-                    <a href="{{ route('monetization.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('monetization.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('monetization.*')])>
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'ad_free'))<a href="{{ route('monetization.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('monetization.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('monetization.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                         {{ __('Monetization') }}
-                    </a>
+                    </a>@endif
                     @if (\App\Models\Setting::get('affiliate_enabled', '0') === '1')
                         <a href="{{ route('affiliate.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('affiliate.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('affiliate.*')])>
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg>
                             {{ __('Affiliate') }}
                         </a>
                     @endif
-                    <a href="{{ route('developer.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('developer.*')||$is('tokens.*')||$is('webhooks.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!($is('developer.*')||$is('tokens.*')||$is('webhooks.*'))])>
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'api'))<a href="{{ route('developer.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('developer.*')||$is('tokens.*')||$is('webhooks.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!($is('developer.*')||$is('tokens.*')||$is('webhooks.*'))])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
                         {{ __('Developer') }}
-                    </a>
+                    </a>@endif
                     @php $answeredTickets = auth()->user()?->tickets()->where('status', 'answered')->count() ?? 0; @endphp
-                    <a href="{{ route('support.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('support.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('support.*')])>
+                    @if (app(\App\Services\Billing\PlanGate::class)->allows(auth()->user(), 'support'))<a href="{{ route('support.index') }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is('support.*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is('support.*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                         {{ __('Support') }}
                         @if ($answeredTickets)<span class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-semibold text-white">{{ $answeredTickets }}</span>@endif
-                    </a>
+                    </a>@endif
                 </div>
             </div>
         </nav>
