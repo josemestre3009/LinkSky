@@ -33,19 +33,19 @@
         <div class="lf-card p-6">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <h3 class="text-sm font-semibold text-slate-900">Sign in with {{ $meta['label'] }}</h3>
-                    <p class="mt-1 text-xs text-slate-400">Let users register and sign in with their {{ $meta['label'] }} account. When off, the button disappears and the OAuth routes 404.</p>
+                    <h3 class="text-sm font-semibold text-slate-900">{{ __('Sign in with :provider', ['provider' => $meta['label']]) }}</h3>
+                    <p class="mt-1 text-xs text-slate-400">{{ __('Let users register and sign in with their :provider account. When disabled, its button and OAuth routes are unavailable.', ['provider' => $meta['label']]) }}</p>
                 </div>
                 <label class="inline-flex shrink-0 cursor-pointer items-center gap-2 text-sm font-medium text-slate-600">
                     <input type="checkbox" name="{{ $key }}_login_enabled" value="1" @checked(($s[$key.'_login_enabled'] ?? '0') === '1')
                            class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500/30">
-                    Enable
+                    {{ __('Enable') }}
                 </label>
             </div>
 
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
-                    <label class="lf-label" for="{{ $key }}_client_id">Client ID</label>
+                    <label class="lf-label" for="{{ $key }}_client_id">{{ __('Client ID') }}</label>
                     <input id="{{ $key }}_client_id" name="{{ $key }}_client_id" value="{{ old($key.'_client_id', $s[$key.'_client_id'] ?? '') }}" class="lf-input" placeholder="{{ $p['idPlaceholder'] }}">
                 </div>
                 <div>
@@ -54,17 +54,17 @@
             </div>
 
             <div class="mt-4">
-                <p class="lf-label">Authorized redirect URI</p>
+                <p class="lf-label">{{ __('Authorized redirect URI') }}</p>
                 <code class="block rounded-md bg-slate-50 px-3 py-2 font-mono text-xs break-all text-slate-600">{{ route('auth.'.$key.'.callback') }}</code>
             </div>
 
-            <p class="mt-3 text-xs text-slate-400">{{ $p['hint'] }} Get credentials at
+            <p class="mt-3 text-xs text-slate-400">{{ __($p['hint']) }} {{ __('Get credentials at') }}
                 <a href="{{ $p['console'] }}" target="_blank" rel="noopener" class="font-medium text-brand-600 hover:text-brand-700">{{ $p['consoleLabel'] }}</a>.
             </p>
         </div>
     @endforeach
 
     <div class="flex justify-end">
-        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">Save social login</button>
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ __('Save social login') }}</button>
     </div>
 </form>
