@@ -1,6 +1,6 @@
-<x-admin-layout title="Translate {{ $name }}">
+<x-admin-layout :title="__('Translate :name', ['name' => $name])">
     <x-slot:header>
-        <a href="{{ route('admin.languages') }}" class="text-slate-400 transition hover:text-slate-600">Languages</a>
+        <a href="{{ route('admin.languages') }}" class="text-slate-400 transition hover:text-slate-600">{{ __('Languages') }}</a>
         <span class="text-slate-300">/</span> {{ $name }}
     </x-slot:header>
 
@@ -14,7 +14,7 @@
             <div class="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
                 <div class="relative flex-1 sm:max-w-xs">
                     <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="search" id="lf-tr-search" placeholder="Filter strings" autocomplete="off"
+                    <input type="search" id="lf-tr-search" placeholder="{{ __('Filter strings') }}" autocomplete="off"
                            class="lf-input h-10 w-full pl-9 text-sm">
                 </div>
                 <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
@@ -27,8 +27,8 @@
 
         @if (count($source) === 0)
             <div class="lf-card p-6 text-sm text-slate-500">
-                No translatable strings were found. Use <span class="font-medium text-slate-700">Rescan strings</span> on the
-                <a href="{{ route('admin.languages') }}" class="text-brand-600 hover:underline">Languages</a> page first.
+                No translatable strings were found. Use <span class="font-medium text-slate-700">{{ __('Rescan strings') }}</span> on the
+                <a href="{{ route('admin.languages') }}" class="text-brand-600 hover:underline">{{ __('Languages') }}</a> page first.
             </div>
         @else
             <form method="POST" action="{{ route('admin.languages.update', $code) }}">
@@ -52,8 +52,8 @@
                 </div>
 
                 <div class="sticky bottom-0 z-10 mt-4 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/90 px-5 py-3 backdrop-blur">
-                    <p class="text-xs text-slate-500">Blank fields fall back to English.</p>
-                    <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">Save translations</button>
+                    <p class="text-xs text-slate-500">{{ __('Blank fields fall back to English.') }}</p>
+                    <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">{{ __('Save translations') }}</button>
                 </div>
             </form>
         @endif
@@ -66,7 +66,7 @@
             </summary>
             <div class="border-t border-slate-100 px-6 py-5">
                 <p class="mb-3 text-sm text-slate-500">
-                    Paste a JSON object of <span class="font-mono text-xs">"English string": "translation"</span> pairs.
+                    Paste a JSON object of <span class="font-mono text-xs">{{ __('"English string": "translation"') }}</span> pairs.
                     Matching keys are merged in; unknown keys and blanks are ignored. Existing translations are kept unless overwritten.
                 </p>
                 <form method="POST" action="{{ route('admin.languages.import', $code) }}">
@@ -75,8 +75,8 @@
                               class="lf-input w-full font-mono text-xs"></textarea>
                     @error('json')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                     <div class="mt-3 flex items-center gap-3">
-                        <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700">Import</button>
-                        <a href="{{ route('admin.languages.export', 'en') }}" class="text-sm text-brand-600 hover:underline">Download English template</a>
+                        <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700">{{ __('Import') }}</button>
+                        <a href="{{ route('admin.languages.export', 'en') }}" class="text-sm text-brand-600 hover:underline">{{ __('Download English template') }}</a>
                     </div>
                 </form>
             </div>
