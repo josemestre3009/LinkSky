@@ -34,6 +34,7 @@
                 <dl class="mt-4 space-y-1.5 text-sm text-slate-600">
                     @foreach (\App\Http\Controllers\Admin\PlanController::LIMITS as $key => $label)
                         @php $v = $plan->limit($key); @endphp
+                        @continue($v !== null && (int) $v === 0)
                         <div class="flex items-center justify-between">
                             <dt class="text-slate-500">{{ $label }}</dt>
                             <dd class="font-medium text-slate-800">{{ $v === null ? 'Unlimited' : number_format((int) $v) }}</dd>
@@ -50,7 +51,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <span class="text-xs text-slate-400">{{ number_format($plan->users_count) }} {{ \Illuminate\Support\Str::plural('user', $plan->users_count) }}</span>
+                    <span class="text-xs text-slate-400">@if ($plan->users_count > 0){{ number_format($plan->users_count) }} {{ \Illuminate\Support\Str::plural('user', $plan->users_count) }}@endif</span>
                     <div class="flex items-center gap-1.5">
                         <a href="{{ route('admin.plans.edit', $plan) }}" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50">Edit</a>
                         @if ($plan->slug !== 'free')
