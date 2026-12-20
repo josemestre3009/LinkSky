@@ -28,16 +28,18 @@ class SaaSTest extends TestCase
         $this->seed();
     }
 
-    public function test_subscribing_changes_plan_via_offline_gateway(): void
+    public function test_offline_plan_request_opens_whatsapp_without_changing_plan(): void
     {
         $user = User::factory()->create();
         $pro = Plan::where('slug', 'pro')->first();
 
-        $this->actingAs($user)->post(route('billing.subscribe', $pro))->assertRedirect(route('billing.index'));
+        config(['linkforge.billing.contact_number' => '573206517781']);
+        $this->actingAs($user)->post(route('billing.subscribe', $pro))
+            ->assertRedirectContains('https://wa.me/573206517781');
 
-        $this->assertSame($pro->id, $user->fresh()->plan_id);
-        $this->assertDatabaseHas('subscriptions', ['user_id' => $user->id, 'plan_id' => $pro->id, 'status' => 'active', 'gateway' => 'offline']);
-        $this->assertDatabaseHas('payments', ['user_id' => $user->id, 'plan_id' => $pro->id, 'status' => 'completed']);
+        $this->assertNotSame($pro->id, $user->fresh()->plan_id);
+        $this->assertDatabaseMissing('subscriptions', ['user_id' => $user->id, 'plan_id' => $pro->id]);
+        $this->assertDatabaseMissing('payments', ['user_id' => $user->id, 'plan_id' => $pro->id]);
     }
 
     public function test_link_limit_is_enforced(): void

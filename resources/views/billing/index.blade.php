@@ -103,7 +103,7 @@
     <div class="mb-5 flex items-end justify-between">
         <div>
             <h3 class="text-lg font-semibold text-slate-900">Choose your plan</h3>
-            <p class="mt-1 text-sm text-slate-500">Upgrade, downgrade or switch any time.</p>
+            <p class="mt-1 text-sm text-slate-500">{{ $gateway === 'offline' ? 'Request a change; an administrator will activate it after confirmation.' : 'Upgrade, downgrade or switch any time.' }}</p>
         </div>
     </div>
 
@@ -173,7 +173,8 @@
                             'bg-brand-600 text-white hover:bg-brand-700' => ! $popular && $planPrice >= $curPrice,
                             'border border-slate-300 text-slate-700 hover:bg-slate-50' => ! $popular && $planPrice < $curPrice,
                         ])>
-                            @if ($planPrice == 0) Switch to Free
+                            @if ($gateway === 'offline') Request {{ $plan->name }} via WhatsApp
+                            @elseif ($planPrice == 0) Switch to Free
                             @elseif ($planPrice > $curPrice) Upgrade to {{ $plan->name }}
                             @else Switch to {{ $plan->name }} @endif
                         </button>

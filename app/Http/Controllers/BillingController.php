@@ -40,6 +40,14 @@ class BillingController extends Controller
     {
         abort_unless($plan->is_active, 404);
 
+        if ($this->billing->gateway()->key() === 'offline') {
+            $number = preg_replace('/\D+/', '', (string) config('linkforge.billing.contact_number'));
+            abort_if($number === '', 503, 'Manual billing contact is not configured.');
+            $message = "Hola, quiero solicitar el plan {$plan->name} para mi cuenta {$request->user()->email}.";
+
+            return redirect()->away('https://wa.me/'.$number.'?text='.rawurlencode($message));
+        }
+
         $url = $this->billing->gateway()->checkout($request->user(), $plan);
 
         if ($url) {

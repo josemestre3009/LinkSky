@@ -182,6 +182,7 @@ return [
     'billing' => [
         'gateway' => env('BILLING_GATEWAY', 'offline'),
         'currency' => env('BILLING_CURRENCY', 'USD'),
+        'contact_number' => env('BILLING_CONTACT_NUMBER', '573206517781'),
         'stripe' => [
             'key' => env('STRIPE_KEY'),
             'secret' => env('STRIPE_SECRET'),
