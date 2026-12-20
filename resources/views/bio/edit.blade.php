@@ -394,10 +394,13 @@
                         <div class="pointer-events-none absolute -left-[3px] top-28 h-16 w-[3px] rounded-l bg-slate-700"></div>
                         <div class="pointer-events-none absolute -left-[3px] top-48 h-24 w-[3px] rounded-l bg-slate-700"></div>
                         <div class="pointer-events-none absolute -right-[3px] top-40 h-24 w-[3px] rounded-r bg-slate-700"></div>
-                        <div class="relative aspect-[9/19.5] overflow-hidden rounded-[3rem] border-[7px] border-slate-950 bg-white shadow-[0_24px_55px_-20px_rgba(15,23,42,.55),inset_0_0_0_1px_rgba(255,255,255,.2)] ring-1 ring-slate-400">
-                            <div class="pointer-events-none absolute left-1/2 top-2 z-10 h-[25px] w-[88px] -translate-x-1/2 rounded-full bg-black shadow-sm"></div>
-                            <div class="pointer-events-none absolute inset-y-2 right-[3px] z-10 w-[3px] rounded-full bg-white/60 blur-[1px]"></div>
-                            <iframe id="bio-preview-frame" class="h-full w-full border-0 bg-white" title="Bio preview"></iframe>
+                        <div class="relative aspect-[9/19.5] rounded-[3.15rem] bg-gradient-to-br from-slate-300 via-slate-950 to-slate-400 p-[3px] shadow-[0_24px_55px_-20px_rgba(15,23,42,.55)]">
+                            <div class="relative h-full overflow-hidden rounded-[2.95rem] border-[5px] border-slate-950 bg-white ring-1 ring-inset ring-white/25">
+                                <div class="pointer-events-none absolute left-1/2 top-2 z-10 h-[25px] w-[88px] -translate-x-1/2 rounded-full bg-black shadow-[0_1px_0_rgba(255,255,255,.18),0_2px_8px_rgba(0,0,0,.35)] ring-1 ring-white/10"></div>
+                                <div class="pointer-events-none absolute inset-y-2 right-[2px] z-10 w-[3px] rounded-full bg-white/55 blur-[1px]"></div>
+                                <div class="pointer-events-none absolute inset-0 z-10 rounded-[2.6rem] ring-1 ring-inset ring-black/15"></div>
+                                <iframe id="bio-preview-frame" class="h-full w-full border-0 bg-white" title="Bio preview"></iframe>
+                            </div>
                         </div>
                     </div>
                 </div>
