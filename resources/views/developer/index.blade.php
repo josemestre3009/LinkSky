@@ -1,7 +1,7 @@
-<x-app-layout title="Developer">
+<x-app-layout :title="__('Developer')">
     <x-slot:header>{{ __('Developer') }}</x-slot:header>
 
-    <x-demo-lock>Creating API tokens and webhooks is disabled in the live demo.</x-demo-lock>
+    <x-demo-lock>{{ __('Creating API tokens and webhooks is disabled in the live demo.') }}</x-demo-lock>
 
     @if (session('status'))
         <div class="mb-5 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ session('status') }}</div>
@@ -12,7 +12,7 @@
 
     {{-- Tabs --}}
     <div class="mb-6 border-b border-slate-200">
-        <nav class="-mb-px flex gap-6" aria-label="Developer sections">
+        <nav class="-mb-px flex gap-6" aria-label="{{ __('Developer sections') }}">
             @foreach ($tabs as $key => $label)
                 <a href="{{ route('developer.index', ['tab' => $key]) }}"
                    @class([

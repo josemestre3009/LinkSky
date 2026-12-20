@@ -1,7 +1,7 @@
 <x-app-layout :title="__('Custom domains')">
     <x-slot:header>{{ __('Custom domains') }}</x-slot:header>
 
-    <x-demo-lock>Adding, verifying or removing custom domains is disabled in the live demo.</x-demo-lock>
+    <x-demo-lock>{{ __('Adding, verifying or removing custom domains is disabled in the live demo.') }}</x-demo-lock>
 
     @if (session('status'))
         <div class="mb-5 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ session('status') }}</div>
@@ -16,7 +16,7 @@
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
             </span>
             <h3 class="mt-4 text-lg font-semibold text-slate-900">{{ __('Brand your links with your own domain') }}</h3>
-            <p class="mt-1.5 max-w-sm text-sm text-slate-500">{{ __('Custom domains are available on paid plans. Upgrade to use links like') }} <span class="font-medium text-slate-700">go.yourbrand.com</span>.</p>
+            <p class="mt-1.5 max-w-sm text-sm text-slate-500">{{ __('Custom domains are available on paid plans. Upgrade to use links like') }} <span class="font-medium text-slate-700">{{ __('go.yourbrand.com') }}</span>.</p>
             <a href="{{ route('billing.index') }}" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ __('View plans') }}</a>
         </div>
     @else

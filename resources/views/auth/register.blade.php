@@ -35,7 +35,7 @@
 
         {{-- Honeypot: hidden from humans, catches bots. --}}
         <div class="hidden" aria-hidden="true">
-            <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+            <label>{{ __('Company') }} <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
         </div>
 
         @if (config('linkforge.safety.turnstile.site'))

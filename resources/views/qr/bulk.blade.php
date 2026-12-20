@@ -7,7 +7,7 @@
 
     <div class="mx-auto max-w-xl">
         <div class="lf-card p-6">
-            <p class="text-sm text-slate-500">Generate many <span class="font-medium text-slate-700">dynamic, tracked</span> QR codes at once. One row per code: <code class="text-slate-600">url, name</code> (name optional). A header row is skipped automatically.</p>
+            <p class="text-sm text-slate-500">{{ __('Generate many') }} <span class="font-medium text-slate-700">{{ __('dynamic, tracked') }}</span> {{ __('QR codes at once. One row per code:') }} <code class="text-slate-600">{{ __('url, name') }}</code> {{ __('(name optional). A header row is skipped automatically.') }}</p>
 
             <form method="POST" action="{{ route('qr.bulk.store') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
                 @csrf

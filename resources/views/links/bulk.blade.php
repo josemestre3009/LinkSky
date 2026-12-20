@@ -25,13 +25,13 @@
                 </ul>
             @endif
             @if ($summary['created'])
-                <a href="{{ route('links.index') }}" class="mt-3 ml-7 inline-block text-sm font-semibold text-brand-700 hover:underline">View your links →</a>
+                <a href="{{ route('links.index') }}" class="mt-3 ml-7 inline-block text-sm font-semibold text-brand-700 hover:underline">{{ __('View your links →') }}</a>
             @endif
         </div>
     @endif
 
     @if (! is_null($remaining))
-        <p class="mb-5 text-sm text-slate-500">Your plan allows <span class="font-semibold text-slate-700">{{ number_format($remaining) }}</span> more {{ \Illuminate\Support\Str::plural('link', $remaining) }}.</p>
+        <p class="mb-5 text-sm text-slate-500">{{ __('Your plan allows') }} <span class="font-semibold text-slate-700">{{ number_format($remaining) }}</span> more {{ \Illuminate\Support\Str::plural('link', $remaining) }}.</p>
     @endif
 
     <div class="grid gap-6 lg:grid-cols-2">
@@ -65,7 +65,7 @@
             </form>
             <details class="mt-4 text-xs text-slate-500">
                 <summary class="cursor-pointer font-medium text-slate-600 [&::-webkit-details-marker]:hidden">{{ __('Expected format') }}</summary>
-                <p class="mt-2">First row may be a header. Recognised columns: <code class="rounded bg-slate-100 px-1">long url</code>, <code class="rounded bg-slate-100 px-1">alias</code> (or Bitly <code class="rounded bg-slate-100 px-1">bitlink</code>), <code class="rounded bg-slate-100 px-1">title</code>, <code class="rounded bg-slate-100 px-1">tags</code>. With no header, columns are read in that order.</p>
+                <p class="mt-2">{{ __('First row may be a header. Recognised columns:') }} <code class="rounded bg-slate-100 px-1">{{ __('long url') }}</code>, <code class="rounded bg-slate-100 px-1">{{ __('alias') }}</code> {{ __('(or Bitly') }} <code class="rounded bg-slate-100 px-1">{{ __('bitlink') }}</code>), <code class="rounded bg-slate-100 px-1">{{ __('title') }}</code>, <code class="rounded bg-slate-100 px-1">{{ __('tags') }}</code>{{ __('. With no header, columns are read in that order.') }}</p>
                 <a class="mt-2 inline-block font-medium text-brand-600 hover:underline" download="linkforge-sample.csv"
                    href="data:text/csv;charset=utf-8,long%20url,alias,title,tags%0Ahttps://example.com/spring,spring,Spring%20landing,sale%0Ahttps://example.com/blog,,Blog%20post,content">{{ __('Download sample CSV') }}</a>
             </details>

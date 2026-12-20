@@ -171,7 +171,7 @@
                             'w-full rounded-lg px-4 py-2.5 text-sm font-semibold transition',
                             'bg-white text-brand-700 hover:bg-white/90' => $popular,
                             'bg-brand-600 text-white hover:bg-brand-700' => ! $popular && $planPrice >= $curPrice,
-                            'border border-slate-300 text-slate-700 hover:bg-slate-50' => ! $popular && $planPrice < $curPrice,
+                            'border border-slate-300 text-slate-700 hover:bg-slate-50' => {{ __('! $popular && $planPrice') }} < $curPrice,
                         ])>
                             @if ($gateway === 'offline') {{ __('Request :plan via WhatsApp', ['plan' => $plan->name]) }}
                             @elseif ($planPrice == 0) {{ __('Switch to Free') }}

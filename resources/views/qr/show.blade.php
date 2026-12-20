@@ -29,7 +29,7 @@
             </div>
 
             <div>
-                <label for="qr-size" class="lf-label">{{ __('Size') }} <span id="qr-size-val" class="font-normal text-slate-400">320px</span></label>
+                <label for="qr-size" class="lf-label">{{ __('Size') }} <span id="qr-size-val" class="font-normal text-slate-400">{{ __('320px') }}</span></label>
                 <input id="qr-size" type="range" min="160" max="640" step="20" value="320" class="w-full accent-brand-600">
             </div>
 

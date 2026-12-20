@@ -1,4 +1,4 @@
-<x-site-layout title="Help Center" metaDescription="Guides and answers for getting the most out of {{ config('linkforge.name') }}.">
+<x-site-layout title="{{ __('Help Center') }}" metaDescription="Guides and answers for getting the most out of {{ config('linkforge.name') }}.">
     {{-- Hero --}}
     <section class="border-b border-slate-200/70 bg-gradient-to-b from-brand-50/50 to-white">
         <div class="mx-auto max-w-3xl px-6 py-16 text-center">
@@ -6,7 +6,7 @@
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
                 Help Center
             </span>
-            <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">How can we help?</h1>
+            <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('How can we help?') }}</h1>
             <p class="mx-auto mt-3 max-w-xl text-slate-500">Guides and answers for getting the most out of {{ config('linkforge.name') }}.</p>
             <div class="relative mx-auto mt-7 max-w-lg">
                 <svg class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -18,8 +18,8 @@
     <div class="mx-auto max-w-6xl px-6 py-12">
         @if ($groups->isEmpty())
             <div class="rounded-2xl border border-dashed border-slate-200 px-6 py-20 text-center">
-                <h2 class="text-lg font-semibold text-slate-900">No articles yet</h2>
-                <p class="mt-1.5 text-sm text-slate-500">Check back soon.</p>
+                <h2 class="text-lg font-semibold text-slate-900">{{ __('No articles yet') }}</h2>
+                <p class="mt-1.5 text-sm text-slate-500">{{ __('Check back soon.') }}</p>
             </div>
         @else
             @php
@@ -66,12 +66,12 @@
                     </div>
                 @endforeach
             </div>
-            <p id="help-empty" class="hidden py-12 text-center text-sm text-slate-400">No articles match your search.</p>
+            <p id="help-empty" class="hidden py-12 text-center text-sm text-slate-400">{{ __('No articles match your search.') }}</p>
 
             {{-- Still need help --}}
             <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-                <h3 class="text-lg font-semibold text-slate-900">Still need a hand?</h3>
-                <p class="mx-auto mt-1.5 max-w-md text-sm text-slate-500">Can't find what you're looking for? Our team is happy to help.</p>
+                <h3 class="text-lg font-semibold text-slate-900">{{ __('Still need a hand?') }}</h3>
+                <p class="mx-auto mt-1.5 max-w-md text-sm text-slate-500">{{ __('Can\'t find what you\'re looking for? Our team is happy to help.') }}</p>
                 <a href="{{ route('support.index') }}" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     Contact support

@@ -1,5 +1,5 @@
-<x-app-layout title="Affiliate">
-    <x-slot:header>Affiliate</x-slot:header>
+<x-app-layout :title="__('Affiliate')">
+    <x-slot:header>{{ __('Affiliate') }}</x-slot:header>
 
     @if (session('status'))
         <div class="mb-5 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ session('status') }}</div>
@@ -9,14 +9,14 @@
 
     {{-- Referral link --}}
     <div class="lf-card p-6">
-        <h3 class="text-sm font-semibold text-slate-900">Your referral link</h3>
+        <h3 class="text-sm font-semibold text-slate-900">{{ __('Your referral link') }}</h3>
         <p class="mt-1 text-sm text-slate-500">
             Earn {{ $settings['type'] === 'percent' ? rtrim(rtrim(number_format($settings['value'], 2), '0'), '.').'%' : $money($settings['value']) }}
             when someone you refer upgrades to a paid plan.
         </p>
         <div class="mt-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
             <input id="ref-url" readonly value="{{ $url }}" class="min-w-0 flex-1 bg-transparent px-2 text-sm text-slate-700 outline-none">
-            <button type="button" id="ref-copy" class="shrink-0 rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white">Copy</button>
+            <button type="button" id="ref-copy" class="shrink-0 rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white">{{ __('Copy') }}</button>
         </div>
     </div>
 
@@ -39,14 +39,14 @@
     <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_320px]">
         {{-- Commissions --}}
         <div class="lf-card overflow-hidden">
-            <h3 class="border-b border-slate-100 px-5 py-3.5 text-sm font-semibold text-slate-900">Commissions</h3>
+            <h3 class="border-b border-slate-100 px-5 py-3.5 text-sm font-semibold text-slate-900">{{ __('Commissions') }}</h3>
             @if ($commissions->isEmpty())
-                <p class="px-5 py-10 text-center text-sm text-slate-400">No commissions yet. Share your link to start earning.</p>
+                <p class="px-5 py-10 text-center text-sm text-slate-400">{{ __('No commissions yet. Share your link to start earning.') }}</p>
             @else
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-400 uppercase">
-                            <tr><th class="px-5 py-3 font-medium">Date</th><th class="px-5 py-3 font-medium">Referred</th><th class="px-5 py-3 font-medium">Amount</th><th class="px-5 py-3 font-medium">Status</th></tr>
+                            <tr><th class="px-5 py-3 font-medium">{{ __('Date') }}</th><th class="px-5 py-3 font-medium">{{ __('Referred') }}</th><th class="px-5 py-3 font-medium">{{ __('Amount') }}</th><th class="px-5 py-3 font-medium">{{ __('Status') }}</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($commissions as $c)
@@ -55,7 +55,7 @@
                                     <td class="px-5 py-3 text-slate-500">{{ $c->created_at->format('M j, Y') }}</td>
                                     <td class="px-5 py-3 text-slate-600">{{ $c->referredUser?->email ?? '—' }}</td>
                                     <td class="px-5 py-3 font-medium text-slate-800">{{ $cur }} {{ number_format((float) $c->amount, 2) }}</td>
-                                    <td class="px-5 py-3"><span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium {{ $badge }}">{{ ucfirst($c->status) }}</span></td>
+                                    <td class="px-5 py-3"><span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium {{ $badge }}">{{ __(ucfirst($c->status)) }}</span></td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -67,31 +67,31 @@
         {{-- Payout --}}
         <div class="space-y-5">
             <div class="lf-card p-5">
-                <h3 class="text-sm font-semibold text-slate-900">Request a payout</h3>
-                <p class="mt-1 text-sm text-slate-500">Available: <span class="font-semibold text-slate-800">{{ $money($payable) }}</span></p>
+                <h3 class="text-sm font-semibold text-slate-900">{{ __('Request a payout') }}</h3>
+                <p class="mt-1 text-sm text-slate-500">{{ __('Available:') }} <span class="font-semibold text-slate-800">{{ $money($payable) }}</span></p>
                 <p class="text-xs text-slate-400">Minimum payout {{ $money($settings['min_payout']) }}.</p>
                 <form method="POST" action="{{ route('affiliate.payout') }}" class="mt-3 space-y-3">
                     @csrf
                     <select name="method" class="lf-input">
-                        <option value="paypal">PayPal</option>
-                        <option value="bank">Bank transfer</option>
-                        <option value="crypto">Crypto</option>
+                        <option value="paypal">{{ __('PayPal') }}</option>
+                        <option value="bank">{{ __('Bank transfer') }}</option>
+                        <option value="crypto">{{ __('Crypto') }}</option>
                     </select>
-                    <input name="details" class="lf-input" placeholder="PayPal email / account details" maxlength="255" required>
-                    <button type="submit" @disabled($payable < $settings['min_payout']) class="lf-btn w-full disabled:cursor-not-allowed disabled:opacity-50">Request payout</button>
+                    <input name="details" class="lf-input" placeholder="{{ __('PayPal email / account details') }}" maxlength="255" required>
+                    <button type="submit" @disabled($payable < $settings['min_payout']) class="lf-btn w-full disabled:cursor-not-allowed disabled:opacity-50">{{ __('Request payout') }}</button>
                 </form>
             </div>
 
             @if ($payouts->isNotEmpty())
                 <div class="lf-card p-5">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-900">Payout history</h3>
+                    <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Payout history') }}</h3>
                     <ul class="space-y-2 text-sm">
                         @foreach ($payouts as $p)
                             @php $pb = ['pending' => 'text-amber-600', 'paid' => 'text-emerald-600', 'rejected' => 'text-slate-400'][$p->status] ?? 'text-slate-500'; @endphp
                             <li class="flex items-center justify-between">
-                                <span class="text-slate-600">{{ $p->created_at->format('M j') }} · {{ ucfirst($p->method) }}</span>
+                                <span class="text-slate-600">{{ $p->created_at->format('M j') }} · {{ __(ucfirst($p->method)) }}</span>
                                 <span class="font-medium text-slate-800">{{ $cur }} {{ number_format((float) $p->amount, 2) }}</span>
-                                <span class="text-xs font-medium {{ $pb }}">{{ ucfirst($p->status) }}</span>
+                                <span class="text-xs font-medium {{ $pb }}">{{ __(ucfirst($p->status)) }}</span>
                             </li>
                         @endforeach
                     </ul>

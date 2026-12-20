@@ -61,20 +61,20 @@
             </a>
 
             <nav class="hidden items-center gap-1 md:flex">
-                <a href="#analytics" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">Analytics</a>
-                <a href="#features" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">Features</a>
-                <a href="#own" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">Self-hosted</a>
-                <a href="{{ route('blog.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">Blog</a>
-                <a href="{{ route('help.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">Help</a>
+                <a href="#analytics" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">{{ __('Analytics') }}</a>
+                <a href="#features" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">{{ __('Features') }}</a>
+                <a href="#own" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">{{ __('Self-hosted') }}</a>
+                <a href="{{ route('blog.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">{{ __('Blog') }}</a>
+                <a href="{{ route('help.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900">{{ __('Help') }}</a>
             </nav>
 
             <div class="flex items-center gap-1.5">
                 @include('partials.theme-toggle')
                 @auth
-                    <a href="{{ route('dashboard') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">Dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">{{ __('Dashboard') }}</a>
                 @else
-                    <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-flex">Sign in</a>
-                    <a href="{{ route('register') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">Get started</a>
+                    <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-flex">{{ __('Sign in') }}</a>
+                    <a href="{{ route('register') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ __('Get started') }}</a>
                 @endauth
             </div>
         </div>
@@ -90,7 +90,7 @@
                     AI-native · Safe by design · Self-hostable
                 </span>
                 <h1 class="lf-rise mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl" style="animation-delay:.06s">
-                    Forge links that<br><span class="lf-grad">work harder.</span>
+                    {{ __('Forge links that') }}<br><span class="lf-grad">{{ __('work harder.') }}</span>
                 </h1>
                 <p class="lf-rise mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-500" style="animation-delay:.12s">
                     {{ config('linkforge.description') }}
@@ -112,17 +112,17 @@
                             <span class="grid h-9 w-9 shrink-0 place-items-center text-slate-400">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.19 8.69a4.5 4.5 0 0 1 1.24 7.24l-4.5 4.5a4.5 4.5 0 0 1-6.36-6.36l1.75-1.76M10.81 15.31a4.5 4.5 0 0 1-1.24-7.24l4.5-4.5a4.5 4.5 0 0 1 6.36 6.36l-1.75 1.76"/></svg>
                             </span>
-                            <input id="lf-url" name="long_url" type="url" required placeholder="Paste a long URL to shorten…"
+                            <input id="lf-url" name="long_url" type="url" required placeholder="{{ __('Paste a long URL to shorten…') }}"
                                    class="min-w-0 flex-1 bg-transparent px-1 text-sm text-slate-700 outline-none placeholder:text-slate-400">
-                            <button type="submit" class="shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:opacity-60">Shorten</button>
+                            <button type="submit" class="shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:opacity-60">{{ __('Shorten') }}</button>
                         </form>
                         <p id="lf-shorten-error" class="mt-2 hidden text-left text-sm text-red-600"></p>
                         <div id="lf-shorten-result" class="mt-3 hidden items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 p-2">
                             <input id="lf-shorten-out" readonly class="min-w-0 flex-1 bg-transparent px-2 text-sm font-semibold text-brand-800 outline-none">
-                            <a id="lf-shorten-open" target="_blank" rel="noopener" class="shrink-0 rounded-lg border border-brand-300 px-3 py-2 text-xs font-semibold text-brand-700">Open</a>
-                            <button type="button" id="lf-shorten-copy" class="shrink-0 rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white">Copy</button>
+                            <a id="lf-shorten-open" target="_blank" rel="noopener" class="shrink-0 rounded-lg border border-brand-300 px-3 py-2 text-xs font-semibold text-brand-700">{{ __('Open') }}</a>
+                            <button type="button" id="lf-shorten-copy" class="shrink-0 rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white">{{ __('Copy') }}</button>
                         </div>
-                        <p class="mt-3 text-xs text-slate-400"><a href="{{ route('register') }}" class="font-medium text-brand-600 hover:text-brand-700">Sign up free</a> to brand, track and manage your links.</p>
+                        <p class="mt-3 text-xs text-slate-400"><a href="{{ route('register') }}" class="font-medium text-brand-600 hover:text-brand-700">{{ __('Sign up free') }}</a> to brand, track and manage your links.</p>
                     </div>
                     <script>
                         (function () {
@@ -150,8 +150,8 @@
                         })();
                     </script>
                 @else
-                    <a href="{{ route('register') }}" class="lf-rise mx-auto mt-12 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700" style="animation-delay:.24s">Get started free</a>
-                    <p class="lf-rise mt-3 text-xs text-slate-400" style="animation-delay:.28s">Free to start. No credit card. Installs on your own cPanel host in minutes.</p>
+                    <a href="{{ route('register') }}" class="lf-rise mx-auto mt-12 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700" style="animation-delay:.24s">{{ __('Get started free') }}</a>
+                    <p class="lf-rise mt-3 text-xs text-slate-400" style="animation-delay:.28s">{{ __('Free to start. No credit card. Installs on your own cPanel host in minutes.') }}</p>
                 @endif
             </div>
 
@@ -181,8 +181,8 @@
                             </div>
                             <div class="mt-4 rounded-xl border border-slate-100 p-3">
                                 <div class="flex items-center justify-between">
-                                    <p class="text-xs font-semibold text-slate-700">Clicks over time</p>
-                                    <p class="text-[11px] text-slate-400">Last 30 days</p>
+                                    <p class="text-xs font-semibold text-slate-700">{{ __('Clicks over time') }}</p>
+                                    <p class="text-[11px] text-slate-400">{{ __('Last 30 days') }}</p>
                                 </div>
                                 <svg viewBox="0 0 320 96" class="mt-2 w-full" preserveAspectRatio="none" aria-hidden="true">
                                     <defs>
@@ -198,7 +198,7 @@
                         </div>
                         {{-- Top countries --}}
                         <div class="rounded-xl border border-slate-100 p-3">
-                            <p class="text-xs font-semibold text-slate-700">Top countries</p>
+                            <p class="text-xs font-semibold text-slate-700">{{ __('Top countries') }}</p>
                             <div class="mt-3 space-y-3">
                                 @foreach ([['United States',82],['Germany',64],['India',49],['Brazil',37],['Japan',24]] as $c)
                                     <div>
@@ -221,13 +221,13 @@
     {{-- ============================ TRUST STRIP ============================ --}}
     <section class="border-y border-slate-200/70 bg-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-5 text-center text-xs font-medium text-slate-400">
-            <span class="text-slate-500">Runs on hosting you already have</span>
+            <span class="text-slate-500">{{ __('Runs on hosting you already have') }}</span>
             <span class="hidden h-3.5 w-px bg-slate-200 sm:block"></span>
-            <span>cPanel ready</span>
+            <span>{{ __('cPanel ready') }}</span>
             <span>PHP 8.2+</span>
             <span>MySQL / MariaDB</span>
-            <span>No SSH required</span>
-            <span>No monthly link tax</span>
+            <span>{{ __('No SSH required') }}</span>
+            <span>{{ __('No monthly link tax') }}</span>
         </div>
     </section>
 
@@ -235,8 +235,8 @@
     <section id="analytics" class="scroll-mt-20 py-20 sm:py-28">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
-                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Deep analytics</span>
-                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Know exactly what's working.</h2>
+                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">{{ __('Deep analytics') }}</span>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('Know exactly what\'s working.') }}</h2>
                 <p class="mt-4 text-base leading-relaxed text-slate-500">
                     Every click, mapped. Drill from country down to city, split by device, browser, OS and referrer, and watch it update in real time. Privacy-first, with no third-party trackers and full CSV export.
                 </p>
@@ -254,8 +254,8 @@
             {{-- Mock: world dots + metrics --}}
             <div class="lf-card lf-lift p-5 sm:p-6">
                 <div class="flex items-center justify-between">
-                    <p class="text-sm font-semibold text-slate-900">Audience by location</p>
-                    <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">Real-time</span>
+                    <p class="text-sm font-semibold text-slate-900">{{ __('Audience by location') }}</p>
+                    <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">{{ __('Real-time') }}</span>
                 </div>
                 <svg viewBox="0 0 400 180" class="mt-4 w-full" aria-hidden="true">
                     <rect width="400" height="180" rx="12" fill="color-mix(in srgb, var(--color-brand-500) 6%, transparent)"/>
@@ -306,8 +306,8 @@
                 </div>
             </div>
             <div>
-                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">QR studio</span>
-                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Codes worth scanning.</h2>
+                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">{{ __('QR studio') }}</span>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('Codes worth scanning.') }}</h2>
                 <p class="mt-4 text-base leading-relaxed text-slate-500">
                     A full design studio for QR codes. Pick shapes, gradients and your logo, then export anywhere. Make them dynamic so every scan is tracked and the destination can change after you print.
                 </p>
@@ -329,8 +329,8 @@
     <section class="py-20 sm:py-28">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
-                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Link in bio · AI assistant</span>
-                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">A landing page in every link.</h2>
+                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">{{ __('Link in bio · AI assistant') }}</span>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('A landing page in every link.') }}</h2>
                 <p class="mt-4 text-base leading-relaxed text-slate-500">
                     Build a beautiful bio page with blocks, themes and lead capture, no separate tool needed. Then let the built-in AI suggest brandable aliases, draft your bio and answer questions about your own link data in plain language.
                 </p>
@@ -355,7 +355,7 @@
                             {{ config('linkforge.name') }}
                             <svg class="h-3.5 w-3.5 text-brand-500" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.4 2.1 3.1-.5 1 3 2.8 1.4-1 3 1 3-2.8 1.4-1 3-3.1-.5L12 22l-2.4-2.1-3.1.5-1-3L2.7 16.5l1-3-1-3 2.8-1.4 1-3 3.1.5z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </p>
-                        <p class="mt-0.5 text-[11px] text-slate-400">Designer and maker</p>
+                        <p class="mt-0.5 text-[11px] text-slate-400">{{ __('Designer and maker') }}</p>
                     </div>
                     <div class="mt-5 space-y-2.5">
                         @foreach (['Latest project','Newsletter','Book a call'] as $i => $btn)
@@ -374,9 +374,9 @@
     <section id="features" class="scroll-mt-20 border-t border-slate-200/70 bg-white py-20 sm:py-28">
         <div class="mx-auto max-w-6xl px-5 sm:px-6">
             <div class="mx-auto max-w-2xl text-center">
-                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">Everything included</span>
-                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">One platform, no add-ons.</h2>
-                <p class="mt-4 text-base text-slate-500">Every feature ships in the box. No tiered paywalls on the core tools, no surprise upsells.</p>
+                <span class="text-xs font-semibold tracking-widest text-brand-600 uppercase">{{ __('Everything included') }}</span>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('One platform, no add-ons.') }}</h2>
+                <p class="mt-4 text-base text-slate-500">{{ __('Every feature ships in the box. No tiered paywalls on the core tools, no surprise upsells.') }}</p>
             </div>
             <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @php
@@ -405,8 +405,8 @@
     {{-- ============================ OWN IT (dark band) ============================ --}}
     <section id="own" class="scroll-mt-20 bg-slate-900 py-20 sm:py-28">
         <div class="mx-auto max-w-6xl px-5 text-center sm:px-6">
-            <span class="text-xs font-semibold tracking-widest uppercase" style="color: var(--color-brand-400)">Own it, end to end</span>
-            <h2 class="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">Your platform. Your server. Your data.</h2>
+            <span class="text-xs font-semibold tracking-widest uppercase" style="color: var(--color-brand-400)">{{ __('Own it, end to end') }}</span>
+            <h2 class="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">{{ __('Your platform. Your server. Your data.') }}</h2>
             <p class="mx-auto mt-4 max-w-2xl text-base text-white/70">
                 No monthly per-link rental, no vendor lock-in, no shipping your audience to someone else's cloud. Clean, readable code with nothing encrypted or obfuscated. Free and open source, host anywhere, extend freely.
             </p>
@@ -432,14 +432,14 @@
     <section class="relative overflow-hidden py-20 sm:py-28">
         <div class="absolute inset-0 -z-10" style="background-image:radial-gradient(40rem 20rem at 50% 120%, color-mix(in srgb, var(--color-brand-500) 22%, transparent), transparent 70%)"></div>
         <div class="mx-auto max-w-2xl px-6 text-center">
-            <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Start forging smarter links today.</h2>
-            <p class="mt-4 text-base text-slate-500">Spin up your own link platform in minutes. Free to start, yours to keep.</p>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('Start forging smarter links today.') }}</h2>
+            <p class="mt-4 text-base text-slate-500">{{ __('Spin up your own link platform in minutes. Free to start, yours to keep.') }}</p>
             <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a href="{{ route('register') }}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 sm:w-auto">
                     Create your free account
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
-                <a href="{{ route('login') }}" class="inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:w-auto">Sign in</a>
+                <a href="{{ route('login') }}" class="inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:w-auto">{{ __('Sign in') }}</a>
             </div>
         </div>
     </section>
@@ -452,8 +452,8 @@
                 <span class="text-sm font-semibold text-slate-900">{{ config('linkforge.name') }}</span>
             </div>
             <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-slate-500">
-                <a href="{{ route('blog.index') }}" class="hover:text-slate-800">Blog</a>
-                <a href="{{ route('help.index') }}" class="hover:text-slate-800">Help</a>
+                <a href="{{ route('blog.index') }}" class="hover:text-slate-800">{{ __('Blog') }}</a>
+                <a href="{{ route('help.index') }}" class="hover:text-slate-800">{{ __('Help') }}</a>
                 @foreach (\App\Support\FooterPages::all() as $fp)
                     <a href="{{ url('/page/'.$fp->slug) }}" class="hover:text-slate-800">{{ $fp->title }}</a>
                 @endforeach

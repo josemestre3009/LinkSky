@@ -44,17 +44,17 @@
                 <div class="lf-card p-6 text-sm text-slate-600">
                     <h3 class="text-sm font-semibold text-slate-900">{{ __('How it works') }}</h3>
                     <ul class="mt-3 space-y-2.5">
-                        <li class="flex gap-2"><span class="text-brand-600">&bull;</span> {{ __("Your plan removes the platform's ads from your links.") }}</li>
-                        <li class="flex gap-2"><span class="text-brand-600">&bull;</span> {{ __('Your slots are shown instead, on your links interstitial page.') }}</li>
-                        <li class="flex gap-2"><span class="text-brand-600">&bull;</span> {{ __('Each slot is sandboxed for safety, so script/banner tags from self-serve networks work.') }}</li>
-                        <li class="flex gap-2"><span class="text-brand-600">&bull;</span> {{ __('Networks that require same-origin (e.g. Google AdSense, which also restricts interstitials) may not render in the sandbox.') }}</li>
+                        <li class="flex gap-2"><span class="text-brand-600">{{ __('&bull;') }}</span> {{ __("Your plan removes the platform's ads from your links.") }}</li>
+                        <li class="flex gap-2"><span class="text-brand-600">{{ __('&bull;') }}</span> {{ __('Your slots are shown instead, on your links interstitial page.') }}</li>
+                        <li class="flex gap-2"><span class="text-brand-600">{{ __('&bull;') }}</span> {{ __('Each slot is sandboxed for safety, so script/banner tags from self-serve networks work.') }}</li>
+                        <li class="flex gap-2"><span class="text-brand-600">{{ __('&bull;') }}</span> {{ __('Networks that require same-origin (e.g. Google AdSense, which also restricts interstitials) may not render in the sandbox.') }}</li>
                     </ul>
                 </div>
 
                 <div class="lf-card p-6 text-sm text-slate-600">
                     <h3 class="text-sm font-semibold text-slate-900">{{ __('Example formats') }}</h3>
                     <p class="mt-3 text-xs text-slate-400">{{ __('Script tag (Adsterra, PropellerAds, etc.):') }}</p>
-                    <pre class="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 text-[11px] text-slate-700">&lt;script src="//ad.network/tag.js"&gt;&lt;/script&gt;</pre>
+                    <pre class="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 text-[11px] text-slate-700">{{ __('&lt;script src="//ad.network/tag.js"&gt;&lt;/script&gt;') }}</pre>
                     <p class="mt-3 text-xs text-slate-400">{{ __('Direct image banner:') }}</p>
                     <pre class="mt-1 overflow-x-auto rounded-lg bg-slate-100 p-2 text-[11px] text-slate-700">&lt;a href="https://advertiser.com"&gt;
   &lt;img src="https://.../banner.png"&gt;

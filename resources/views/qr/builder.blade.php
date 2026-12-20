@@ -83,7 +83,7 @@
                             <button type="button" data-template-design='@json($tpl->design)'
                                     class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-400 hover:bg-brand-50">{{ $tpl->name }}</button>
                             <button type="button" data-template-delete="{{ $tpl->id }}" title="{{ __('Delete template') }}"
-                                    class="absolute -right-1.5 -top-1.5 hidden h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[11px] leading-none text-white group-hover:flex">&times;</button>
+                                    class="absolute -right-1.5 -top-1.5 hidden h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[11px] leading-none text-white group-hover:flex">{{ __('&times;') }}</button>
                         </span>
                     @empty
                         <p class="text-sm text-slate-400" data-templates-empty>{{ __('No saved templates yet. Style a code, then choose "Save current design".') }}</p>

@@ -1,9 +1,9 @@
 @if (session('webhook_secret'))
     <div class="mb-6 rounded-xl border border-brand-200 bg-brand-50 p-4">
-        <p class="text-sm font-medium text-brand-800">Copy this webhook signing secret now. It will not be shown again.</p>
+        <p class="text-sm font-medium text-brand-800">{{ __('Copy this webhook signing secret now. It will not be shown again.') }}</p>
         <div class="mt-2 flex items-center gap-2">
             <code class="flex-1 truncate rounded-lg border border-brand-200 bg-white px-3 py-2 font-mono text-xs text-slate-700">{{ session('webhook_secret') }}</code>
-            <button type="button" data-copy="{{ session('webhook_secret') }}" class="rounded-lg border border-brand-300 bg-white px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-100">Copy</button>
+            <button type="button" data-copy="{{ session('webhook_secret') }}" class="rounded-lg border border-brand-300 bg-white px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-100">{{ __('Copy') }}</button>
         </div>
     </div>
 @endif
@@ -15,8 +15,8 @@
                 <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
                 </span>
-                <h3 class="mt-4 text-lg font-semibold text-slate-900">No webhooks yet</h3>
-                <p class="mt-1.5 max-w-sm text-sm text-slate-500">Get notified at your endpoint when links are created, clicked or flagged. Each request is signed with HMAC-SHA256.</p>
+                <h3 class="mt-4 text-lg font-semibold text-slate-900">{{ __('No webhooks yet') }}</h3>
+                <p class="mt-1.5 max-w-sm text-sm text-slate-500">{{ __('Get notified at your endpoint when links are created, clicked or flagged. Each request is signed with HMAC-SHA256.') }}</p>
             </div>
         @else
             <div class="lf-card divide-y divide-slate-100">
@@ -32,7 +32,7 @@
                         </div>
                         <form method="POST" action="{{ route('webhooks.destroy', $w) }}" data-confirm="Remove this webhook?" data-confirm-ok="Remove webhook">
                             @csrf @method('DELETE')
-                            <button type="submit" class="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="Remove">
+                            <button type="submit" class="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="{{ __('Remove') }}">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
                             </button>
                         </form>
@@ -43,17 +43,17 @@
 
         {{-- Webhook guide --}}
         <div class="lf-card mt-6 p-5">
-            <h3 class="text-sm font-semibold text-slate-900">How webhooks work</h3>
-            <p class="mt-1 text-sm text-slate-500">When a subscribed event happens, we send a <strong>POST</strong> request with a JSON body to your endpoint.</p>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('How webhooks work') }}</h3>
+            <p class="mt-1 text-sm text-slate-500">{{ __('When a subscribed event happens, we send a') }} <strong>POST</strong> {{ __('request with a JSON body to your endpoint.') }}</p>
 
-            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">Events</h4>
+            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">{{ __('Events') }}</h4>
             <ul class="mt-1.5 space-y-1 text-sm text-slate-600">
-                <li><code class="text-xs">link.created</code> — a new short link is created.</li>
-                <li><code class="text-xs">link.clicked</code> — a real (non-bot) click is recorded.</li>
-                <li><code class="text-xs">link.flagged</code> — a link is flagged as unsafe or reported.</li>
+                <li><code class="text-xs">{{ __('link.created') }}</code> {{ __('— a new short link is created.') }}</li>
+                <li><code class="text-xs">{{ __('link.clicked') }}</code> {{ __('— a real (non-bot) click is recorded.') }}</li>
+                <li><code class="text-xs">{{ __('link.flagged') }}</code> {{ __('— a link is flagged as unsafe or reported.') }}</li>
             </ul>
 
-            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">Request format</h4>
+            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">{{ __('Request format') }}</h4>
             <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs leading-relaxed text-white"><code>POST https://your-app.com/webhooks
 X-LinkForge-Event: link.clicked
 X-LinkForge-Signature: &lt;hex hmac-sha256 of the raw body&gt;
@@ -70,8 +70,8 @@ Content-Type: application/json
   "sent_at": "2026-01-01T12:00:00+00:00"
 }</code></pre>
 
-            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">Verify the signature</h4>
-            <p class="mt-1.5 text-sm text-slate-600">Every request is signed with HMAC-SHA256 of the <strong>raw</strong> body, keyed with your endpoint's secret (shown once when you add it). Always verify before trusting the payload.</p>
+            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">{{ __('Verify the signature') }}</h4>
+            <p class="mt-1.5 text-sm text-slate-600">{{ __('Every request is signed with HMAC-SHA256 of the') }} <strong>{{ __('raw') }}</strong> {{ __('body, keyed with your endpoint\'s secret (shown once when you add it). Always verify before trusting the payload.') }}</p>
             <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs leading-relaxed text-white"><code>// PHP
 $payload   = file_get_contents('php://input');
 $expected  = hash_hmac('sha256', $payload, $YOUR_WEBHOOK_SECRET);
@@ -82,26 +82,26 @@ if (! hash_equals($expected, $signature)) {
     exit;
 }</code></pre>
 
-            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">Good to know</h4>
+            <h4 class="mt-5 text-xs font-semibold tracking-wide text-slate-400 uppercase">{{ __('Good to know') }}</h4>
             <ul class="mt-1.5 space-y-1 text-sm text-slate-600">
-                <li>Delivery runs through the scheduler, so the <strong>cron job</strong> must be installed.</li>
-                <li>Endpoints must be public <code class="text-xs">https</code> URLs; internal/loopback addresses are rejected.</li>
-                <li>Respond with a <code class="text-xs">2xx</code> status quickly to acknowledge receipt.</li>
+                <li>{{ __('Delivery runs through the scheduler, so the') }} <strong>{{ __('cron job') }}</strong> {{ __('must be installed.') }}</li>
+                <li>{{ __('Endpoints must be public') }} <code class="text-xs">{{ __('https') }}</code> {{ __('URLs; internal/loopback addresses are rejected.') }}</li>
+                <li>{{ __('Respond with a') }} <code class="text-xs">{{ __('2xx') }}</code> {{ __('status quickly to acknowledge receipt.') }}</li>
             </ul>
         </div>
     </div>
 
     <div class="lf-card p-6">
-        <h3 class="text-sm font-semibold text-slate-900">Add an endpoint</h3>
+        <h3 class="text-sm font-semibold text-slate-900">{{ __('Add an endpoint') }}</h3>
         <form method="POST" action="{{ route('webhooks.store') }}" class="mt-4 space-y-4">
             @csrf
             <div>
-                <label for="url" class="lf-label">Payload URL</label>
+                <label for="url" class="lf-label">{{ __('Payload URL') }}</label>
                 <input id="url" name="url" type="url" value="{{ old('url') }}" class="lf-input" placeholder="https://your-app.com/webhooks/linkforge">
                 @error('url') <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
             <div>
-                <span class="lf-label">Events</span>
+                <span class="lf-label">{{ __('Events') }}</span>
                 <div class="space-y-2">
                     @foreach (['link.created' => 'Link created', 'link.clicked' => 'Link clicked', 'link.flagged' => 'Link flagged'] as $value => $label)
                         <label class="flex items-center gap-2 text-sm text-slate-600">
@@ -113,7 +113,7 @@ if (! hash_equals($expected, $signature)) {
                 </div>
                 @error('events') <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
-            <button type="submit" class="lf-btn">Add webhook</button>
+            <button type="submit" class="lf-btn">{{ __('Add webhook') }}</button>
         </form>
     </div>
 </div>
