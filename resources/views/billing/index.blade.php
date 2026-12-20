@@ -117,17 +117,17 @@
                 $lim = fn ($k) => $plan->limit($k);
                 $fmt = fn ($v) => $v === null ? __('Unlimited') : number_format($v);
                 $dom = $lim('max_domains');
-                $rows = [
-                    ['ok' => true, 'label' => __(':count short links', ['count' => $fmt($lim('max_links'))])],
-                    ['ok' => true, 'label' => __(':count bio pages', ['count' => $fmt($lim('max_bio'))])],
-                    ['ok' => true, 'label' => __(':count QR codes', ['count' => $fmt($lim('max_qr'))])],
-                    ['ok' => $dom === null || $dom > 0, 'label' => __(':count custom domains', ['count' => $dom === null ? __('Unlimited') : ($dom > 0 ? number_format($dom) : __('No'))])],
-                    ['ok' => true, 'label' => __(':count AI credits / month', ['count' => number_format($lim('ai_credits') ?? 0)])],
-                    ['ok' => $plan->allows('api'), 'label' => __('API access')],
-                    ['ok' => $plan->allows('retargeting'), 'label' => __('Retargeting pixels')],
-                    ['ok' => $plan->allows('deep_links'), 'label' => __('Deep links')],
-                    ['ok' => $plan->allows('white_label'), 'label' => __('White-label branding')],
-                ];
+                $rows = array_values(array_filter([
+                    $plan->allows('links') ? ['label' => __(':count short links', ['count' => $fmt($lim('max_links'))])] : null,
+                    $plan->allows('bio_pages') ? ['label' => __(':count bio pages', ['count' => $fmt($lim('max_bio'))])] : null,
+                    $plan->allows('qr_codes') ? ['label' => __(':count QR codes', ['count' => $fmt($lim('max_qr'))])] : null,
+                    $plan->allows('custom_domains') ? ['label' => __(':count custom domains', ['count' => $dom === null ? __('Unlimited') : number_format($dom)])] : null,
+                    ($lim('ai_credits') ?? 0) > 0 ? ['label' => __(':count AI credits / month', ['count' => number_format($lim('ai_credits'))])] : null,
+                    $plan->allows('api') ? ['label' => __('API access')] : null,
+                    $plan->allows('retargeting') ? ['label' => __('Retargeting pixels')] : null,
+                    $plan->allows('deep_links') ? ['label' => __('Deep links')] : null,
+                    $plan->allows('white_label') ? ['label' => __('White-label branding')] : null,
+                ]));
             @endphp
 
             <div @class([
@@ -154,7 +154,7 @@
 
                 <ul class="mt-6 flex-1 space-y-2.5">
                     @foreach ($rows as $row)
-                        @include('billing.partials.feature', ['ok' => $row['ok'], 'label' => $row['label'], 'dark' => $popular])
+                        @include('billing.partials.feature', ['ok' => true, 'label' => $row['label'], 'dark' => $popular])
                     @endforeach
                 </ul>
 
