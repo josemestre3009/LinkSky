@@ -73,7 +73,7 @@
     <script type="application/json" id="bio-initial">{!! json_encode($initial, JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
     <script type="application/json" id="bio-templates">{!! json_encode(BioThemes::templates(), JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
 
-    <div id="bio-builder" data-preview-url="{{ route('bio.preview') }}" data-upload-url="{{ route('bio.upload') }}" data-upload-file-url="{{ route('bio.upload-file') }}" class="grid gap-6 lg:grid-cols-[1fr_390px]">
+    <div id="bio-builder" data-preview-url="{{ route('bio.preview', [], false) }}" data-upload-url="{{ route('bio.upload', [], false) }}" data-upload-file-url="{{ route('bio.upload-file', [], false) }}" class="grid gap-6 lg:grid-cols-[1fr_390px]">
         {{-- ====== left: form ====== --}}
         <form method="POST" action="{{ $page ? route('bio.update', $page) : route('bio.store') }}" class="space-y-5">
             @csrf

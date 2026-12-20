@@ -27,7 +27,7 @@ function init(root) {
         const fd = new FormData();
         fd.append('image', file);
         try {
-            const res = await fetch(root.dataset.uploadUrl, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf }, body: fd });
+            const res = await fetch(root.dataset.uploadUrl, { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': csrf }, body: fd });
             if (res.ok) return (await res.json()).url;
         } catch { /* ignore */ }
         return null;
@@ -36,7 +36,7 @@ function init(root) {
         const fd = new FormData();
         fd.append('file', file);
         try {
-            const res = await fetch(root.dataset.uploadFileUrl, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf }, body: fd });
+            const res = await fetch(root.dataset.uploadFileUrl, { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': csrf }, body: fd });
             if (res.ok) return (await res.json()).url;
         } catch { /* ignore */ }
         return null;
