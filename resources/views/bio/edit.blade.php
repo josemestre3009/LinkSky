@@ -269,16 +269,20 @@
                     <div class="p-5">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Premium templates') }}</h3>
                         <p class="mb-3 text-xs text-slate-400">{{ __('Choose a complete style, then customize every detail below.') }}</p>
-                        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        <div class="grid grid-cols-2 gap-4">
                             @foreach (BioThemes::templates() as $i => $t)
                                 @php $tb = $t['bg']; $preview = $tb['type'] === 'gradient' ? "linear-gradient({$tb['gradAngle']}deg,{$tb['gradStart']},{$tb['gradStop']})" : ($tb['type'] === 'color' ? $tb['color'] : '#0f172a'); @endphp
-                                <button type="button" data-template-index="{{ $i }}" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 text-left transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand-500/30">
-                                    <span class="mx-auto flex h-32 max-w-24 flex-col items-center rounded-[18px] border-2 border-slate-800/20 px-2 pt-3 shadow-inner" style="background:{{ $preview }};color:{{ $t['textColor'] }};font-family:{{ BioThemes::fontFamily($t['font']) }}">
-                                        <span class="h-7 w-7 rounded-full bg-white/70"></span>
-                                        <span class="mt-1 text-[8px] font-bold">@username</span>
-                                        @foreach ([1, 2, 3] as $n)<span class="mt-1.5 block h-4 w-full px-1 text-center text-[6px] leading-4" style="background:{{ $t['button']['color'] }};color:{{ $t['button']['textColor'] }};border-radius:{{ $t['button']['shape'] === 'pill' ? '999px' : ($t['button']['shape'] === 'square' ? '2px' : '6px') }}">{{ __('My link') }}</span>@endforeach
+                                <button type="button" data-template-index="{{ $i }}" class="group overflow-hidden rounded-2xl border border-slate-200 bg-white p-2.5 text-left transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-500/30">
+                                    <span class="mx-auto flex h-44 w-full max-w-36 flex-col overflow-hidden rounded-[22px] border-[3px] border-slate-900/70 px-3 shadow-inner" style="background:{{ $preview }};color:{{ $t['textColor'] }};font-family:{{ BioThemes::fontFamily($t['font']) }}">
+                                        @if ($t['headerLayout'] === 'banner')<span class="-mx-3 mb-2 h-11 bg-white/20"></span>@endif
+                                        <span class="{{ $t['headerLayout'] === 'row' ? 'mt-4 flex items-center gap-2 text-left' : '-mt-5 flex flex-col items-center text-center' }}">
+                                            <span class="block h-9 w-9 shrink-0 rounded-full border-2 border-white/70 bg-white/60 shadow-sm"></span>
+                                            <span><span class="block text-[9px] font-bold">Alex Morgan</span><span class="block text-[6px] opacity-70">@creator</span></span>
+                                        </span>
+                                        <span class="mt-2 text-center text-[6px] opacity-75">{{ __('Creator · Designer · Ideas') }}</span>
+                                        @foreach ([__('My portfolio'), __('Latest video'), __('Contact me')] as $label)<span class="mt-2 block h-5 w-full px-1 text-center text-[6px] leading-5 {{ $t['button']['shadow'] === 'lg' ? 'shadow-md' : ($t['button']['shadow'] === 'sm' ? 'shadow-sm' : '') }}" style="background:{{ $t['button']['style'] === 'outline' ? 'transparent' : $t['button']['color'] }};color:{{ $t['button']['textColor'] }};border:{{ $t['button']['style'] === 'outline' ? '1px solid '.$t['button']['color'] : '0' }};border-radius:{{ $t['button']['shape'] === 'pill' ? '999px' : ($t['button']['shape'] === 'square' ? '2px' : '6px') }}">{{ $label }}</span>@endforeach
                                     </span>
-                                    <span class="mt-1.5 block text-center text-xs font-semibold text-slate-700">{{ __($t['name']) }}</span>
+                                    <span class="mt-2 block text-center text-xs font-semibold text-slate-700">{{ __($t['name']) }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -289,7 +293,11 @@
                         <div class="grid grid-cols-3 gap-2">
                             @foreach (['classic' => 'Centered', 'banner' => 'Banner', 'row' => 'Row'] as $k => $l)
                                 <button type="button" data-header="{{ $k }}" aria-pressed="{{ $hl === $k ? 'true' : 'false' }}" class="rounded-xl border border-slate-200 p-2 text-center text-xs font-medium text-slate-600 transition aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:text-brand-700 aria-pressed:ring-1 aria-pressed:ring-brand-500/30">
-                                    <span class="mx-auto mb-2 flex h-12 w-full items-center gap-1 rounded-lg bg-slate-100 p-1.5 {{ $k === 'classic' ? 'flex-col justify-center' : ($k === 'row' ? 'flex-row' : 'flex-col justify-start bg-slate-200') }}"><span class="h-3 w-3 rounded-full bg-slate-400"></span><span class="h-1.5 {{ $k === 'row' ? 'w-8' : 'w-10' }} rounded bg-slate-300"></span></span>
+                                    <span class="relative mx-auto mb-2 block h-20 w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
+                                        @if($k === 'banner')<span class="block h-8 bg-gradient-to-r from-brand-300 to-violet-300"></span>@endif
+                                        <span class="{{ $k === 'row' ? 'absolute left-2 top-4 flex items-center gap-2' : 'absolute left-1/2 top-3 flex -translate-x-1/2 flex-col items-center' }} {{ $k === 'banner' ? '!top-5' : '' }}"><span class="h-6 w-6 rounded-full border-2 border-white bg-slate-400 shadow"></span><span class="mt-1 h-1.5 w-10 rounded bg-slate-400"></span></span>
+                                        <span class="absolute bottom-2 left-2 right-2 h-2 rounded bg-slate-200"></span>
+                                    </span>
                                     {{ __($l) }}
                                 </button>
                             @endforeach
@@ -298,14 +306,15 @@
 
                     <div class="p-5">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Typography') }}</h3>
-                        <div class="grid gap-3 sm:grid-cols-2">
-                            <label class="text-xs text-slate-500">{{ __('Font') }}
-                                <select id="bio-font" class="lf-input mt-1">
-                                    @foreach (BioThemes::fontOptions() as $k => $l)<option value="{{ $k }}" @selected($design['font'] === $k)>{{ $l }}</option>@endforeach
-                                </select>
-                            </label>
-                            <label class="text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="bio-textcolor" value="{{ $design['textColor'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <select id="bio-font" class="sr-only">@foreach (BioThemes::fontOptions() as $k => $l)<option value="{{ $k }}" @selected($design['font'] === $k)>{{ $l }}</option>@endforeach</select>
+                        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                            @foreach (BioThemes::fontOptions() as $k => $l)
+                                <button type="button" data-design-select="bio-font" data-value="{{ $k }}" aria-pressed="{{ $design['font'] === $k ? 'true' : 'false' }}" class="rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:ring-1 aria-pressed:ring-brand-500/30" style="font-family:{{ BioThemes::fontFamily($k) }}">
+                                    <span class="block text-2xl font-semibold leading-none text-slate-900">Aa</span><span class="mt-2 block truncate text-xs font-semibold text-slate-700">{{ $l }}</span><span class="mt-1 block text-[10px] text-slate-400">{{ __('Create. Share. Grow.') }}</span>
+                                </button>
+                            @endforeach
                         </div>
+                        <label class="mt-4 block text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="bio-textcolor" value="{{ $design['textColor'] }}" class="mt-1 block h-10 w-full rounded-lg border border-slate-200"></label>
                     </div>
 
                     <div class="p-5">
@@ -338,7 +347,7 @@
                             <label class="text-xs text-slate-500">{{ __('Color') }} <input type="color" id="bio-btn-color" value="{{ $btn['color'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                             <label class="text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="bio-btn-textcolor" value="{{ $btn['textColor'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                             @foreach ([['bio-btn-style', __('Style'), ['fill' => __('Fill'), 'soft' => __('Soft'), 'outline' => __('Outline')], $btn['style']], ['bio-btn-shape', __('Shape'), ['rounded' => __('Rounded'), 'pill' => __('Pill'), 'square' => __('Square')], $btn['shape']], ['bio-btn-shadow', __('Shadow'), ['none' => __('None'), 'sm' => __('Soft'), 'lg' => __('Large')], $btn['shadow']]] as [$id, $label, $options, $selected])
-                                <fieldset class="sm:col-span-2"><legend class="mb-2 text-xs text-slate-500">{{ $label }}</legend><select id="{{ $id }}" class="sr-only">@foreach($options as $k => $l)<option value="{{ $k }}" @selected($selected === $k)>{{ $l }}</option>@endforeach</select><div class="grid grid-cols-3 gap-2">@foreach($options as $k => $l)<button type="button" data-design-select="{{ $id }}" data-value="{{ $k }}" aria-pressed="{{ $selected === $k ? 'true' : 'false' }}" class="rounded-xl border border-slate-200 p-2 text-xs font-medium text-slate-600 transition aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:text-brand-700"><span class="mx-auto mb-2 block h-7 w-full bg-brand-500/80 {{ $id === 'bio-btn-shape' ? ($k === 'pill' ? 'rounded-full' : ($k === 'square' ? 'rounded-none' : 'rounded-lg')) : 'rounded-lg' }} {{ $id === 'bio-btn-style' && $k === 'outline' ? 'border-2 border-brand-500 bg-transparent' : '' }} {{ $id === 'bio-btn-style' && $k === 'soft' ? 'bg-brand-100' : '' }} {{ $id === 'bio-btn-shadow' && $k === 'sm' ? 'shadow-sm' : '' }} {{ $id === 'bio-btn-shadow' && $k === 'lg' ? 'shadow-lg' : '' }}"></span>{{ $l }}</button>@endforeach</div></fieldset>
+                                <fieldset class="sm:col-span-2"><legend class="mb-2 text-xs font-medium text-slate-600">{{ $label }}</legend><select id="{{ $id }}" class="sr-only">@foreach($options as $k => $l)<option value="{{ $k }}" @selected($selected === $k)>{{ $l }}</option>@endforeach</select><div class="grid grid-cols-3 gap-2">@foreach($options as $k => $l)<button type="button" data-design-select="{{ $id }}" data-value="{{ $k }}" aria-pressed="{{ $selected === $k ? 'true' : 'false' }}" class="rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium text-slate-600 transition hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:text-brand-700 aria-pressed:ring-1 aria-pressed:ring-brand-500/30"><span class="mx-auto mb-3 flex h-10 w-full items-center justify-center bg-brand-500/90 text-[9px] font-semibold text-white {{ $id === 'bio-btn-shape' ? ($k === 'pill' ? 'rounded-full' : ($k === 'square' ? 'rounded-none' : 'rounded-lg')) : 'rounded-lg' }} {{ $id === 'bio-btn-style' && $k === 'outline' ? 'border-2 border-brand-500 bg-transparent text-brand-600' : '' }} {{ $id === 'bio-btn-style' && $k === 'soft' ? 'bg-brand-100 text-brand-700' : '' }} {{ $id === 'bio-btn-shadow' && $k === 'sm' ? 'shadow-sm' : '' }} {{ $id === 'bio-btn-shadow' && $k === 'lg' ? 'shadow-[0_8px_16px_-5px_rgba(99,102,241,.7)]' : '' }}">{{ __('My link') }}</span>{{ $l }}</button>@endforeach</div></fieldset>
                             @endforeach
                             <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-btn-frosted" @checked($btn['frosted'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Frosted glass') }}</label>
                         </div>

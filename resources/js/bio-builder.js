@@ -129,7 +129,7 @@ function init(root) {
         if (b.style) $('#bio-btn-style').value = b.style;
         if (b.shape) $('#bio-btn-shape').value = b.shape;
         if (b.shadow) $('#bio-btn-shadow').value = b.shadow;
-        ['bio-btn-style', 'bio-btn-shape', 'bio-btn-shadow'].forEach((id) => $$(`[data-design-select="${id}"]`).forEach((item) => item.setAttribute('aria-pressed', item.dataset.value === document.getElementById(id).value ? 'true' : 'false')));
+        ['bio-font', 'bio-btn-style', 'bio-btn-shape', 'bio-btn-shadow'].forEach((id) => $$(`[data-design-select="${id}"]`).forEach((item) => item.setAttribute('aria-pressed', item.dataset.value === document.getElementById(id).value ? 'true' : 'false')));
         $('#bio-btn-frosted').checked = !!b.frosted;
         sync();
     }
