@@ -31,6 +31,10 @@ class BioController extends Controller
 
     public function create()
     {
+        if (request()->boolean('onboarding')) {
+            return view('bio.onboarding', ['templates' => \App\Support\BioThemes::templates()]);
+        }
+
         return view('bio.edit', ['page' => null, 'aiEnabled' => app(ClaudeClient::class)->enabled()]);
     }
 
@@ -44,7 +48,7 @@ class BioController extends Controller
         $page = $request->user()->bioPages()->create($this->attributes($request, $data, null));
         $this->syncBlocks($request, $page);
 
-        return redirect()->route('bio.edit', $page)->with('status', 'Bio page created.');
+        return redirect()->route('bio.edit', $page)->with('status', $request->boolean('onboarding') ? __('Your Bio page is live! Copy its link or continue customizing it.') : __('Bio page created.'));
     }
 
     public function edit(Request $request, BioPage $bioPage)
@@ -330,6 +334,7 @@ class BioController extends Controller
             'social' => ['nullable', 'string', 'max:8192'],
             'blocks' => ['nullable', 'string', 'max:65535'],
             'is_published' => ['nullable', 'boolean'],
+            'onboarding' => ['nullable', 'boolean'],
         ]);
 
         if ($this->aliases->isReserved($data['slug'])) {
