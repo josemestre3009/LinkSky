@@ -72,6 +72,26 @@
 
     <script type="application/json" id="bio-initial">{!! json_encode($initial, JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
     <script type="application/json" id="bio-templates">{!! json_encode(BioThemes::templates(), JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
+    @php
+        $bioJsTranslations = collect([
+            'Button label', 'Title', 'Destination URL', 'Image URL', 'Heading text', 'Paragraph text', 'Alt text (optional)',
+            'Button label (optional)', 'Phone number', 'Email address', 'Phone (with country code)', 'Pre-filled message (optional)',
+            'YouTube or Vimeo URL', 'Address or place name', 'Label (optional)', 'Target date & time', 'Heading (optional)',
+            'One per line: Question | Answer', 'Product name', 'Price (e.g. $29)', 'Buy / link URL', 'Short description',
+            'Heading (e.g. Join my list)', 'Button label (default: Subscribe)', 'Heading (e.g. Get in touch)',
+            'Button label (default: Send message)', 'RSS or Atom feed URL', 'Items to show (default 5)', 'A short headline or quote',
+            'Custom HTML (scripts and unsafe tags are removed)', 'Full name', 'Company (optional)', 'Job title (optional)', 'Phone',
+            'Email', 'Website (optional)', 'One image URL per line', 'Provider', 'Property / widget ID', 'Amount (optional)',
+            'Button label (default: Pay with PayPal)', 'Title (optional)', 'Audio file URL', 'Button label (default: View PDF)',
+            'PDF file URL', 'Video file URL', 'Small', 'Medium', 'Large', 'Height', 'One image URL per line (2-column grid)',
+            'App Store URL', 'Google Play URL', 'Quote', 'Author name', 'Author photo URL (optional)', 'Link', 'Featured link',
+            'Heading', 'Text', 'Image', 'Divider', 'WhatsApp', 'Video', 'Embed', 'Map', 'Countdown', 'Product', 'Newsletter',
+            'Contact form', 'RSS feed', 'Tagline', 'Carousel', 'Live chat', 'Audio', 'Video file', 'Spacer', 'Gallery', 'App buttons',
+            'Testimonial', 'No blocks yet. Add one below.', 'Upload image instead', 'Upload images', 'Upload file instead',
+            'Move up', 'Move down', 'Remove', 'No platforms found.', 'Preview unavailable. Reload the page and try again.',
+        ])->mapWithKeys(fn ($text) => [$text => __($text)]);
+    @endphp
+    <script type="application/json" id="bio-translations">{!! json_encode($bioJsTranslations, JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
 
     <div id="bio-builder" data-preview-url="{{ route('bio.preview', [], false) }}" data-upload-url="{{ route('bio.upload', [], false) }}" data-upload-file-url="{{ route('bio.upload-file', [], false) }}" class="grid gap-6 lg:grid-cols-[1fr_390px]">
         {{-- ====== left: form ====== --}}

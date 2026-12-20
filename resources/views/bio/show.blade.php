@@ -176,7 +176,7 @@
                                     @if (! empty($content['price']))<span class="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold" style="background:color-mix(in srgb, currentColor 16%, transparent)">{{ $content['price'] }}</span>@endif
                                 </div>
                                 @if (! empty($content['text']))<p class="mt-1.5 text-sm leading-relaxed opacity-75">{{ $content['text'] }}</p>@endif
-                                @if (! empty($content['url']))<a href="{{ $content['url'] }}" target="_blank" rel="noopener nofollow" class="mt-3.5 block w-full rounded-lg py-2.5 text-center text-sm font-semibold" style="background:color-mix(in srgb, currentColor 14%, transparent)">Buy now</a>@endif
+                                @if (! empty($content['url']))<a href="{{ $content['url'] }}" target="_blank" rel="noopener nofollow" class="mt-3.5 block w-full rounded-lg py-2.5 text-center text-sm font-semibold" style="background:color-mix(in srgb, currentColor 14%, transparent)">{{ __('Buy now') }}</a>@endif
                             </div>
                         </div>
                         @break
@@ -187,7 +187,7 @@
                             @if (! empty($content['text']))<p class="text-sm opacity-75">{{ $content['text'] }}</p>@endif
                             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" value="">
                             <input type="email" name="email" required placeholder="you@email.com" class="bio-input">
-                            <button type="submit" class="w-full rounded-lg py-2.5 text-sm font-semibold" style="background:color-mix(in srgb, currentColor 16%, transparent)">{{ $content['button'] ?: 'Subscribe' }}</button>
+                            <button type="submit" class="w-full rounded-lg py-2.5 text-sm font-semibold" style="background:color-mix(in srgb, currentColor 16%, transparent)">{{ $content['button'] ?: __('Subscribe') }}</button>
                         </form>
                         @break
                     @case('contact')
@@ -196,10 +196,10 @@
                             @if (! empty($content['label']))<p class="text-sm font-semibold">{{ $content['label'] }}</p>@endif
                             @if (! empty($content['text']))<p class="text-sm opacity-75">{{ $content['text'] }}</p>@endif
                             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" value="">
-                            <input type="text" name="name" placeholder="Your name" class="bio-input">
-                            <input type="email" name="email" placeholder="Email (optional)" class="bio-input">
-                            <textarea name="message" required rows="3" placeholder="Your message" class="bio-input"></textarea>
-                            <button type="submit" class="w-full rounded-lg py-2.5 text-sm font-semibold" style="background:color-mix(in srgb, currentColor 16%, transparent)">{{ $content['button'] ?: 'Send message' }}</button>
+                            <input type="text" name="name" placeholder="{{ __('Your name') }}" class="bio-input">
+                            <input type="email" name="email" placeholder="{{ __('Email (optional)') }}" class="bio-input">
+                            <textarea name="message" required rows="3" placeholder="{{ __('Your message') }}" class="bio-input"></textarea>
+                            <button type="submit" class="w-full rounded-lg py-2.5 text-sm font-semibold" style="background:color-mix(in srgb, currentColor 16%, transparent)">{{ $content['button'] ?: __('Send message') }}</button>
                         </form>
                         @break
                     @case('rss')
@@ -219,7 +219,7 @@
                         @php $vc = $block->id ? route('bio.vcard', [$page->slug, $block->id]) : '#'; @endphp
                         <a href="{{ $vc }}" class="bio-btn flex items-center justify-center gap-2 px-5 py-4 text-sm font-semibold">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
-                            {{ $content['label'] ?: 'Save contact' }}
+                            {{ $content['label'] ?: __('Save contact') }}
                         </a>
                         @break
                     @case('carousel')
@@ -230,17 +230,17 @@
                                 @endforeach
                             </div>
                             @if (count($content['images'] ?? []) > 1)
-                                <button type="button" data-carousel-prev aria-label="Previous image" class="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-xl text-white opacity-0 backdrop-blur transition hover:bg-black/75 group-hover:opacity-100 focus:opacity-100">&lsaquo;</button>
-                                <button type="button" data-carousel-next aria-label="Next image" class="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-xl text-white opacity-0 backdrop-blur transition hover:bg-black/75 group-hover:opacity-100 focus:opacity-100">&rsaquo;</button>
+                                <button type="button" data-carousel-prev aria-label="{{ __('Previous image') }}" class="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-xl text-white opacity-0 backdrop-blur transition hover:bg-black/75 group-hover:opacity-100 focus:opacity-100">&lsaquo;</button>
+                                <button type="button" data-carousel-next aria-label="{{ __('Next image') }}" class="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-xl text-white opacity-0 backdrop-blur transition hover:bg-black/75 group-hover:opacity-100 focus:opacity-100">&rsaquo;</button>
                                 <div class="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/35 px-2 py-1.5 backdrop-blur" data-carousel-dots>
-                                    @foreach (($content['images'] ?? []) as $img)<button type="button" aria-label="Show image {{ $loop->iteration }}" class="h-1.5 w-1.5 rounded-full bg-white/50 transition"></button>@endforeach
+                                    @foreach (($content['images'] ?? []) as $img)<button type="button" aria-label="{{ __('Show image :number', ['number' => $loop->iteration]) }}" class="h-1.5 w-1.5 rounded-full bg-white/50 transition"></button>@endforeach
                                 </div>
                             @endif
                         </div>
                         @break
                     @case('paypal')
                         @php $ppUrl = 'https://www.paypal.com/paypalme/'.$content['username'].(! empty($content['amount']) ? '/'.$content['amount'] : ''); @endphp
-                        <a href="{{ $ppUrl }}" target="_blank" rel="noopener nofollow" class="bio-btn flex items-center justify-center gap-2 px-5 py-4 text-sm font-semibold">{{ $content['label'] ?: 'Pay with PayPal' }}</a>
+                        <a href="{{ $ppUrl }}" target="_blank" rel="noopener nofollow" class="bio-btn flex items-center justify-center gap-2 px-5 py-4 text-sm font-semibold">{{ $content['label'] ?: __('Pay with PayPal') }}</a>
                         @break
                     @case('audio')
                         <div class="bio-surface px-4 py-3">
@@ -251,7 +251,7 @@
                     @case('pdf')
                         <a href="{{ $content['url'] ?? '#' }}" target="_blank" rel="noopener" class="bio-btn flex items-center justify-center gap-2 px-5 py-4 text-sm font-semibold">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-                            {{ $content['label'] ?: 'View PDF' }}
+                            {{ $content['label'] ?: __('View PDF') }}
                         </a>
                         @break
                     @case('videofile')
@@ -298,7 +298,7 @@
                     @default
                         @php $href = $block->id ? route('bio.track', [$page->slug, $block->id]) : ($content['url'] ?? '#'); @endphp
                         <a href="{{ $href }}" target="_blank" rel="noopener nofollow"
-                           class="bio-btn flex items-center justify-center px-5 py-4 text-sm font-semibold">{{ $content['label'] ?? 'Link' }}</a>
+                           class="bio-btn flex items-center justify-center px-5 py-4 text-sm font-semibold">{{ $content['label'] ?? __('Link') }}</a>
                 @endswitch
             @endforeach
         </div>
