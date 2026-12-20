@@ -33,9 +33,9 @@
     </dl>
 
     <form id="geo-dl-form" method="POST" action="{{ route('admin.settings.geo.update') }}" class="mt-5"
-          data-start="{{ route('admin.settings.geo.download.start') }}"
-          data-chunk="{{ route('admin.settings.geo.download.chunk') }}"
-          data-finish="{{ route('admin.settings.geo.download.finish') }}">
+          data-start="{{ route('admin.settings.geo.download.start', [], false) }}"
+          data-chunk="{{ route('admin.settings.geo.download.chunk', [], false) }}"
+          data-finish="{{ route('admin.settings.geo.download.finish', [], false) }}">
         @csrf
         <button type="submit" data-geo-dl-btn class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:opacity-60">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
