@@ -397,7 +397,6 @@
                         <div class="relative aspect-[9/19.5] rounded-[3.15rem] bg-gradient-to-br from-slate-300 via-slate-950 to-slate-400 p-[3px] shadow-[0_24px_55px_-20px_rgba(15,23,42,.55)]">
                             <div class="relative h-full overflow-hidden rounded-[2.95rem] border-[5px] border-slate-950 bg-white ring-1 ring-inset ring-white/25">
                                 <div class="pointer-events-none absolute left-1/2 top-2 z-10 h-[25px] w-[88px] -translate-x-1/2 rounded-full bg-black shadow-[0_1px_0_rgba(255,255,255,.18),0_2px_8px_rgba(0,0,0,.35)] ring-1 ring-white/10"></div>
-                                <div class="pointer-events-none absolute inset-y-2 right-[2px] z-10 w-[3px] rounded-full bg-white/55 blur-[1px]"></div>
                                 <div class="pointer-events-none absolute inset-0 z-10 rounded-[2.6rem] ring-1 ring-inset ring-black/15"></div>
                                 <iframe id="bio-preview-frame" class="h-full w-full border-0 bg-white" title="Bio preview"></iframe>
                             </div>
