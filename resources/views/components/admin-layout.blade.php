@@ -18,7 +18,7 @@
         <div class="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5">
             <x-application-logo size="h-8 w-8" />
             <span class="text-base font-semibold tracking-tight text-slate-900">{{ config('linkforge.name') }}</span>
-            <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-white">Admin</span>
+            <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-white">{{ __('Admin') }}</span>
         </div>
 
         <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
@@ -58,13 +58,13 @@
             @endphp
             @foreach ($groups as $group)
                 @if (! empty($group['label']))
-                    <p class="px-3 pt-5 pb-1 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">{{ $group['label'] }}</p>
+                    <p class="px-3 pt-5 pb-1 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">{{ __($group['label']) }}</p>
                 @endif
                 @foreach ($group['items'] as $item)
                     @php [$route, $label, $path, $badge, $activePrefix] = array_pad($item, 5, null); $activePrefix = $activePrefix ?? $route; @endphp
                     <a href="{{ route($route) }}" @class(['group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition','bg-brand-50 text-brand-700'=>$is($activePrefix.'*'),'text-slate-600 hover:bg-slate-100 hover:text-slate-900'=>!$is($activePrefix.'*')])>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $path }}"/></svg>
-                        {{ $label }}
+                        {{ __($label) }}
                         @if ($badge)<span class="ml-auto rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-semibold text-white">{{ $badge }}</span>@endif
                     </a>
                 @endforeach
@@ -74,7 +74,7 @@
         <div class="border-t border-slate-200 p-3">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                Back to app
+                {{ __('Back to app') }}
             </a>
         </div>
     </aside>
@@ -92,15 +92,15 @@
                  against the real origin, immune to a stale APP_URL / proxy Host or a "docs" short link. --}}
             <a href="{{ parse_url(url('docs/index.html'), PHP_URL_PATH) }}" target="_blank" rel="noopener"
                class="flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
-               title="Documentation (opens in a new tab)">
+               title="{{ __('Documentation (opens in a new tab)') }}">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg>
-                <span class="hidden sm:block">Docs</span>
+                <span class="hidden sm:block">{{ __('Docs') }}</span>
             </a>
             @include('partials.locale-switcher')
             @include('partials.theme-toggle')
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="text-sm font-medium text-slate-500 transition hover:text-slate-700">Log out</button>
+                <button type="submit" class="text-sm font-medium text-slate-500 transition hover:text-slate-700">{{ __('Log out') }}</button>
             </form>
         </header>
 
