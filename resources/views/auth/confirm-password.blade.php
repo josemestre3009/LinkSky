@@ -1,4 +1,4 @@
-<x-guest-layout title="Confirm password · LinkForge">
+<x-guest-layout :title="__('Confirm password · LinkForge')">
     <div class="mb-8">
         <h2 class="text-2xl font-semibold text-slate-900">{{ __('Confirm your password') }}</h2>
         <p class="mt-1 text-sm text-slate-500">{{ __('This is a secure area. Please confirm your password before continuing.') }}</p>

@@ -1,4 +1,4 @@
-<x-guest-layout title="Sign in · LinkForge">
+<x-guest-layout :title="__('Sign in · LinkForge')">
     <div class="mb-8">
         <h2 class="text-2xl font-semibold text-slate-900">{{ __('Welcome back') }}</h2>
         <p class="mt-1 text-sm text-slate-500">{{ __('Sign in to your dashboard.') }}</p>
@@ -13,11 +13,11 @@
 
     @if (\App\Support\Demo::enabled())
         <div class="mb-6 rounded-xl border border-brand-200 bg-brand-50 p-4">
-            <p class="text-sm font-semibold text-brand-800">Live demo — one-click sign in</p>
-            <p class="mt-0.5 text-xs text-brand-700/80">Explore the full app instantly. No password needed.</p>
+            <p class="text-sm font-semibold text-brand-800">{{ __('Live demo — one-click sign in') }}</p>
+            <p class="mt-0.5 text-xs text-brand-700/80">{{ __('Explore the full app instantly. No password needed.') }}</p>
             <div class="mt-3 grid grid-cols-2 gap-2">
-                <a href="{{ route('demo.login', 'admin') }}" class="rounded-lg bg-brand-600 px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-brand-700">Enter as Admin</a>
-                <a href="{{ route('demo.login', 'user') }}" class="rounded-lg border border-brand-300 bg-white px-3 py-2 text-center text-sm font-semibold text-brand-700 transition hover:bg-brand-50">Enter as Customer</a>
+                <a href="{{ route('demo.login', 'admin') }}" class="rounded-lg bg-brand-600 px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-brand-700">{{ __('Enter as Admin') }}</a>
+                <a href="{{ route('demo.login', 'user') }}" class="rounded-lg border border-brand-300 bg-white px-3 py-2 text-center text-sm font-semibold text-brand-700 transition hover:bg-brand-50">{{ __('Enter as Customer') }}</a>
             </div>
         </div>
     @endif

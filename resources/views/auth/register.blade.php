@@ -1,4 +1,4 @@
-<x-guest-layout title="Create account · LinkForge">
+<x-guest-layout :title="__('Create account · LinkForge')">
     <div class="mb-8">
         <h2 class="text-2xl font-semibold text-slate-900">{{ __('Create your account') }}</h2>
         <p class="mt-1 text-sm text-slate-500">{{ __('Start forging smart links in seconds. No card required.') }}</p>

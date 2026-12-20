@@ -1,4 +1,4 @@
-<x-guest-layout title="Verify email · LinkForge">
+<x-guest-layout :title="__('Verify email · LinkForge')">
     <div class="mb-8">
         <h2 class="text-2xl font-semibold text-slate-900">{{ __('Verify your email') }}</h2>
         <p class="mt-1 text-sm text-slate-500">

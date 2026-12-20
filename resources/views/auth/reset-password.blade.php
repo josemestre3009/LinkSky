@@ -1,4 +1,4 @@
-<x-guest-layout title="Set new password · LinkForge">
+<x-guest-layout :title="__('Set new password · LinkForge')">
     <div class="mb-8">
         <h2 class="text-2xl font-semibold text-slate-900">{{ __('Set a new password') }}</h2>
         <p class="mt-1 text-sm text-slate-500">{{ __('Choose a strong password for your account.') }}</p>

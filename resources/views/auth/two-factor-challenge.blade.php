@@ -1,4 +1,4 @@
-<x-guest-layout title="Two-factor authentication · LinkForge">
+<x-guest-layout :title="__('Two-factor authentication · LinkForge')">
     <div class="mb-8">
         <h2 class="text-2xl font-semibold text-slate-900">{{ __('Two-factor authentication') }}</h2>
         <p class="mt-1 text-sm text-slate-500">{{ __('Enter the 6-digit code from your authenticator app to continue.') }}</p>
