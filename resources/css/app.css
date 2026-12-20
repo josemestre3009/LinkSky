@@ -82,6 +82,20 @@
         background-color: var(--lf-surface);
     }
 
+    .lf-alias-mode {
+        background-color: var(--lf-surface);
+        border-color: var(--color-slate-200);
+    }
+
+    .lf-alias-mode:hover { border-color: var(--color-slate-300); }
+
+    .lf-alias-mode.is-selected,
+    .lf-alias-mode[aria-pressed="true"] {
+        background-color: color-mix(in srgb, var(--color-brand-500) 11%, var(--lf-surface));
+        border-color: var(--color-brand-500);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand-500) 30%, transparent);
+    }
+
     /* Bio onboarding: social cards need the same readable dark surface and focus treatment as inputs. */
     #bio-onboarding [data-social-platform] {
         color: var(--color-slate-700);

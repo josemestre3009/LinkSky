@@ -21,12 +21,12 @@
         <label for="alias" class="lf-label">{{ __('Short link') }}</label>
         @if (! $link)
             <div class="mb-3 grid gap-2 sm:grid-cols-2">
-                <button type="button" data-alias-mode="auto" aria-pressed="true" class="rounded-xl border border-brand-500 bg-brand-50 p-3 text-left ring-1 ring-brand-500/20 transition aria-pressed:border-brand-500 aria-pressed:bg-brand-50">
+                <button type="button" data-alias-mode="auto" aria-pressed="true" class="lf-alias-mode rounded-xl border p-3 text-left transition">
                     <span class="flex items-center gap-2 text-sm font-semibold text-slate-800"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[10px] text-white">✓</span>{{ __('Automatic') }} <span class="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">{{ __('Recommended') }}</span></span>
                     <span class="mt-1 block text-xs text-slate-500">{{ __('We generate a unique short code for you.') }}</span>
                     <code class="mt-2 block text-xs font-semibold text-brand-700">{{ $domain->host ?? request()->getHost() }}/{{ $suggestion }}</code>
                 </button>
-                <button type="button" data-alias-mode="custom" aria-pressed="false" class="rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-slate-300 aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:ring-1 aria-pressed:ring-brand-500/20">
+                <button type="button" data-alias-mode="custom" aria-pressed="false" class="lf-alias-mode rounded-xl border p-3 text-left transition">
                     <span class="text-sm font-semibold text-slate-800">{{ __('Custom') }}</span><span class="mt-1 block text-xs text-slate-500">{{ __('Choose a memorable alias if it is available.') }}</span><code class="mt-2 block text-xs text-slate-400">{{ $domain->host ?? request()->getHost() }}/instagram</code>
                 </button>
             </div>
@@ -134,7 +134,11 @@
                     const alias = document.getElementById('alias');
                     buttons.forEach(button => button.addEventListener('click', () => {
                         const enabled = button.dataset.aliasMode === 'custom';
-                        buttons.forEach(item => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+                        buttons.forEach(item => {
+                            const selected = item === button;
+                            item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                            item.classList.toggle('is-selected', selected);
+                        });
                         custom.forEach(item => item.classList.toggle('hidden', !enabled));
                         if (!enabled) alias.value = '';
                         else alias.focus();
