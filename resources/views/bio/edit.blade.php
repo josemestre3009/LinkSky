@@ -265,8 +265,19 @@
 
             {{-- DESIGN --}}
             <div data-tab="design" class="hidden" data-design-pane>
-                <div class="lf-card divide-y divide-slate-100">
-                    <div class="p-5">
+                <div class="lf-card overflow-hidden">
+                    <div class="border-b border-slate-200 bg-slate-50/70 p-2">
+                        <nav class="grid grid-cols-5 gap-1" aria-label="{{ __('Design sections') }}">
+                            @foreach ([['templates', '1', 'Templates'], ['header', '2', 'Header'], ['typography', '3', 'Typography'], ['background', '4', 'Background'], ['buttons', '5', 'Buttons']] as [$section, $step, $label])
+                                <button type="button" data-design-step="{{ $section }}" aria-pressed="{{ $section === 'templates' ? 'true' : 'false' }}" class="group flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium text-slate-500 transition hover:bg-white hover:text-slate-700 aria-pressed:bg-white aria-pressed:text-brand-700 aria-pressed:shadow-sm sm:flex-row sm:justify-center sm:text-xs">
+                                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold group-aria-pressed:bg-brand-600 group-aria-pressed:text-white">{{ $step }}</span>
+                                    <span class="truncate">{{ __($label) }}</span>
+                                </button>
+                            @endforeach
+                        </nav>
+                    </div>
+
+                    <div class="p-5" data-design-section="templates">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Premium templates') }}</h3>
                         <p class="mb-3 text-xs text-slate-400">{{ __('Choose a complete style, then customize every detail below.') }}</p>
                         <div class="grid grid-cols-2 gap-4">
@@ -288,7 +299,7 @@
                         </div>
                     </div>
 
-                    <div class="p-5">
+                    <div class="hidden p-5" data-design-section="header">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Header layout') }}</h3>
                         <div class="grid grid-cols-3 gap-2">
                             @foreach (['classic' => 'Centered', 'banner' => 'Banner', 'row' => 'Row'] as $k => $l)
@@ -304,7 +315,7 @@
                         </div>
                     </div>
 
-                    <div class="p-5">
+                    <div class="hidden p-5" data-design-section="typography">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Typography') }}</h3>
                         <select id="bio-font" class="sr-only">@foreach (BioThemes::fontOptions() as $k => $l)<option value="{{ $k }}" @selected($design['font'] === $k)>{{ $l }}</option>@endforeach</select>
                         <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -317,7 +328,7 @@
                         <label class="mt-4 block text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="bio-textcolor" value="{{ $design['textColor'] }}" class="mt-1 block h-10 w-full rounded-lg border border-slate-200"></label>
                     </div>
 
-                    <div class="p-5">
+                    <div class="hidden p-5" data-design-section="background">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Background') }}</h3>
                         <div class="flex gap-2">
                             @foreach (['color' => 'Solid', 'gradient' => 'Gradient', 'image' => 'Image'] as $k => $l)
@@ -341,7 +352,7 @@
                         </div>
                     </div>
 
-                    <div class="p-5">
+                    <div class="hidden p-5" data-design-section="buttons">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Buttons') }}</h3>
                         <div class="grid gap-3 sm:grid-cols-2">
                             <label class="text-xs text-slate-500">{{ __('Color') }} <input type="color" id="bio-btn-color" value="{{ $btn['color'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
@@ -351,6 +362,11 @@
                             @endforeach
                             <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-btn-frosted" @checked($btn['frosted'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Frosted glass') }}</label>
                         </div>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50/60 px-5 py-3">
+                        <button type="button" data-design-prev class="invisible rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">{{ __('Previous') }}</button>
+                        <span class="text-xs text-slate-400"><span data-design-step-number>1</span> / 5</span>
+                        <button type="button" data-design-next class="rounded-lg bg-brand-600 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-700">{{ __('Next') }}</button>
                     </div>
                 </div>
             </div>

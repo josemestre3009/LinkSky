@@ -72,6 +72,21 @@ function init(root) {
         sync();
     }));
 
+    const designSteps = ['templates', 'header', 'typography', 'background', 'buttons'];
+    let designStep = 0;
+    function showDesignStep(index) {
+        designStep = Math.max(0, Math.min(designSteps.length - 1, index));
+        $$('[data-design-step]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.designStep === designSteps[designStep] ? 'true' : 'false'));
+        $$('[data-design-section]').forEach((section) => section.classList.toggle('hidden', section.dataset.designSection !== designSteps[designStep]));
+        $('[data-design-prev]')?.classList.toggle('invisible', designStep === 0);
+        $('[data-design-next]')?.classList.toggle('invisible', designStep === designSteps.length - 1);
+        const number = $('[data-design-step-number]');
+        if (number) number.textContent = String(designStep + 1);
+    }
+    $$('[data-design-step]').forEach((button) => button.addEventListener('click', () => showDesignStep(designSteps.indexOf(button.dataset.designStep))));
+    $('[data-design-prev]')?.addEventListener('click', () => showDesignStep(designStep - 1));
+    $('[data-design-next]')?.addEventListener('click', () => showDesignStep(designStep + 1));
+
     // ---- design / settings gather ---------------------------------------
     const activeAttr = (sel, attr) => ($(`[${sel}][aria-pressed="true"]`)?.getAttribute(attr)) || null;
 
