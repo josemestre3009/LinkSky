@@ -81,6 +81,29 @@
         @apply rounded-2xl border border-slate-200 shadow-sm;
         background-color: var(--lf-surface);
     }
+
+    /* Bio onboarding: social cards need the same readable dark surface and focus treatment as inputs. */
+    #bio-onboarding [data-social-platform] {
+        color: var(--color-slate-700);
+        caret-color: var(--color-brand-500);
+    }
+
+    #bio-onboarding [data-social-platform]::placeholder { color: var(--color-slate-400); opacity: 1; }
+
+    #bio-onboarding label:has([data-social-platform]) {
+        background-color: var(--lf-surface);
+        border-color: var(--color-slate-200);
+    }
+
+    #bio-onboarding label:has([data-social-platform]):focus-within {
+        border-color: var(--color-brand-400);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-500) 18%, transparent);
+    }
+
+    #bio-onboarding label:has([data-social-platform]) [data-social-platform]:focus {
+        outline: 0;
+        box-shadow: none;
+    }
 }
 
 /*
