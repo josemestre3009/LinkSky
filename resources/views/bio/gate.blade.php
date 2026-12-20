@@ -24,23 +24,23 @@
             <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </span>
-            <h1 class="mt-4 text-lg font-bold text-slate-900">This page is protected</h1>
-            <p class="mt-1.5 text-sm text-slate-500">Enter the password to continue.</p>
+            <h1 class="mt-4 text-lg font-bold text-slate-900">{{ __('This page is protected') }}</h1>
+            <p class="mt-1.5 text-sm text-slate-500">{{ __('Enter the password to continue.') }}</p>
             @if ($error)<p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{{ $error }}</p>@endif
             <form method="POST" action="{{ route('bio.unlock', $page->slug) }}" class="mt-5 space-y-3">
                 @csrf
-                <input type="password" name="password" required autofocus class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:ring-2 focus:ring-slate-900/20 focus:outline-none" placeholder="Password">
-                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">Unlock</button>
+                <input type="password" name="password" required autofocus class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:ring-2 focus:ring-slate-900/20 focus:outline-none" placeholder="{{ __('Password') }}">
+                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">{{ __('Unlock') }}</button>
             </form>
         @else
             <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
             </span>
-            <h1 class="mt-4 text-lg font-bold text-slate-900">Sensitive content</h1>
-            <p class="mt-1.5 text-sm text-slate-500">This page may contain sensitive content. Viewer discretion is advised.</p>
+            <h1 class="mt-4 text-lg font-bold text-slate-900">{{ __('Sensitive content') }}</h1>
+            <p class="mt-1.5 text-sm text-slate-500">{{ __('This page may contain sensitive content. Viewer discretion is advised.') }}</p>
             <form method="POST" action="{{ route('bio.reveal', $page->slug) }}" class="mt-5">
                 @csrf
-                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">I understand, continue</button>
+                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">{{ __('I understand, continue') }}</button>
             </form>
         @endif
     </div>

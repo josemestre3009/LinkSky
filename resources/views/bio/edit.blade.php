@@ -86,26 +86,26 @@
             {{-- page bar --}}
             <div class="lf-card grid gap-4 p-5 sm:grid-cols-2">
                 <div>
-                    <label class="lf-label" for="bio-slug">Handle</label>
+                    <label class="lf-label" for="bio-slug">{{ __('Handle') }}</label>
                     <div class="flex">
                         <span class="inline-flex items-center rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 px-3 text-sm text-slate-500">{{ request()->getHost() }}/</span>
-                        <input id="bio-slug" name="slug" value="{{ old('slug', $page?->slug) }}" required class="block w-full rounded-r-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 focus:outline-none" placeholder="yourname">
+                        <input id="bio-slug" name="slug" value="{{ old('slug', $page?->slug) }}" required class="block w-full rounded-r-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 focus:outline-none" placeholder="{{ __('yourname') }}">
                     </div>
                     @error('slug')<p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label class="lf-label" for="bio-title">Display name</label>
-                    <input id="bio-title" name="title" value="{{ old('title', $page?->title) }}" class="lf-input" placeholder="Your name or brand">
+                    <label class="lf-label" for="bio-title">{{ __('Display name') }}</label>
+                    <input id="bio-title" name="title" value="{{ old('title', $page?->title) }}" class="lf-input" placeholder="{{ __('Your name or brand') }}">
                 </div>
 
                 @if ($aiEnabled ?? false)
                     <div class="sm:col-span-2" data-ai-bio data-ai-bio-url="{{ route('ai.bio-copy') }}">
                         <div class="flex flex-col gap-2 rounded-xl border border-spark-200 bg-spark-50/60 p-3 sm:flex-row sm:items-center">
-                            <input type="text" data-ai-bio-topic maxlength="200" class="lf-input flex-1 bg-white" placeholder="Describe yourself, e.g. travel photographer in Bali">
+                            <input type="text" data-ai-bio-topic maxlength="200" class="lf-input flex-1 bg-white" placeholder="{{ __('Describe yourself, e.g. travel photographer in Bali') }}">
                             <button type="button" data-ai-bio-trigger
                                     class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-spark-300 bg-white px-3 py-2 text-xs font-semibold text-spark-700 transition hover:bg-spark-100 disabled:cursor-not-allowed disabled:opacity-60">
                                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9l-4.8 1.9L12 15.7 10.1 10.9 5.3 9l4.8-1.2L12 3z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14z"/></svg>
-                                <span data-ai-bio-label>Write with AI</span>
+                                <span data-ai-bio-label>{{ __('Write with AI') }}</span>
                                 <span class="font-normal text-spark-500">· {{ (int) config('linkforge.ai.cost.alias', 1) }} credit</span>
                             </button>
                         </div>
@@ -171,18 +171,18 @@
 
             {{-- tabs --}}
             <div class="grid grid-cols-4 gap-2 rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
-                <button type="button" data-tab-btn="content" aria-pressed="true" class="{{ $tabBtn }}">Content</button>
-                <button type="button" data-tab-btn="social" aria-pressed="false" class="{{ $tabBtn }}">Social</button>
-                <button type="button" data-tab-btn="design" aria-pressed="false" class="{{ $tabBtn }}">Design</button>
-                <button type="button" data-tab-btn="settings" aria-pressed="false" class="{{ $tabBtn }}">Settings</button>
+                <button type="button" data-tab-btn="content" aria-pressed="true" class="{{ $tabBtn }}">{{ __('Content') }}</button>
+                <button type="button" data-tab-btn="social" aria-pressed="false" class="{{ $tabBtn }}">{{ __('Social') }}</button>
+                <button type="button" data-tab-btn="design" aria-pressed="false" class="{{ $tabBtn }}">{{ __('Design') }}</button>
+                <button type="button" data-tab-btn="settings" aria-pressed="false" class="{{ $tabBtn }}">{{ __('Settings') }}</button>
             </div>
 
             {{-- CONTENT --}}
             <div data-tab="content">
                 <div class="lf-card p-5">
-                    <h3 class="text-sm font-semibold text-slate-900">Blocks</h3>
+                    <h3 class="text-sm font-semibold text-slate-900">{{ __('Blocks') }}</h3>
                     <div id="bio-blocks-list" class="mt-4 space-y-3"></div>
-                    <p class="mt-5 mb-3 text-xs font-medium text-slate-400">Add a block</p>
+                    <p class="mt-5 mb-3 text-xs font-medium text-slate-400">{{ __('Add a block') }}</p>
                     <div class="space-y-4">
                         @foreach ($blockCats as $catName => $catBlocks)
                             <div>
@@ -213,7 +213,7 @@
             <script type="application/json" id="bio-social-options-data">{!! json_encode($socialOptions, JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
             <div data-tab="social" class="hidden">
                 <div class="lf-card p-5">
-                    <h3 class="text-sm font-semibold text-slate-900">Social links</h3>
+                    <h3 class="text-sm font-semibold text-slate-900">{{ __('Social links') }}</h3>
                     <div id="bio-social-list" class="mt-4 space-y-2"></div>
 
                     {{-- Searchable platform picker --}}
@@ -227,7 +227,7 @@
                         </button>
                         <div id="bio-social-panel" class="absolute z-30 mt-1 hidden w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
                             <div class="border-b border-slate-100 p-2">
-                                <input type="text" id="bio-social-search" autocomplete="off" placeholder="Search platforms..." class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 focus:outline-none">
+                                <input type="text" id="bio-social-search" autocomplete="off" placeholder="{{ __('Search platforms...') }}" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25 focus:outline-none">
                             </div>
                             <div id="bio-social-options" class="max-h-64 overflow-y-auto p-1"></div>
                         </div>
@@ -247,7 +247,7 @@
             <div data-tab="design" class="hidden" data-design-pane>
                 <div class="lf-card divide-y divide-slate-100">
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Premium templates</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Premium templates') }}</h3>
                         <div class="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
                             @foreach (BioThemes::templates() as $i => $t)
                                 @php $tb = $t['bg']; $preview = $tb['type'] === 'gradient' ? "linear-gradient({$tb['gradAngle']}deg,{$tb['gradStart']},{$tb['gradStop']})" : ($tb['type'] === 'color' ? $tb['color'] : '#0f172a'); @endphp
@@ -262,7 +262,7 @@
                     </div>
 
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Header layout</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Header layout') }}</h3>
                         <div class="flex gap-2">
                             @foreach (['classic' => 'Centered', 'banner' => 'Banner', 'row' => 'Row'] as $k => $l)
                                 <button type="button" data-header="{{ $k }}" aria-pressed="{{ $hl === $k ? 'true' : 'false' }}" class="{{ $segBtn }}">{{ $l }}</button>
@@ -271,46 +271,46 @@
                     </div>
 
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Typography</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Typography') }}</h3>
                         <div class="grid gap-3 sm:grid-cols-2">
                             <label class="text-xs text-slate-500">Font
                                 <select id="bio-font" class="lf-input mt-1">
                                     @foreach (BioThemes::fontOptions() as $k => $l)<option value="{{ $k }}" @selected($design['font'] === $k)>{{ $l }}</option>@endforeach
                                 </select>
                             </label>
-                            <label class="text-xs text-slate-500">Text color <input type="color" id="bio-textcolor" value="{{ $design['textColor'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="bio-textcolor" value="{{ $design['textColor'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                         </div>
                     </div>
 
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Background</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Background') }}</h3>
                         <div class="flex gap-2">
                             @foreach (['color' => 'Solid', 'gradient' => 'Gradient', 'image' => 'Image'] as $k => $l)
                                 <button type="button" data-bgtype="{{ $k }}" aria-pressed="{{ $bg['type'] === $k ? 'true' : 'false' }}" class="{{ $segBtn }}">{{ $l }}</button>
                             @endforeach
                         </div>
                         <div data-bg-color-fields class="mt-3 @if($bg['type'] !== 'color') hidden @endif">
-                            <label class="text-xs text-slate-500">Color <input type="color" id="bio-bg-color" value="{{ $bg['color'] ?? '#f8fafc' }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Color') }} <input type="color" id="bio-bg-color" value="{{ $bg['color'] ?? '#f8fafc' }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                         </div>
                         <div data-bg-gradient-fields class="mt-3 grid gap-3 sm:grid-cols-3 @if($bg['type'] !== 'gradient') hidden @endif">
-                            <label class="text-xs text-slate-500">Start <input type="color" id="bio-grad-start" value="{{ $bg['gradStart'] ?? '#10b981' }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                            <label class="text-xs text-slate-500">Stop <input type="color" id="bio-grad-stop" value="{{ $bg['gradStop'] ?? '#0f766e' }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                            <label class="text-xs text-slate-500">Angle <input type="range" id="bio-grad-angle" min="0" max="360" value="{{ $bg['gradAngle'] ?? 160 }}" class="mt-3 block w-full"></label>
+                            <label class="text-xs text-slate-500">{{ __('Start') }} <input type="color" id="bio-grad-start" value="{{ $bg['gradStart'] ?? '#10b981' }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Stop') }} <input type="color" id="bio-grad-stop" value="{{ $bg['gradStop'] ?? '#0f766e' }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Angle') }} <input type="range" id="bio-grad-angle" min="0" max="360" value="{{ $bg['gradAngle'] ?? 160 }}" class="mt-3 block w-full"></label>
                         </div>
                         <div data-bg-image-fields class="mt-3 @if($bg['type'] !== 'image') hidden @endif">
-                            <label class="text-xs text-slate-500" for="bio-bg-image">Background image</label>
+                            <label class="text-xs text-slate-500" for="bio-bg-image">{{ __('Background image') }}</label>
                             <div class="mt-1 flex gap-2">
-                                <input type="url" id="bio-bg-image" value="{{ $bg['image'] ?? '' }}" class="lf-input" placeholder="Paste URL or upload">
-                                <button type="button" data-upload-target="bio-bg-image" class="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Upload</button>
+                                <input type="url" id="bio-bg-image" value="{{ $bg['image'] ?? '' }}" class="lf-input" placeholder="{{ __('Paste URL or upload') }}">
+                                <button type="button" data-upload-target="bio-bg-image" class="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">{{ __('Upload') }}</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Buttons</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Buttons') }}</h3>
                         <div class="grid gap-3 sm:grid-cols-2">
-                            <label class="text-xs text-slate-500">Color <input type="color" id="bio-btn-color" value="{{ $btn['color'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                            <label class="text-xs text-slate-500">Text color <input type="color" id="bio-btn-textcolor" value="{{ $btn['textColor'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Color') }} <input type="color" id="bio-btn-color" value="{{ $btn['color'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="bio-btn-textcolor" value="{{ $btn['textColor'] }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                             <label class="text-xs text-slate-500">Style
                                 <select id="bio-btn-style" class="lf-input mt-1">@foreach (['fill' => 'Fill', 'soft' => 'Soft', 'outline' => 'Outline'] as $k => $l)<option value="{{ $k }}" @selected($btn['style'] === $k)>{{ $l }}</option>@endforeach</select>
                             </label>
@@ -330,9 +330,9 @@
             <div data-tab="settings" class="hidden" data-settings-pane>
                 <div class="lf-card divide-y divide-slate-100">
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Profile</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Profile') }}</h3>
                         <label class="text-xs text-slate-500">Bio / tagline
-                            <textarea id="bio-description" rows="2" class="lf-input mt-1" placeholder="A short line about you">{{ $s['description'] ?? '' }}</textarea>
+                            <textarea id="bio-description" rows="2" class="lf-input mt-1" placeholder="{{ __('A short line about you') }}">{{ $s['description'] ?? '' }}</textarea>
                         </label>
                         <div class="mt-4 grid gap-3 sm:grid-cols-2">
                             <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-avatar-display" @checked($avatar['display'] ?? true) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Show avatar</label>
@@ -340,29 +340,29 @@
                                 <select id="bio-avatar-style" class="lf-input mt-1">@foreach (['circle' => 'Circle', 'rounded' => 'Rounded', 'square' => 'Square'] as $k => $l)<option value="{{ $k }}" @selected(($avatar['style'] ?? 'circle') === $k)>{{ $l }}</option>@endforeach</select>
                             </label>
                             <div class="sm:col-span-2">
-                                <label class="text-xs text-slate-500" for="bio-avatar-image">Avatar image</label>
+                                <label class="text-xs text-slate-500" for="bio-avatar-image">{{ __('Avatar image') }}</label>
                                 <div class="mt-1 flex gap-2">
-                                    <input type="url" id="bio-avatar-image" value="{{ $avatar['image'] ?? '' }}" class="lf-input" placeholder="Paste URL or upload">
-                                    <button type="button" data-upload-target="bio-avatar-image" class="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Upload</button>
+                                    <input type="url" id="bio-avatar-image" value="{{ $avatar['image'] ?? '' }}" class="lf-input" placeholder="{{ __('Paste URL or upload') }}">
+                                    <button type="button" data-upload-target="bio-avatar-image" class="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">{{ __('Upload') }}</button>
                                 </div>
                             </div>
                         </div>
                         <label class="mt-4 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" id="bio-verified" @checked($s['verified'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Verified badge</label>
                     </div>
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">SEO</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('SEO') }}</h3>
                         <div class="space-y-3">
-                            <label class="block text-xs text-slate-500">Meta title <input type="text" id="bio-seo-title" value="{{ $seo['title'] ?? '' }}" class="lf-input mt-1"></label>
-                            <label class="block text-xs text-slate-500">Meta description <textarea id="bio-seo-desc" rows="2" class="lf-input mt-1">{{ $seo['description'] ?? '' }}</textarea></label>
-                            <label class="block text-xs text-slate-500">Share image URL <input type="url" id="bio-seo-image" value="{{ $seo['image'] ?? '' }}" class="lf-input mt-1" placeholder="https://..."></label>
+                            <label class="block text-xs text-slate-500">{{ __('Meta title') }} <input type="text" id="bio-seo-title" value="{{ $seo['title'] ?? '' }}" class="lf-input mt-1"></label>
+                            <label class="block text-xs text-slate-500">{{ __('Meta description') }} <textarea id="bio-seo-desc" rows="2" class="lf-input mt-1">{{ $seo['description'] ?? '' }}</textarea></label>
+                            <label class="block text-xs text-slate-500">{{ __('Share image URL') }} <input type="url" id="bio-seo-image" value="{{ $seo['image'] ?? '' }}" class="lf-input mt-1" placeholder="https://..."></label>
                         </div>
                     </div>
 
                     <div class="p-5">
-                        <h3 class="mb-3 text-sm font-semibold text-slate-900">Privacy &amp; visibility</h3>
+                        <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Privacy & visibility') }}</h3>
                         <div class="space-y-4">
                             <div>
-                                <label class="lf-label" for="bio_password">Password protection</label>
+                                <label class="lf-label" for="bio_password">{{ __('Password protection') }}</label>
                                 <input id="bio_password" name="bio_password" type="password" autocomplete="new-password" class="lf-input" placeholder="{{ $hasPassword ? 'Set. Leave blank to keep.' : 'No password' }}">
                                 @if ($hasPassword)
                                     <label class="mt-2 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="bio_password_remove" value="1" class="h-4 w-4 rounded border-slate-300 text-brand-600"> Remove password</label>
@@ -376,7 +376,7 @@
             </div>
 
             <div class="flex items-center justify-end gap-3">
-                <a href="{{ route('bio.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-700">Cancel</a>
+                <a href="{{ route('bio.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-700">{{ __('Cancel') }}</a>
                 <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ $page ? 'Save changes' : 'Create bio page' }}</button>
             </div>
         </form>
@@ -385,8 +385,8 @@
         <div class="lg:sticky lg:top-6 lg:self-start">
             <div class="lf-card p-5">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-semibold text-slate-900">Live preview</h3>
-                    @if ($page)<a href="{{ url('/'.$page->slug) }}" target="_blank" rel="noopener" class="text-sm font-medium text-brand-600 hover:text-brand-700">View bio</a>@endif
+                    <h3 class="text-sm font-semibold text-slate-900">{{ __('Live preview') }}</h3>
+                    @if ($page)<a href="{{ url('/'.$page->slug) }}" target="_blank" rel="noopener" class="text-sm font-medium text-brand-600 hover:text-brand-700">{{ __('View bio') }}</a>@endif
                 </div>
                 <div class="mt-4 flex justify-center">
                     <div class="relative w-full max-w-[330px]">
@@ -398,7 +398,7 @@
                             <div class="relative h-full overflow-hidden rounded-[2.95rem] border-[5px] border-slate-950 bg-white ring-1 ring-inset ring-white/25">
                                 <div class="pointer-events-none absolute left-1/2 top-2 z-10 h-[25px] w-[88px] -translate-x-1/2 rounded-full bg-black shadow-[0_1px_0_rgba(255,255,255,.18),0_2px_8px_rgba(0,0,0,.35)] ring-1 ring-white/10"></div>
                                 <div class="pointer-events-none absolute inset-0 z-10 rounded-[2.6rem] ring-1 ring-inset ring-black/15"></div>
-                                <iframe id="bio-preview-frame" class="h-full w-full border-0 bg-white" title="Bio preview"></iframe>
+                                <iframe id="bio-preview-frame" class="h-full w-full border-0 bg-white" title="{{ __('Bio preview') }}"></iframe>
                             </div>
                         </div>
                     </div>
