@@ -165,7 +165,7 @@
                     </div>
                 @else
                     <form method="POST" action="{{ route('billing.subscribe', $plan) }}" class="mt-6"
-                        @if ($planPrice < $curPrice) data-confirm="Switch to the {{ $plan->name }} plan? You may lose access to features and data above its limits." data-confirm-ok="Switch plan" @endif>
+                        @if ($planPrice < $curPrice) data-confirm="{{ __('Switch to the :plan plan? You may lose access to features and data above its limits.', ['plan' => $plan->name]) }}" data-confirm-ok="{{ __('Switch plan') }}" @endif>
                         @csrf
                         <button type="submit" @class([
                             'w-full rounded-lg px-4 py-2.5 text-sm font-semibold transition',

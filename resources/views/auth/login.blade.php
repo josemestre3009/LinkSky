@@ -106,7 +106,7 @@
                 throw new Error('verify');
             } catch (e) {
                 if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) { btn.disabled = false; return; }
-                errEl.textContent = 'We could not sign you in with a passkey. Try your password instead.';
+                errEl.textContent = @json(__('We could not sign you in with a passkey. Try your password instead.'));
                 errEl.classList.remove('hidden');
             } finally {
                 btn.disabled = false;

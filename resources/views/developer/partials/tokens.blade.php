@@ -13,7 +13,7 @@
         <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
         </span>
-        <h3 class="mt-4 text-lg font-semibold text-slate-900">Build on the {{ config('linkforge.name') }} API</h3>
+        <h3 class="mt-4 text-lg font-semibold text-slate-900">{{ __('Build on the :name API', ['name' => config('linkforge.name')]) }}</h3>
         <p class="mt-1.5 max-w-sm text-sm text-slate-500">{{ __('Programmatic link creation and analytics are available on the Starter plan and above.') }}</p>
         <a href="{{ route('billing.index') }}" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ __('View plans') }}</a>
     </div>
@@ -28,9 +28,9 @@
                         <div class="flex items-center justify-between gap-3 px-5 py-3.5">
                             <div class="min-w-0">
                                 <p class="truncate font-medium text-slate-900">{{ $t->name }}</p>
-                                <p class="text-xs text-slate-400">Last used {{ $t->last_used_at?->diffForHumans() ?? 'never' }} · created {{ $t->created_at?->diffForHumans() }}</p>
+                                <p class="text-xs text-slate-400">{{ __('Last used :last · created :created', ['last' => $t->last_used_at?->diffForHumans() ?? __('never'), 'created' => $t->created_at?->diffForHumans()]) }}</p>
                             </div>
-                            <form method="POST" action="{{ route('tokens.destroy', $t->id) }}" data-confirm="Revoke this token?" data-confirm-ok="Revoke token">
+                            <form method="POST" action="{{ route('tokens.destroy', $t->id) }}" data-confirm="{{ __('Revoke this token?') }}" data-confirm-ok="{{ __('Revoke token') }}">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="{{ __('Revoke') }}">
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
@@ -120,7 +120,7 @@ curl -X DELETE {{ $apiBase }}/links/123 -H "Authorization: Bearer YOUR_TOKEN"</c
                 @csrf
                 <div>
                     <label for="name" class="lf-label">{{ __('Token name') }}</label>
-                    <input id="name" name="name" value="{{ old('name') }}" class="lf-input" placeholder="e.g. Zapier integration">
+                    <input id="name" name="name" value="{{ old('name') }}" class="lf-input" placeholder="{{ __('e.g. Zapier integration') }}">
                     @error('name') <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <button type="submit" class="lf-btn">{{ __('Create token') }}</button>
@@ -133,8 +133,8 @@ curl -X DELETE {{ $apiBase }}/links/123 -H "Authorization: Bearer YOUR_TOKEN"</c
             const btn = e.target.closest('[data-copy]');
             if (!btn) return;
             navigator.clipboard.writeText(btn.getAttribute('data-copy'));
-            btn.textContent = 'Copied';
-            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+            btn.textContent = @json(__('Copied'));
+            setTimeout(() => { btn.textContent = @json(__('Copy')); }, 1200);
         });
     </script>
 @endif

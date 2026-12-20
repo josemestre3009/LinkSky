@@ -103,7 +103,7 @@
     <script>
         document.getElementById('ref-copy')?.addEventListener('click', function () {
             navigator.clipboard.writeText(document.getElementById('ref-url').value);
-            this.textContent = 'Copied'; setTimeout(() => { this.textContent = 'Copy'; }, 1200);
+            this.textContent = @json(__('Copied')); setTimeout(() => { this.textContent = @json(__('Copy')); }, 1200);
         });
     </script>
 </x-app-layout>

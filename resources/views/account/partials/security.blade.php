@@ -203,7 +203,7 @@
                 @if ($connected)
                     @if ($canDisconnect)
                         <form method="POST" action="{{ route('account.'.$key.'.disconnect') }}"
-                              data-confirm="Disconnect your {{ $meta['label'] }} account? You can reconnect it any time." data-confirm-ok="Disconnect">
+                              data-confirm="{{ __('Disconnect your :provider account? You can reconnect it any time.', ['provider' => $meta['label']]) }}" data-confirm-ok="{{ __('Disconnect') }}">
                             @csrf @method('DELETE')
                             <button type="submit" class="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">{{ __('Disconnect') }}</button>
                         </form>

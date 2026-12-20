@@ -30,7 +30,7 @@
                                 @endforeach
                             </div>
                         </div>
-                        <form method="POST" action="{{ route('webhooks.destroy', $w) }}" data-confirm="Remove this webhook?" data-confirm-ok="Remove webhook">
+                        <form method="POST" action="{{ route('webhooks.destroy', $w) }}" data-confirm="{{ __('Remove this webhook?') }}" data-confirm-ok="{{ __('Remove webhook') }}">
                             @csrf @method('DELETE')
                             <button type="submit" class="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="{{ __('Remove') }}">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
@@ -107,7 +107,7 @@ if (! hash_equals($expected, $signature)) {
                         <label class="flex items-center gap-2 text-sm text-slate-600">
                             <input type="checkbox" name="events[]" value="{{ $value }}" @checked(in_array($value, old('events', ['link.created'])))
                                    class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500/30">
-                            {{ $label }} <code class="text-xs text-slate-400">{{ $value }}</code>
+                            {{ __($label) }} <code class="text-xs text-slate-400">{{ $value }}</code>
                         </label>
                     @endforeach
                 </div>
@@ -123,7 +123,7 @@ if (! hash_equals($expected, $signature)) {
         const btn = e.target.closest('[data-copy]');
         if (!btn) return;
         navigator.clipboard.writeText(btn.getAttribute('data-copy'));
-        btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+        btn.textContent = @json(__('Copied'));
+        setTimeout(() => { btn.textContent = @json(__('Copy')); }, 1200);
     });
 </script>

@@ -321,7 +321,7 @@
                     if (!out) return;
                     var t = new Date(el.getAttribute('data-countdown')).getTime() - Date.now();
                     if (isNaN(t)) { out.textContent = ''; return; }
-                    if (t <= 0) { out.textContent = 'Expired'; return; }
+                    if (t <= 0) { out.textContent = @json(__('Expired')); return; }
                     var d = Math.floor(t / 86400000), h = Math.floor(t / 3600000) % 24, m = Math.floor(t / 60000) % 60, s = Math.floor(t / 1000) % 60;
                     var p = function (n) { return String(n).padStart(2, '0'); };
                     out.textContent = (d > 0 ? d + 'd ' : '') + p(h) + ':' + p(m) + ':' + p(s);

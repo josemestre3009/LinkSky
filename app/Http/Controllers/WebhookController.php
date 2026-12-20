@@ -29,7 +29,7 @@ class WebhookController extends Controller
         ]);
 
         // Surface the signing secret once so the operator can verify signatures.
-        return back()->with('status', 'Webhook endpoint added.')->with('webhook_secret', $webhook->secret);
+        return back()->with('status', __('Webhook endpoint added.'))->with('webhook_secret', $webhook->secret);
     }
 
     public function destroy(Request $request, Webhook $webhook)
@@ -37,6 +37,6 @@ class WebhookController extends Controller
         abort_unless((int) $webhook->user_id === (int) $request->user()->id, 403);
         $webhook->delete();
 
-        return back()->with('status', 'Webhook removed.');
+        return back()->with('status', __('Webhook removed.'));
     }
 }

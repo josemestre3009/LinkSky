@@ -146,7 +146,7 @@
                                   .catch(function (e) { err.textContent = e.message; err.classList.remove('hidden'); })
                                   .finally(function () { btn.disabled = false; });
                             });
-                            copy.addEventListener('click', function () { navigator.clipboard.writeText(out.value); copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1200); });
+                            copy.addEventListener('click', function () { navigator.clipboard.writeText(out.value); copy.textContent = @json(__('Copied')); setTimeout(function () { copy.textContent = @json(__('Copy')); }, 1200); });
                         })();
                     </script>
                 @else

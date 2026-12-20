@@ -10,7 +10,7 @@ class ApiTokenController extends Controller
     public function store(Request $request)
     {
         if (! app(PlanGate::class)->allows($request->user(), 'api')) {
-            return back()->with('error', 'API access is available on the Starter plan and above.');
+            return back()->with('error', __('API access is available on the Starter plan and above.'));
         }
 
         $data = $request->validate(['name' => ['required', 'string', 'max:80']]);
@@ -18,7 +18,7 @@ class ApiTokenController extends Controller
         $token = $request->user()->createToken($data['name']);
 
         return back()
-            ->with('status', 'Token created. Copy it now — it will not be shown again.')
+            ->with('status', __('Token created. Copy it now — it will not be shown again.'))
             ->with('plain_token', $token->plainTextToken);
     }
 
@@ -26,6 +26,6 @@ class ApiTokenController extends Controller
     {
         $request->user()->tokens()->whereKey($token)->delete();
 
-        return back()->with('status', 'Token revoked.');
+        return back()->with('status', __('Token revoked.'));
     }
 }

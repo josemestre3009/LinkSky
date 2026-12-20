@@ -69,7 +69,7 @@
             body: JSON.stringify({ password: input.value })
         });
         if (res.ok) { settle(true); }
-        else { errEl.textContent = 'That password is incorrect.'; input.select(); }
+        else { errEl.textContent = @json(__('That password is incorrect.')); input.select(); }
     }
 
     // Promise<boolean> — resolves true once the password is confirmed, false if cancelled.

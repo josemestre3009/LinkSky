@@ -26,7 +26,7 @@ class MonetizationController extends Controller
         $user = $request->user();
 
         if (! app(PlanGate::class)->allows($user, 'ad_free')) {
-            return back()->with('error', 'Running your own ads is available on paid plans.');
+            return back()->with('error', __('Running your own ads is available on paid plans.'));
         }
 
         $data = $request->validate([
@@ -46,7 +46,7 @@ class MonetizationController extends Controller
         unset($settings['ad_code']); // legacy single field, now folded into slots
         $user->update(['settings' => $settings]);
 
-        return back()->with('status', 'Your ad slots were saved. They now show on your links.');
+        return back()->with('status', __('Your ad slots were saved. They now show on your links.'));
     }
 
     /**
