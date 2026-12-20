@@ -118,6 +118,16 @@ class QrBioPixelTest extends TestCase
         ])->assertOk()->assertSee('h-[52px]', false);
     }
 
+    public function test_bio_preview_defaults_spacer_size_when_omitted(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/bio/preview', [
+            'slug' => 'x',
+            'blocks' => json_encode([['type' => 'spacer']]),
+        ])->assertOk()->assertSee('h-6', false);
+    }
+
     public function test_reserved_bio_handle_is_rejected(): void
     {
         $user = User::factory()->create();

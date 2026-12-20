@@ -414,7 +414,7 @@ class BioController extends Controller
                 'chat' => ($chatProvider !== '' && $chatId !== '') ? ['provider' => $chatProvider, 'id' => $chatId] : null,
                 'paypal' => $ppUser !== '' ? ['username' => $ppUser, 'amount' => preg_replace('/[^0-9.]/', '', $price), 'label' => $label] : null,
                 'audio', 'pdf', 'videofile' => filter_var($url, FILTER_VALIDATE_URL) ? ['url' => $url, 'label' => $label] : null,
-                'spacer' => ['size' => in_array($row['size'] ?? 'md', ['sm', 'md', 'lg'], true) ? $row['size'] : 'md'],
+                'spacer' => ['size' => in_array($row['size'] ?? 'md', ['sm', 'md', 'lg'], true) ? ($row['size'] ?? 'md') : 'md'],
                 'gallery' => $carouselImgs !== [] ? ['images' => $carouselImgs] : null,
                 'apps' => (filter_var($ios, FILTER_VALIDATE_URL) || filter_var($android, FILTER_VALIDATE_URL)) ? [
                     'ios' => filter_var($ios, FILTER_VALIDATE_URL) ? $ios : '',
