@@ -118,7 +118,7 @@
             'rounded-full px-2.5 py-1 text-xs font-semibold',
             'bg-brand-50 text-brand-700' => $passkeys->isNotEmpty(),
             'bg-slate-100 text-slate-500' => $passkeys->isEmpty(),
-        ])>{{ $passkeys->count() }} active</span>
+                    ])>{{ trans_choice(':count active|:count active', $passkeys->count(), ['count' => $passkeys->count()]) }}</span>
     </div>
 
     <p data-pk-unsupported class="mt-3 hidden rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">{{ __('This browser does not support passkeys.') }}</p>

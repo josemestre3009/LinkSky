@@ -155,9 +155,9 @@
                             btn.addEventListener('click', function () {
                                 var t = (topic.value || '').trim();
                                 err.classList.add('hidden'); hint.classList.add('hidden');
-                                if (!t) { err.textContent = 'Describe yourself or your page first.'; err.classList.remove('hidden'); topic.focus(); return; }
+                                if (!t) { err.textContent = @json(__('Describe yourself or your page first.')); err.classList.remove('hidden'); topic.focus(); return; }
 
-                                btn.disabled = true; label.textContent = 'Writing';
+                                btn.disabled = true; label.textContent = @json(__('Writing'));
 
                                 fetch(root.dataset.aiBioUrl, {
                                     method: 'POST',
@@ -172,11 +172,11 @@
                                     if (!res.ok) { throw new Error(res.body.message || 'Could not write copy.'); }
                                     setField('bio-title', res.body.display_name);
                                     setField('bio-description', res.body.bio);
-                                    if (res.body.headline) { hint.textContent = 'Suggested tagline: ' + res.body.headline; hint.classList.remove('hidden'); }
+                                    if (res.body.headline) { hint.textContent = @json(__('Suggested tagline:')) + ' ' + res.body.headline; hint.classList.remove('hidden'); }
                                 }).catch(function (e) {
-                                    err.textContent = e.message || 'The AI service is unavailable right now.'; err.classList.remove('hidden');
+                                    err.textContent = e.message || @json(__('The AI service is unavailable right now.')); err.classList.remove('hidden');
                                 }).finally(function () {
-                                    btn.disabled = false; label.textContent = 'Write with AI';
+                                    btn.disabled = false; label.textContent = @json(__('Write with AI'));
                                 });
                             });
                         })();
@@ -185,7 +185,7 @@
 
                 <label class="flex items-center gap-2 text-sm text-slate-600 sm:col-span-2">
                     <input type="checkbox" name="is_published" value="1" @checked(old('is_published', $page?->is_published)) class="h-4 w-4 rounded border-slate-300 text-brand-600">
-                    Published (publicly visible)
+                    {{ __('Published (publicly visible)') }}
                 </label>
             </div>
 
@@ -273,7 +273,7 @@
                                 @php $tb = $t['bg']; $preview = $tb['type'] === 'gradient' ? "linear-gradient({$tb['gradAngle']}deg,{$tb['gradStart']},{$tb['gradStop']})" : ($tb['type'] === 'color' ? $tb['color'] : '#0f172a'); @endphp
                                 <button type="button" data-template-index="{{ $i }}" class="group overflow-hidden rounded-xl border border-slate-200 transition hover:ring-2 hover:ring-brand-500/40">
                                     <span class="flex h-16 items-center justify-center" style="background:{{ $preview }}">
-                                        <span class="rounded-md px-3 py-1 text-[10px] font-semibold" style="background:{{ $t['button']['color'] }};color:{{ $t['button']['textColor'] }}">Link</span>
+                                        <span class="rounded-md px-3 py-1 text-[10px] font-semibold" style="background:{{ $t['button']['color'] }};color:{{ $t['button']['textColor'] }}">{{ __('Link') }}</span>
                                     </span>
                                     <span class="block bg-white py-1 text-center text-[11px] font-medium text-slate-600">{{ $t['name'] }}</span>
                                 </button>
@@ -340,7 +340,7 @@
                             <label class="text-xs text-slate-500">Shadow
                                 <select id="bio-btn-shadow" class="lf-input mt-1">@foreach (['none' => 'None', 'sm' => 'Soft', 'lg' => 'Large'] as $k => $l)<option value="{{ $k }}" @selected($btn['shadow'] === $k)>{{ $l }}</option>@endforeach</select>
                             </label>
-                            <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-btn-frosted" @checked($btn['frosted'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Frosted glass</label>
+                            <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-btn-frosted" @checked($btn['frosted'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Frosted glass') }}</label>
                         </div>
                     </div>
                 </div>
@@ -355,7 +355,7 @@
                             <textarea id="bio-description" rows="2" class="lf-input mt-1" placeholder="{{ __('A short line about you') }}">{{ $s['description'] ?? '' }}</textarea>
                         </label>
                         <div class="mt-4 grid gap-3 sm:grid-cols-2">
-                            <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-avatar-display" @checked($avatar['display'] ?? true) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Show avatar</label>
+                            <label class="flex items-center gap-2 self-end text-sm text-slate-600"><input type="checkbox" id="bio-avatar-display" @checked($avatar['display'] ?? true) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Show avatar') }}</label>
                             <label class="text-xs text-slate-500">Avatar style
                                 <select id="bio-avatar-style" class="lf-input mt-1">@foreach (['circle' => 'Circle', 'rounded' => 'Rounded', 'square' => 'Square'] as $k => $l)<option value="{{ $k }}" @selected(($avatar['style'] ?? 'circle') === $k)>{{ $l }}</option>@endforeach</select>
                             </label>
@@ -367,7 +367,7 @@
                                 </div>
                             </div>
                         </div>
-                        <label class="mt-4 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" id="bio-verified" @checked($s['verified'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Verified badge</label>
+                        <label class="mt-4 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" id="bio-verified" @checked($s['verified'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Verified badge') }}</label>
                     </div>
                     <div class="p-5">
                         <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('SEO') }}</h3>
@@ -385,11 +385,11 @@
                                 <label class="lf-label" for="bio_password">{{ __('Password protection') }}</label>
                                 <input id="bio_password" name="bio_password" type="password" autocomplete="new-password" class="lf-input" placeholder="{{ $hasPassword ? 'Set. Leave blank to keep.' : 'No password' }}">
                                 @if ($hasPassword)
-                                    <label class="mt-2 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="bio_password_remove" value="1" class="h-4 w-4 rounded border-slate-300 text-brand-600"> Remove password</label>
+                                    <label class="mt-2 flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="bio_password_remove" value="1" class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Remove password') }}</label>
                                 @endif
                             </div>
-                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" id="bio-sensitive" @checked($s['sensitive'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Sensitive content warning before showing the page</label>
-                            <label class="flex items-center gap-2 text-sm text-slate-600 {{ $canBrand ? '' : 'opacity-60' }}"><input type="checkbox" id="bio-hide-branding" @checked($s['hide_branding'] ?? false) @disabled(! $canBrand) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Hide "Powered by" branding @unless($canBrand)<span class="text-xs text-slate-400">(paid plans)</span>@endunless</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" id="bio-sensitive" @checked($s['sensitive'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Sensitive content warning before showing the page') }}</label>
+                            <label class="flex items-center gap-2 text-sm text-slate-600 {{ $canBrand ? '' : 'opacity-60' }}"><input type="checkbox" id="bio-hide-branding" @checked($s['hide_branding'] ?? false) @disabled(! $canBrand) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Hide "Powered by" branding') }} @unless($canBrand)<span class="text-xs text-slate-400">{{ __('(paid plans)') }}</span>@endunless</label>
                         </div>
                     </div>
                 </div>
