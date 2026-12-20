@@ -150,6 +150,23 @@ class QrBioPixelTest extends TestCase
             ->assertSee('setInterval(function () { show(index + 1); }, 4000)', false);
     }
 
+    public function test_saved_carousel_urls_are_restored_in_editor(): void
+    {
+        $user = User::factory()->create();
+        $page = $user->bioPages()->create(['slug' => 'slides']);
+        $page->blocks()->create([
+            'type' => 'carousel',
+            'content' => ['images' => ['https://example.com/a.jpg', 'https://example.com/b.jpg']],
+            'sort' => 0,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($user)->get("/bio/{$page->id}/edit")
+            ->assertOk()
+            ->assertSee('https://example.com/a.jpg', false)
+            ->assertSee('https://example.com/b.jpg', false);
+    }
+
     public function test_reserved_bio_handle_is_rejected(): void
     {
         $user = User::factory()->create();

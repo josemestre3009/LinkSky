@@ -12,7 +12,12 @@ function init(root) {
     const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
     const initial = JSON.parse(document.getElementById('bio-initial')?.textContent || '{}');
-    let blocks = Array.isArray(initial.blocks) ? initial.blocks : [];
+    let blocks = Array.isArray(initial.blocks) ? initial.blocks.map((block) => {
+        if (['carousel', 'gallery'].includes(block.type) && !block.text && Array.isArray(block.images)) {
+            return { ...block, text: block.images.join('\n') };
+        }
+        return block;
+    }) : [];
     let social = Array.isArray(initial.social) ? initial.social : [];
 
     // ---- image upload ----------------------------------------------------
