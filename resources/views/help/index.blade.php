@@ -10,7 +10,7 @@
             <p class="mx-auto mt-3 max-w-xl text-slate-500">Guides and answers for getting the most out of {{ config('linkforge.name') }}.</p>
             <div class="relative mx-auto mt-7 max-w-lg">
                 <svg class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                <input id="help-search" type="text" placeholder="Search articles…" class="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-11 text-sm text-slate-700 shadow-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20">
+                <input id="help-search" type="text" placeholder="{{ __('Search articles…') }}" class="w-full rounded-xl border border-slate-200 bg-white py-3 pr-4 pl-11 text-sm text-slate-700 shadow-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20">
             </div>
         </div>
     </section>
@@ -47,7 +47,7 @@
                             </span>
                             <div class="min-w-0">
                                 <h2 class="font-semibold text-slate-900">{{ $category }}</h2>
-                                <p class="text-xs text-slate-400">{{ $articles->count() }} {{ \Illuminate\Support\Str::plural('article', $articles->count()) }}</p>
+                                <p class="text-xs text-slate-400">{{ trans_choice(':count article|:count articles', $articles->count(), ['count' => $articles->count()]) }}</p>
                             </div>
                         </div>
                         <ul class="divide-y divide-slate-100">

@@ -83,7 +83,7 @@
                             <a href="{{ route('admin.languages.export', $locale['code']) }}" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50">{{ __('Export') }}</a>
                             @unless ($locale['source'])
                                 <form method="POST" action="{{ route('admin.languages.destroy', $locale['code']) }}"
-                                      data-confirm="Remove {{ $locale['name'] }}? Its translations will be deleted."
+                                      data-confirm="{{ __('Remove :language? Its translations will be deleted.', ['language' => $locale['name']]) }}"
                                       data-confirm-ok="{{ __('Remove language') }}">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="{{ __('Remove') }}">

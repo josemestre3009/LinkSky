@@ -6,7 +6,7 @@
     @endif
 
     <div class="mb-5 flex items-center justify-between">
-        <p class="text-sm text-slate-500">{{ $articles->total() }} {{ \Illuminate\Support\Str::plural('article', $articles->total()) }}</p>
+        <p class="text-sm text-slate-500">{{ trans_choice(':count article|:count articles', $articles->total(), ['count' => $articles->total()]) }}</p>
         <a href="{{ route('admin.help.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             New article

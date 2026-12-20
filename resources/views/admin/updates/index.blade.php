@@ -70,7 +70,7 @@
                             <button type="submit" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">{{ __('Discard') }}</button>
                         </form>
                         <form method="POST" action="{{ route('admin.updates.apply') }}"
-                              data-confirm="Apply update v{{ $pending['version'] }} now? Files will be replaced and migrations run." data-confirm-ok="{{ __('Apply update') }}">
+                              data-confirm="{{ __('Apply update v:version now? Files will be replaced and migrations run.', ['version' => $pending['version']]) }}" data-confirm-ok="{{ __('Apply update') }}">
                             @csrf
                             <button type="submit" @disabled($issues)
                                     @class([

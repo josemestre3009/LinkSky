@@ -39,7 +39,7 @@
                                         <input type="hidden" name="action" value="{{ $link->safety_status === 'blocked' ? 'unblock' : 'block' }}">
                                         <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50">{{ $link->safety_status === 'blocked' ? __('Unblock') : __('Block') }}</button>
                                     </form>
-                                    <form method="POST" action="{{ route('admin.links.update', $link) }}" data-confirm="Delete this link?" data-confirm-ok="Delete link">
+                                    <form method="POST" action="{{ route('admin.links.update', $link) }}" data-confirm="{{ __('Delete this link?') }}" data-confirm-ok="{{ __('Delete link') }}">
                                         @csrf @method('PUT')
                                         <input type="hidden" name="action" value="delete">
                                         <button type="submit" class="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="{{ __('Delete') }}">
