@@ -1,5 +1,5 @@
-<x-admin-layout title="Content">
-    <x-slot:header>Content moderation</x-slot:header>
+<x-admin-layout :title="__('Content')">
+    <x-slot:header>{{ __('Content moderation') }}</x-slot:header>
 
     @if (session('status'))<div class="mb-5 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ session('status') }}</div>@endif
 
@@ -14,7 +14,7 @@
         <form method="GET" class="relative w-full sm:max-w-xs">
             <input type="hidden" name="tab" value="{{ $tab }}">
             <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input name="q" value="{{ $q }}" class="lf-input pl-9" placeholder="Search...">
+            <input name="q" value="{{ $q }}" class="lf-input pl-9" placeholder="{{ __('Search...') }}">
         </form>
     </div>
 
@@ -23,34 +23,34 @@
             <table class="w-full text-sm">
                 @if ($tab === 'bio')
                     <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-400 uppercase">
-                        <tr><th class="px-5 py-3 font-medium">Page</th><th class="px-5 py-3 font-medium">Owner</th><th class="px-5 py-3 font-medium">Status</th><th class="px-5 py-3 font-medium">Views</th><th class="px-5 py-3"></th></tr>
+                        <tr><th class="px-5 py-3 font-medium">{{ __('Page') }}</th><th class="px-5 py-3 font-medium">{{ __('Owner') }}</th><th class="px-5 py-3 font-medium">{{ __('Status') }}</th><th class="px-5 py-3 font-medium">{{ __('Views') }}</th><th class="px-5 py-3"></th></tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($items as $page)
                             <tr>
                                 <td class="px-5 py-3"><span class="font-medium text-slate-900">{{ $page->title ?: '@'.$page->slug }}</span><div class="text-xs text-brand-700">/{{ $page->slug }}</div></td>
                                 <td class="px-5 py-3 text-slate-500">{{ $page->user?->email ?? '—' }}</td>
-                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $page->is_published ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-500' }}">{{ $page->is_published ? 'Published' : 'Draft' }}</span></td>
+                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $page->is_published ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-500' }}">{{ $page->is_published ? __('Published') : __('Draft') }}</span></td>
                                 <td class="px-5 py-3 text-slate-700">{{ number_format($page->views) }}</td>
                                 <td class="px-5 py-3">
                                     <div class="flex items-center justify-end gap-1.5">
-                                        @if ($page->is_published)<a href="{{ url('/'.$page->slug) }}" target="_blank" rel="noopener" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">View</a>@endif
+                                        @if ($page->is_published)<a href="{{ url('/'.$page->slug) }}" target="_blank" rel="noopener" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">{{ __('View') }}</a>@endif
                                         <form method="POST" action="{{ route('admin.moderation.bio.update', $page) }}">
                                             @csrf @method('PUT')
                                             <input type="hidden" name="action" value="{{ $page->is_published ? 'unpublish' : 'publish' }}">
-                                            <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">{{ $page->is_published ? 'Unpublish' : 'Publish' }}</button>
+                                            <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">{{ $page->is_published ? __('Unpublish') : __('Publish') }}</button>
                                         </form>
                                         @include('admin.moderation.partials.delete', ['action' => route('admin.moderation.bio.update', $page), 'method' => 'PUT', 'confirm' => 'Delete this bio page?'])
                                     </div>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">No bio pages found.</td></tr>
+                            <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">{{ __('No bio pages found.') }}</td></tr>
                         @endforelse
                     </tbody>
                 @elseif ($tab === 'qr')
                     <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-400 uppercase">
-                        <tr><th class="px-5 py-3 font-medium">Name</th><th class="px-5 py-3 font-medium">Owner</th><th class="px-5 py-3 font-medium">Type</th><th class="px-5 py-3 font-medium">Scans</th><th class="px-5 py-3"></th></tr>
+                        <tr><th class="px-5 py-3 font-medium">{{ __('Name') }}</th><th class="px-5 py-3 font-medium">{{ __('Owner') }}</th><th class="px-5 py-3 font-medium">{{ __('Type') }}</th><th class="px-5 py-3 font-medium">{{ __('Scans') }}</th><th class="px-5 py-3"></th></tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($items as $qr)
@@ -66,19 +66,19 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">No QR codes found.</td></tr>
+                            <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">{{ __('No QR codes found.') }}</td></tr>
                         @endforelse
                     </tbody>
                 @else
                     <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-400 uppercase">
-                        <tr><th class="px-5 py-3 font-medium">Domain</th><th class="px-5 py-3 font-medium">Owner</th><th class="px-5 py-3 font-medium">Status</th><th class="px-5 py-3 font-medium">Last checked</th><th class="px-5 py-3"></th></tr>
+                        <tr><th class="px-5 py-3 font-medium">{{ __('Domain') }}</th><th class="px-5 py-3 font-medium">{{ __('Owner') }}</th><th class="px-5 py-3 font-medium">{{ __('Status') }}</th><th class="px-5 py-3 font-medium">{{ __('Last checked') }}</th><th class="px-5 py-3"></th></tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($items as $domain)
                             <tr>
                                 <td class="px-5 py-3 font-medium text-slate-900">{{ $domain->host }}</td>
                                 <td class="px-5 py-3 text-slate-500">{{ $domain->user?->email ?? '—' }}</td>
-                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $domain->status === 'active' ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700' }}">{{ ucfirst($domain->status) }}</span></td>
+                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $domain->status === 'active' ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700' }}">{{ __(ucfirst($domain->status)) }}</span></td>
                                 <td class="px-5 py-3 text-slate-500">{{ $domain->last_checked_at?->diffForHumans() ?? '—' }}</td>
                                 <td class="px-5 py-3">
                                     <div class="flex items-center justify-end gap-1.5">
@@ -86,7 +86,7 @@
                                             <form method="POST" action="{{ route('admin.moderation.domains.update', $domain) }}">
                                                 @csrf @method('PUT')
                                                 <input type="hidden" name="action" value="verify">
-                                                <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">Mark verified</button>
+                                                <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50">{{ __('Mark verified') }}</button>
                                             </form>
                                         @endif
                                         @include('admin.moderation.partials.delete', ['action' => route('admin.moderation.domains.update', $domain), 'method' => 'PUT', 'confirm' => 'Delete this domain?'])
@@ -94,7 +94,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">No custom domains found.</td></tr>
+                            <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">{{ __('No custom domains found.') }}</td></tr>
                         @endforelse
                     </tbody>
                 @endif
