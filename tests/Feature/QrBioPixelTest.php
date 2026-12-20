@@ -108,6 +108,16 @@ class QrBioPixelTest extends TestCase
             ->assertSee('/vendor/social/x.svg', false);
     }
 
+    public function test_bio_preview_renders_spacer_block(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/bio/preview', [
+            'slug' => 'x',
+            'blocks' => json_encode([['type' => 'spacer', 'size' => 'lg']]),
+        ])->assertOk()->assertSee('height: 52px', false);
+    }
+
     public function test_reserved_bio_handle_is_rejected(): void
     {
         $user = User::factory()->create();

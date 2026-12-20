@@ -249,7 +249,8 @@
                         {!! \App\Support\BioChat::snippet($content['provider'] ?? '', $content['id'] ?? '') !!}
                         @break
                     @case('spacer')
-                        <div aria-hidden="true" style="height:{{ ['sm' => '8px', 'md' => '24px', 'lg' => '52px'][$content['size'] ?? 'md'] ?? '24px' }}"></div>
+                        @php($spacerHeight = match ($content['size'] ?? 'md') { 'sm' => 8, 'lg' => 52, default => 24 })
+                        <div aria-hidden="true" style="height: {{ $spacerHeight }}px"></div>
                         @break
                     @case('gallery')
                         @if (! empty($content['images']))
