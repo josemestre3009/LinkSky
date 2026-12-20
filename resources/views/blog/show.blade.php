@@ -28,7 +28,7 @@
     @if ($related->isNotEmpty())
         <section class="border-t border-slate-200/70 bg-white">
             <div class="mx-auto max-w-5xl px-6 py-12">
-                <h2 class="mb-6 text-lg font-semibold text-slate-900">More from the blog</h2>
+            <h2 class="mb-6 text-lg font-semibold text-slate-900">{{ __('More from the blog') }}</h2>
                 <div class="grid gap-6 sm:grid-cols-3">
                     @foreach ($related as $r)
                         <a href="{{ route('blog.show', $r->slug) }}" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:shadow-md">

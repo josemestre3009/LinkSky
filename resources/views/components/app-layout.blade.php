@@ -15,10 +15,10 @@
     @include('partials.cookie-consent')
     @if (session('impersonator_id'))
         <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-amber-500 px-4 py-2 text-center text-sm font-medium text-white">
-            <span>You are viewing the app as {{ auth()->user()->name }}.</span>
+            <span>{{ __('You are viewing the app as :name.', ['name' => auth()->user()->name]) }}</span>
             <form method="POST" action="{{ route('impersonate.leave') }}">
                 @csrf
-                <button type="submit" class="rounded-md bg-white/20 px-2.5 py-0.5 text-xs font-semibold transition hover:bg-white/30">Return to admin</button>
+                <button type="submit" class="rounded-md bg-white/20 px-2.5 py-0.5 text-xs font-semibold transition hover:bg-white/30">{{ __('Return to admin') }}</button>
             </form>
         </div>
     @endif

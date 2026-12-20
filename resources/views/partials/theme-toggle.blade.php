@@ -1,6 +1,6 @@
 {{-- Light/dark toggle. Persists the choice to localStorage; the no-flash script in
      partials/theme applies it before paint. Safe to include more than once. --}}
-<button type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode"
+<button type="button" data-theme-toggle aria-label="{{ __('Toggle dark mode') }}" title="{{ __('Toggle dark mode') }}"
         class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700">
     {{-- shown in light mode (click → dark): moon --}}
     <svg data-theme-icon="light" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>

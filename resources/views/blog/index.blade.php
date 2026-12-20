@@ -1,16 +1,16 @@
-<x-site-layout title="Blog" metaDescription="News, guides and product updates.">
+<x-site-layout :title="__('Blog')" :metaDescription="__('News, guides and product updates.')">
     <section class="border-b border-slate-200/70 bg-white">
         <div class="mx-auto max-w-6xl px-6 py-14 text-center">
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Blog</h1>
-            <p class="mx-auto mt-3 max-w-xl text-slate-500">Product updates, link-marketing guides, and tips for getting more from every short link.</p>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ __('Blog') }}</h1>
+        <p class="mx-auto mt-3 max-w-xl text-slate-500">{{ __('Product updates, link-marketing guides, and tips for getting more from every short link.') }}</p>
         </div>
     </section>
 
     <div class="mx-auto max-w-6xl px-6 py-12">
         @if ($posts->isEmpty())
             <div class="rounded-2xl border border-dashed border-slate-200 px-6 py-20 text-center">
-                <h2 class="text-lg font-semibold text-slate-900">No posts yet</h2>
-                <p class="mt-1.5 text-sm text-slate-500">Check back soon.</p>
+            <h2 class="text-lg font-semibold text-slate-900">{{ __('No posts yet') }}</h2>
+            <p class="mt-1.5 text-sm text-slate-500">{{ __('Check back soon.') }}</p>
             </div>
         @else
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

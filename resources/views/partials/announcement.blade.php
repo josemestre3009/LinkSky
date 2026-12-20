@@ -16,7 +16,7 @@
     @endphp
     <div data-announcement data-ann-key="{{ $annKey }}" class="relative {{ $annClasses }} px-10 py-2.5 text-center text-sm font-medium">
         <span>{!! $annText !!}</span>
-        <button type="button" data-ann-dismiss class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-white/80 transition hover:bg-white/15 hover:text-white" aria-label="Dismiss announcement">
+        <button type="button" data-ann-dismiss class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-white/80 transition hover:bg-white/15 hover:text-white" aria-label="{{ __('Dismiss announcement') }}">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
     </div>

@@ -33,19 +33,19 @@
                 <span class="text-base font-semibold tracking-tight text-slate-900">{{ config('linkforge.name') }}</span>
             </a>
             <nav class="flex items-center gap-0.5 sm:gap-1">
-                <a href="{{ route('home') }}#analytics" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 md:inline-flex">Analytics</a>
-                <a href="{{ route('home') }}#features" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 md:inline-flex">Features</a>
-                <a href="{{ route('home') }}#own" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 md:inline-flex">Self-hosted</a>
-                <a href="{{ route('blog.index') }}" @class(['rounded-lg px-2.5 py-2 text-sm font-medium transition sm:px-3', 'text-brand-700' => request()->routeIs('blog.*'), 'text-slate-600 hover:text-slate-900' => ! request()->routeIs('blog.*')])>Blog</a>
-                <a href="{{ route('help.index') }}" @class(['rounded-lg px-2.5 py-2 text-sm font-medium transition sm:px-3', 'text-brand-700' => request()->routeIs('help.*'), 'text-slate-600 hover:text-slate-900' => ! request()->routeIs('help.*')])>Help</a>
+            <a href="{{ route('home') }}#analytics" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 md:inline-flex">{{ __('Analytics') }}</a>
+            <a href="{{ route('home') }}#features" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 md:inline-flex">{{ __('Features') }}</a>
+            <a href="{{ route('home') }}#own" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 md:inline-flex">{{ __('Self-hosted') }}</a>
+            <a href="{{ route('blog.index') }}" @class(['rounded-lg px-2.5 py-2 text-sm font-medium transition sm:px-3', 'text-brand-700' => request()->routeIs('blog.*'), 'text-slate-600 hover:text-slate-900' => ! request()->routeIs('blog.*')])>{{ __('Blog') }}</a>
+            <a href="{{ route('help.index') }}" @class(['rounded-lg px-2.5 py-2 text-sm font-medium transition sm:px-3', 'text-brand-700' => request()->routeIs('help.*'), 'text-slate-600 hover:text-slate-900' => ! request()->routeIs('help.*')])>{{ __('Help') }}</a>
             </nav>
             <div class="flex shrink-0 items-center gap-1.5">
                 @include('partials.theme-toggle')
                 @auth
-                    <a href="{{ route('dashboard') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">{{ __('Dashboard') }}</a>
                 @else
-                    <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-flex">Sign in</a>
-                    <a href="{{ route('register') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">Get started</a>
+                <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-flex">{{ __('Sign in') }}</a>
+                <a href="{{ route('register') }}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ __('Get started') }}</a>
                 @endauth
             </div>
         </div>

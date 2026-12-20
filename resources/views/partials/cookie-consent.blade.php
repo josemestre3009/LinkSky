@@ -7,7 +7,7 @@
 @if ($cookieOn)
     <div data-cookie-consent class="fixed inset-x-3 bottom-3 z-40 mx-auto hidden max-w-2xl flex-col items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-lg sm:flex-row sm:items-center sm:gap-4">
         <p class="flex-1 text-sm text-slate-600">{!! $cookieText ?: 'We use cookies to give you the best experience. By using this site, you accept our use of cookies.' !!}</p>
-        <button type="button" data-cookie-accept class="shrink-0 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">Got it</button>
+        <button type="button" data-cookie-accept class="shrink-0 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">{{ __('Got it') }}</button>
     </div>
     <script>
         (function () {

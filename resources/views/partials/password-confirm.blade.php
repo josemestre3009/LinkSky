@@ -9,13 +9,13 @@
 --}}
 <div id="pwd-confirm" data-url="{{ url('user/confirm-password') }}" aria-hidden="true">
     <div class="pc-modal" role="dialog" aria-modal="true">
-        <h2>Confirm your password</h2>
-        <p>For your security, please confirm your password to continue.</p>
-        <input id="pwd-confirm-input" type="password" autocomplete="current-password" placeholder="Password">
+        <h2>{{ __('Confirm your password') }}</h2>
+        <p>{{ __('For your security, please confirm your password to continue.') }}</p>
+        <input id="pwd-confirm-input" type="password" autocomplete="current-password" placeholder="{{ __('Password') }}">
         <p id="pwd-confirm-error"></p>
         <div class="pc-acts">
-            <button type="button" id="pwd-confirm-cancel" class="pc-cancel">Cancel</button>
-            <button type="button" id="pwd-confirm-ok" class="pc-ok">Confirm</button>
+        <button type="button" id="pwd-confirm-cancel" class="pc-cancel">{{ __('Cancel') }}</button>
+        <button type="button" id="pwd-confirm-ok" class="pc-ok">{{ __('Confirm') }}</button>
         </div>
     </div>
 </div>
