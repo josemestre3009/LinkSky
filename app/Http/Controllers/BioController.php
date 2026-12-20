@@ -87,7 +87,7 @@ class BioController extends Controller
             fn ($b, $i) => new BioBlock(['type' => $b['type'], 'content' => $b['content'], 'sort' => $i, 'is_active' => true])
         ));
 
-        return view('bio.show', ['page' => $page]);
+        return view('bio.show', ['page' => $page, 'isPreview' => true]);
     }
 
     /** @return array<string, mixed> */

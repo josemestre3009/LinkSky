@@ -108,6 +108,15 @@ class QrBioPixelTest extends TestCase
             ->assertSee('/vendor/social/x.svg', false);
     }
 
+    public function test_bio_preview_hides_scrollbar_without_disabling_scroll(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/bio/preview', [
+            'slug' => 'x',
+        ])->assertOk()->assertSee('scrollbar-width: none', false);
+    }
+
     public function test_bio_preview_renders_spacer_block(): void
     {
         $user = User::factory()->create();

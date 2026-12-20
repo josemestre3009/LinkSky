@@ -65,6 +65,10 @@
         .bio-carousel { scrollbar-width: thin; }
         .bio-carousel::-webkit-scrollbar { height: 6px; }
         .bio-carousel::-webkit-scrollbar-thumb { background: color-mix(in srgb, currentColor 25%, transparent); border-radius: 9999px; }
+        @if ($isPreview ?? false)
+        html { scrollbar-width: none; }
+        html::-webkit-scrollbar { display: none; }
+        @endif
     </style>
 </head>
 <body class="min-h-screen">
