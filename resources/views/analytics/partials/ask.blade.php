@@ -5,28 +5,28 @@
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9l-4.8 1.9L12 15.7 10.1 10.9 5.3 9l4.8-1.2L12 3z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14z"/></svg>
         </span>
         <div>
-            <h3 class="text-sm font-semibold text-slate-900">Ask your links</h3>
-            <p class="text-xs text-slate-500">Ask in plain language. Answers come straight from your own analytics.</p>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('Ask your links') }}</h3>
+            <p class="text-xs text-slate-500">{{ __('Ask in plain language. Answers come straight from your own analytics.') }}</p>
         </div>
     </div>
 
     <div class="p-5">
         <div class="flex flex-col gap-2 sm:flex-row">
             <input type="text" data-ask-input maxlength="300"
-                   class="lf-input flex-1" placeholder="e.g. top countries in the last 7 days">
+                   class="lf-input flex-1" placeholder="{{ __('e.g. top countries in the last 7 days') }}">
             <button type="button" data-ask-trigger
                     class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60">
-                <span data-ask-label>Ask</span>
+                <span data-ask-label>{{ __('Ask') }}</span>
             </button>
         </div>
 
         <div class="mt-3 flex flex-wrap gap-2">
             @foreach (['Which links got the most clicks?', 'Clicks this week vs last week', 'Top countries this month', 'Top cities last 30 days', 'Which devices last 30 days?'] as $example)
                 <button type="button" data-ask-example
-                        class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700">{{ $example }}</button>
+                        class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700">{{ __($example) }}</button>
             @endforeach
         </div>
-        <p class="mt-2 text-[11px] text-slate-400">Answers read your live analytics. Each question uses {{ (int) config('linkforge.ai.cost.ask', 1) }} AI credit.</p>
+        <p class="mt-2 text-[11px] text-slate-400">{{ __('Answers read your live analytics. Each question uses :count AI credit.', ['count' => (int) config('linkforge.ai.cost.ask', 1)]) }}</p>
 
         <div data-ask-result class="mt-4 hidden rounded-xl border border-slate-200 bg-slate-50/70 p-4">
             <p data-ask-answer class="text-sm leading-relaxed text-slate-800"></p>
@@ -86,11 +86,11 @@
                 if (!q) { input.focus(); return; }
 
                 btn.disabled = true;
-                label.textContent = 'Thinking';
+                label.textContent = @json(__('Thinking'));
                 result.classList.remove('hidden');
                 bars.innerHTML = '';
                 answer.className = 'text-sm leading-relaxed text-slate-400';
-                answer.textContent = 'Reading your analytics…';
+                answer.textContent = @json(__('Reading your analytics…'));
 
                 fetch(root.dataset.askUrl, {
                     method: 'POST',
@@ -104,16 +104,16 @@
                 }).then(function (r) {
                     return r.json().then(function (d) { return { ok: r.ok, body: d }; });
                 }).then(function (res) {
-                    if (!res.ok) { throw new Error(res.body.message || 'Could not answer that.'); }
-                    render('ok', res.body.answer || 'No answer.');
+                    if (!res.ok) { throw new Error(res.body.message || @json(__('Could not answer that.'))); }
+                    render('ok', res.body.answer || @json(__('No answer.')));
                     if (res.body.data && (res.body.data.kind === 'breakdown' || res.body.data.kind === 'links')) {
                         renderBars(res.body.data.rows);
                     }
                 }).catch(function (e) {
-                    render('error', e.message || 'The AI service is unavailable right now.');
+                    render('error', e.message || @json(__('The AI service is unavailable right now.')));
                 }).finally(function () {
                     btn.disabled = false;
-                    label.textContent = 'Ask';
+                    label.textContent = @json(__('Ask'));
                 });
             }
 

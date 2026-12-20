@@ -1,5 +1,5 @@
-<x-app-layout title="Analytics">
-    <x-slot:header>Analytics</x-slot:header>
+<x-app-layout :title="__('Analytics')">
+    <x-slot:header>{{ __('Analytics') }}</x-slot:header>
 
     @if (($aiEnabled ?? false) && ($source ?? 'links') === 'links')
         @include('analytics.partials.ask')

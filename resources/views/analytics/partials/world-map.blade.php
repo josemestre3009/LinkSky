@@ -6,7 +6,7 @@
     $total = array_sum($countries);
 @endphp
 <div class="lf-worldmap relative">
-    <svg viewBox="{{ $map['viewBox'] }}" class="h-auto w-full select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clicks by country">
+    <svg viewBox="{{ $map['viewBox'] }}" class="h-auto w-full select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ __('Clicks by country') }}">
         @foreach ($map['countries'] as $code => $d)
             @php
                 $v = (int) ($countries[$code] ?? 0);
@@ -39,7 +39,7 @@
 
     @if ($total > 0)
         <div class="mt-3 flex items-center justify-end gap-2 text-[11px] text-slate-400">
-            <span>Less</span>
+            <span>{{ __('Less') }}</span>
             <span class="inline-flex overflow-hidden rounded-sm ring-1 ring-slate-200/70">
                 <span class="h-2.5 w-5" style="background:var(--color-brand-300)"></span>
                 <span class="h-2.5 w-5" style="background:var(--color-brand-400)"></span>
@@ -47,7 +47,7 @@
                 <span class="h-2.5 w-5" style="background:var(--color-brand-600)"></span>
                 <span class="h-2.5 w-5" style="background:var(--color-brand-700)"></span>
             </span>
-            <span>More</span>
+            <span>{{ __('More') }}</span>
         </div>
     @endif
 </div>

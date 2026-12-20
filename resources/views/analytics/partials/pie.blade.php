@@ -33,5 +33,5 @@
         @endforeach
     </svg>
 @else
-    <div style="width:{{ $size }}px;height:{{ $size }}px" class="mx-auto flex shrink-0 items-center justify-center rounded-full bg-slate-50 text-xs text-slate-400">No data yet</div>
+    <div style="width:{{ $size }}px;height:{{ $size }}px" class="mx-auto flex shrink-0 items-center justify-center rounded-full bg-slate-50 text-xs text-slate-400">{{ __('No data yet') }}</div>
 @endif

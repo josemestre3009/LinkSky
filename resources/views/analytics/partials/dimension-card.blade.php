@@ -11,7 +11,7 @@
 <div class="lf-card p-5">
     <h3 class="text-sm font-semibold text-slate-900">{{ $title }}</h3>
     @if (empty($items))
-        <p class="mt-3 text-sm text-slate-400">No data yet.</p>
+        <p class="mt-3 text-sm text-slate-400">{{ __('No data yet.') }}</p>
     @else
         <div class="mt-4 grid items-center gap-6 sm:grid-cols-[170px_1fr]">
             <div>@include('analytics.partials.pie', ['slices' => $slices])</div>

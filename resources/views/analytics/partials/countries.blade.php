@@ -14,11 +14,11 @@
     {{-- Left: country + city breakdowns --}}
     <div class="space-y-5">
         <div class="lf-card p-5">
-            <h3 class="text-sm font-semibold text-slate-900">Top countries</h3>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('Top countries') }}</h3>
             @if (empty($top))
                 <div class="mt-3 flex items-start gap-2 text-sm text-slate-400">
                     <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-                    <span>No country data yet. Geo needs a source: put the site behind Cloudflare, or drop a GeoLite2 / DB-IP <code class="text-xs">.mmdb</code> file into <code class="text-xs">storage/app/geoip/</code> (no config needed).</span>
+                    <span>{{ __('No country data yet. Geo needs a source: use Cloudflare or add a GeoIP database.') }}</span>
                 </div>
             @else
                 <div class="mt-4 space-y-2.5">
@@ -44,11 +44,11 @@
         </div>
 
         <div class="lf-card p-5">
-            <h3 class="text-sm font-semibold text-slate-900">Top cities</h3>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('Top cities') }}</h3>
             @if (empty($topCities))
                 <div class="mt-3 flex items-start gap-2 text-sm text-slate-400">
                     <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <span>No city data yet. City detail appears when a city-level GeoIP source is available (Cloudflare visitor-location headers, or a GeoLite2-City database).</span>
+                    <span>{{ __('No city data yet. City detail appears when a city-level GeoIP source is available.') }}</span>
                 </div>
             @else
                 <div class="mt-4 space-y-2.5">
@@ -75,9 +75,9 @@
     {{-- Right: world map (medium) --}}
     <div class="lf-card p-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-slate-900">Clicks by country</h3>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('Clicks by country') }}</h3>
             @if ($total > 0)
-                <span class="text-xs text-slate-400">{{ number_format($countryCount) }} {{ \Illuminate\Support\Str::plural('country', $countryCount) }} &middot; {{ number_format($total) }} clicks</span>
+                <span class="text-xs text-slate-400">{{ trans_choice(':count country|:count countries', $countryCount, ['count' => number_format($countryCount)]) }} &middot; {{ trans_choice(':count click|:count clicks', $total, ['count' => number_format($total)]) }}</span>
             @endif
         </div>
         <div class="mt-4">

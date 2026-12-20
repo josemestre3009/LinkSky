@@ -32,7 +32,7 @@
 
 @if ($hasData)
     <div class="lf-chart relative" data-points='@json($points)'>
-        <svg viewBox="0 0 {{ $W }} {{ $H }}" preserveAspectRatio="none" class="h-48 w-full" role="img" aria-label="Clicks over time">
+        <svg viewBox="0 0 {{ $W }} {{ $H }}" preserveAspectRatio="none" class="h-48 w-full" role="img" aria-label="{{ __('Clicks over time') }}">
             <defs>
                 <linearGradient id="lf-area" x1="0" x2="0" y1="0" y2="1">
                     <stop offset="0%" stop-color="var(--color-brand-500)" stop-opacity="0.22" />
@@ -106,6 +106,6 @@
 @else
     <div class="flex h-48 flex-col items-center justify-center text-center">
         <svg class="h-8 w-8 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l3-3 3 3 5-6"/></svg>
-        <p class="mt-2 text-sm text-slate-400">No clicks in this period yet.</p>
+        <p class="mt-2 text-sm text-slate-400">{{ __('No clicks in this period yet.') }}</p>
     </div>
 @endif
