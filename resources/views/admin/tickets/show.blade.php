@@ -1,5 +1,5 @@
 <x-admin-layout :title="'Ticket #'.$ticket->id">
-    <x-slot:header>Ticket #{{ $ticket->id }}</x-slot:header>
+    <x-slot:header>{{ __('Ticket #:id', ['id' => $ticket->id]) }}</x-slot:header>
 
     @if (session('status'))<div class="mb-5 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ session('status') }}</div>@endif
 
@@ -23,10 +23,10 @@
                 <div class="mt-6 border-t border-slate-100 pt-5">
                     <form method="POST" action="{{ route('admin.tickets.reply', $ticket) }}" class="space-y-3">
                         @csrf
-                        <textarea name="message" rows="5" class="lf-input" placeholder="Reply to the customer..." required>{{ old('message') }}</textarea>
+                        <textarea name="message" rows="5" class="lf-input" placeholder="{{ __('Reply to the customer...') }}" required>{{ old('message') }}</textarea>
                         @error('message')<p class="text-xs text-red-600">{{ $message }}</p>@enderror
                         <div class="flex justify-end">
-                            <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">Send reply</button>
+                            <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ __('Send reply') }}</button>
                         </div>
                     </form>
                 </div>
@@ -36,10 +36,10 @@
         {{-- Sidebar: customer + controls --}}
         <div class="space-y-6">
             <div class="lf-card p-5">
-                <h3 class="mb-3 text-sm font-semibold text-slate-900">Customer</h3>
-                <p class="font-medium text-slate-800">{{ $ticket->user?->name ?? 'Unknown' }}</p>
+                <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Customer') }}</h3>
+                <p class="font-medium text-slate-800">{{ $ticket->user?->name ?? __('Unknown') }}</p>
                 <p class="text-sm text-slate-500">{{ $ticket->user?->email }}</p>
-                <p class="mt-1 text-xs text-slate-400">Plan: {{ $ticket->user?->plan?->name ?? 'Free' }}</p>
+                <p class="mt-1 text-xs text-slate-400">{{ __('Plan: :plan', ['plan' => $ticket->user?->plan?->name ?? __('Free')]) }}</p>
                 @if ($ticket->user)
                     <a href="{{ route('admin.users.show', $ticket->user) }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700">
                         View customer
@@ -49,22 +49,22 @@
             </div>
 
             <div class="lf-card p-5">
-                <h3 class="mb-3 text-sm font-semibold text-slate-900">Manage</h3>
+                <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Manage') }}</h3>
                 <form method="POST" action="{{ route('admin.tickets.update', $ticket) }}" class="space-y-3">
                     @csrf @method('PUT')
                     <div>
-                        <label class="lf-label" for="status">Status</label>
+                        <label class="lf-label" for="status">{{ __('Status') }}</label>
                         <select id="status" name="status" class="lf-input">
-                            @foreach ($statuses as $k => $l)<option value="{{ $k }}" @selected($ticket->status === $k)>{{ $l }}</option>@endforeach
+                            @foreach ($statuses as $k => $l)<option value="{{ $k }}" @selected($ticket->status === $k)>{{ __($l) }}</option>@endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="lf-label" for="priority">Priority</label>
+                        <label class="lf-label" for="priority">{{ __('Priority') }}</label>
                         <select id="priority" name="priority" class="lf-input">
-                            @foreach ($priorities as $k => $l)<option value="{{ $k }}" @selected($ticket->priority === $k)>{{ $l }}</option>@endforeach
+                            @foreach ($priorities as $k => $l)<option value="{{ $k }}" @selected($ticket->priority === $k)>{{ __($l) }}</option>@endforeach
                         </select>
                     </div>
-                    <button type="submit" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">Update ticket</button>
+                    <button type="submit" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">{{ __('Update ticket') }}</button>
                 </form>
             </div>
         </div>

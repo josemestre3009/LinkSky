@@ -1,5 +1,5 @@
-<x-admin-layout title="Billing">
-    <x-slot:header>Billing &amp; revenue</x-slot:header>
+<x-admin-layout :title="__('Billing')">
+    <x-slot:header>{{ __('Billing & revenue') }}</x-slot:header>
 
     @if (session('status'))<div class="mb-5 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ session('status') }}</div>@endif
 
@@ -14,20 +14,20 @@
         <div class="lf-card p-5">
             <span class="text-sm font-medium text-slate-500">MRR</span>
             <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $money($stats['mrr']) }}</p>
-            <p class="mt-1 text-xs text-slate-400">Monthly recurring revenue</p>
+            <p class="mt-1 text-xs text-slate-400">{{ __('Monthly recurring revenue') }}</p>
         </div>
         <div class="lf-card p-5">
-            <span class="text-sm font-medium text-slate-500">Revenue this month</span>
+            <span class="text-sm font-medium text-slate-500">{{ __('Revenue this month') }}</span>
             <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $money($stats['revenue_month']) }}</p>
-            <p class="mt-1 text-xs text-slate-400">Completed payments since the 1st</p>
+            <p class="mt-1 text-xs text-slate-400">{{ __('Completed payments since the 1st') }}</p>
         </div>
         <div class="lf-card p-5">
-            <span class="text-sm font-medium text-slate-500">Total revenue</span>
+            <span class="text-sm font-medium text-slate-500">{{ __('Total revenue') }}</span>
             <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $money($stats['revenue_total']) }}</p>
-            <p class="mt-1 text-xs text-slate-400">All completed payments</p>
+            <p class="mt-1 text-xs text-slate-400">{{ __('All completed payments') }}</p>
         </div>
         <div class="lf-card p-5">
-            <span class="text-sm font-medium text-slate-500">Active subscriptions</span>
+            <span class="text-sm font-medium text-slate-500">{{ __('Active subscriptions') }}</span>
             <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ number_format($stats['active_subs']) }}</p>
             <p class="mt-1 text-xs text-slate-400">{{ number_format($stats['paying_users']) }} paying {{ \Illuminate\Support\Str::plural('user', $stats['paying_users']) }}</p>
         </div>
@@ -36,9 +36,9 @@
     {{-- Subscriptions --}}
     <div class="mt-8">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-sm font-semibold text-slate-900">Subscriptions</h3>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('Subscriptions') }}</h3>
             <div class="flex flex-wrap gap-1.5 text-xs">
-                <a href="{{ route('admin.billing', array_merge(request()->query(), ['sub_status' => null, 'subs' => 1])) }}" @class(['rounded-md px-2.5 py-1 font-medium', 'bg-slate-900 text-white' => ! $subStatus, 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $subStatus])>All</a>
+                <a href="{{ route('admin.billing', array_merge(request()->query(), ['sub_status' => null, 'subs' => 1])) }}" @class(['rounded-md px-2.5 py-1 font-medium', 'bg-slate-900 text-white' => ! $subStatus, 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $subStatus])>{{ __('All') }}</a>
                 @foreach ($subStatuses as $st)
                     <a href="{{ route('admin.billing', array_merge(request()->query(), ['sub_status' => $st, 'subs' => 1])) }}" @class(['rounded-md px-2.5 py-1 font-medium capitalize', 'bg-slate-900 text-white' => $subStatus === $st, 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $subStatus !== $st])>{{ str_replace('_', ' ', $st) }}</a>
                 @endforeach
@@ -49,11 +49,11 @@
                 <table class="w-full text-sm">
                     <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-400 uppercase">
                         <tr>
-                            <th class="px-5 py-3 font-medium">User</th>
-                            <th class="px-5 py-3 font-medium">Plan</th>
-                            <th class="px-5 py-3 font-medium">Status</th>
-                            <th class="px-5 py-3 font-medium">Gateway</th>
-                            <th class="px-5 py-3 font-medium">Renews</th>
+                            <th class="px-5 py-3 font-medium">{{ __('User') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Plan') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Status') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Gateway') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Renews') }}</th>
                             <th class="px-5 py-3"></th>
                         </tr>
                     </thead>
@@ -62,21 +62,21 @@
                             <tr>
                                 <td class="px-5 py-3 text-slate-700">{{ $sub->user?->email ?? '—' }}</td>
                                 <td class="px-5 py-3 text-slate-700">{{ $sub->plan?->name ?? '—' }}</td>
-                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $subBadge[$sub->status] ?? 'bg-slate-100 text-slate-500' }}">{{ str_replace('_', ' ', ucfirst($sub->status)) }}</span></td>
+                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $subBadge[$sub->status] ?? 'bg-slate-100 text-slate-500' }}">{{ __(str_replace('_', ' ', ucfirst($sub->status))) }}</span></td>
                                 <td class="px-5 py-3 text-slate-500 capitalize">{{ $sub->gateway }}</td>
                                 <td class="px-5 py-3 text-slate-500">{{ $sub->renews_at?->format('M j, Y') ?? '—' }}</td>
                                 <td class="px-5 py-3 text-right">
                                     @if ($sub->isActive())
-                                        <form method="POST" action="{{ route('admin.billing.subscriptions.update', $sub) }}" data-confirm="Cancel this subscription and move the user to Free?" data-confirm-ok="Cancel subscription">
+                                        <form method="POST" action="{{ route('admin.billing.subscriptions.update', $sub) }}" data-confirm="{{ __('Cancel this subscription and move the user to Free?') }}" data-confirm-ok="{{ __('Cancel subscription') }}">
                                             @csrf @method('PUT')
                                             <input type="hidden" name="action" value="cancel">
-                                            <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600">Cancel</button>
+                                            <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600">{{ __('Cancel') }}</button>
                                         </form>
                                     @endif
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">No subscriptions found.</td></tr>
+                            <tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">{{ __('No subscriptions found.') }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -88,9 +88,9 @@
     {{-- Transactions --}}
     <div class="mt-8">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-sm font-semibold text-slate-900">Transactions</h3>
+            <h3 class="text-sm font-semibold text-slate-900">{{ __('Transactions') }}</h3>
             <div class="flex flex-wrap gap-1.5 text-xs">
-                <a href="{{ route('admin.billing', array_merge(request()->query(), ['pay_status' => null, 'pay' => 1])) }}" @class(['rounded-md px-2.5 py-1 font-medium', 'bg-slate-900 text-white' => ! $payStatus, 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $payStatus])>All</a>
+                <a href="{{ route('admin.billing', array_merge(request()->query(), ['pay_status' => null, 'pay' => 1])) }}" @class(['rounded-md px-2.5 py-1 font-medium', 'bg-slate-900 text-white' => ! $payStatus, 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $payStatus])>{{ __('All') }}</a>
                 @foreach ($payStatuses as $st)
                     <a href="{{ route('admin.billing', array_merge(request()->query(), ['pay_status' => $st, 'pay' => 1])) }}" @class(['rounded-md px-2.5 py-1 font-medium capitalize', 'bg-slate-900 text-white' => $payStatus === $st, 'bg-slate-100 text-slate-600 hover:bg-slate-200' => $payStatus !== $st])>{{ $st }}</a>
                 @endforeach
@@ -101,11 +101,11 @@
                 <table class="w-full text-sm">
                     <thead class="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-400 uppercase">
                         <tr>
-                            <th class="px-5 py-3 font-medium">User</th>
-                            <th class="px-5 py-3 font-medium">Plan</th>
-                            <th class="px-5 py-3 font-medium">Amount</th>
-                            <th class="px-5 py-3 font-medium">Status</th>
-                            <th class="px-5 py-3 font-medium">Date</th>
+                            <th class="px-5 py-3 font-medium">{{ __('User') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Plan') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Amount') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Status') }}</th>
+                            <th class="px-5 py-3 font-medium">{{ __('Date') }}</th>
                             <th class="px-5 py-3"></th>
                         </tr>
                     </thead>
@@ -115,20 +115,20 @@
                                 <td class="px-5 py-3 text-slate-700">{{ $payment->user?->email ?? '—' }}</td>
                                 <td class="px-5 py-3 text-slate-500">{{ $payment->plan?->name ?? '—' }}</td>
                                 <td class="px-5 py-3 font-medium text-slate-900">{{ $payment->currency }} {{ number_format((float) $payment->amount, 2) }}</td>
-                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $payBadge[$payment->status] ?? 'bg-slate-100 text-slate-500' }}">{{ ucfirst($payment->status) }}</span></td>
+                                <td class="px-5 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $payBadge[$payment->status] ?? 'bg-slate-100 text-slate-500' }}">{{ __(ucfirst($payment->status)) }}</span></td>
                                 <td class="px-5 py-3 text-slate-500">{{ $payment->created_at?->format('M j, Y') }}</td>
                                 <td class="px-5 py-3 text-right">
                                     @if ($payment->status === 'completed')
-                                        <form method="POST" action="{{ route('admin.billing.payments.update', $payment) }}" data-confirm="Mark this payment as refunded? This records the refund only; issue the actual refund in your gateway." data-confirm-ok="Mark refunded">
+                                        <form method="POST" action="{{ route('admin.billing.payments.update', $payment) }}" data-confirm="{{ __('Mark this payment as refunded? This records the refund only; issue the actual refund in your gateway.') }}" data-confirm-ok="{{ __('Mark refunded') }}">
                                             @csrf @method('PUT')
                                             <input type="hidden" name="action" value="refund">
-                                            <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50">Refund</button>
+                                            <button type="submit" class="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50">{{ __('Refund') }}</button>
                                         </form>
                                     @endif
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">No transactions found.</td></tr>
+                            <tr><td colspan="6" class="px-5 py-8 text-center text-sm text-slate-400">{{ __('No transactions found.') }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>
