@@ -103,6 +103,12 @@
             <input type="hidden" name="social" id="bio-field-social">
             <input type="hidden" name="blocks" id="bio-field-blocks">
 
+            @if (! $page && request()->boolean('onboarding'))
+                <div class="rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 to-violet-50 p-5">
+                    <div class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">1</span><div><h2 class="font-semibold text-slate-900">{{ __('Welcome! Create your first Bio page') }}</h2><p class="mt-1 text-sm text-slate-600">{{ __('Choose your address, add your profile and links, then publish. You can change everything later.') }}</p></div></div>
+                </div>
+            @endif
+
             {{-- page bar --}}
             <div class="lf-card grid gap-4 p-5 sm:grid-cols-2">
                 <div>

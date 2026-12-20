@@ -77,7 +77,7 @@ class CreateNewUser implements CreatesNewUsers
 
         $postman = app(Postman::class);
         $postman->send('welcome', $user->email, [
-            'name' => $user->name, 'email' => $user->email, 'action_url' => route('dashboard'),
+            'name' => $user->name, 'email' => $user->email, 'action_url' => route('bio.create', ['onboarding' => 1]),
         ]);
         $postman->send('admin_new_user', User::where('role', 'admin')->pluck('email')->all(), [
             'customer_name' => $user->name, 'customer_email' => $user->email, 'action_url' => route('admin.users.show', $user),
