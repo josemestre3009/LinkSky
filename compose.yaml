@@ -36,7 +36,7 @@ services:
         condition: service_healthy
     volumes:
       - storage:/var/www/html/storage
-    ports:
+    expose:
       - "80"
 
   worker:
