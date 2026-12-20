@@ -115,7 +115,7 @@ class QrBioPixelTest extends TestCase
         $this->actingAs($user)->post('/bio/preview', [
             'slug' => 'x',
             'blocks' => json_encode([['type' => 'spacer', 'size' => 'lg']]),
-        ])->assertOk()->assertSee('height: 52px', false);
+        ])->assertOk()->assertSee('h-[52px]', false);
     }
 
     public function test_reserved_bio_handle_is_rejected(): void
