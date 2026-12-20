@@ -86,6 +86,14 @@ function init(root) {
     $$('[data-design-step]').forEach((button) => button.addEventListener('click', () => showDesignStep(designSteps.indexOf(button.dataset.designStep))));
     $('[data-design-prev]')?.addEventListener('click', () => showDesignStep(designStep - 1));
     $('[data-design-next]')?.addEventListener('click', () => showDesignStep(designStep + 1));
+    $$('[data-color-picker]').forEach((input) => input.addEventListener('input', () => {
+        const output = input.parentElement?.querySelector('[data-color-value]');
+        if (output) output.textContent = input.value.toUpperCase();
+    }));
+    $('#bio-grad-angle')?.addEventListener('input', (event) => {
+        const output = $('#bio-grad-angle-value');
+        if (output) output.textContent = `${event.target.value}°`;
+    });
 
     // ---- design / settings gather ---------------------------------------
     const activeAttr = (sel, attr) => ($(`[${sel}][aria-pressed="true"]`)?.getAttribute(attr)) || null;
@@ -144,6 +152,9 @@ function init(root) {
         if (b.style) $('#bio-btn-style').value = b.style;
         if (b.shape) $('#bio-btn-shape').value = b.shape;
         if (b.shadow) $('#bio-btn-shadow').value = b.shadow;
+        $$('[data-color-picker]').forEach((input) => { const output = input.parentElement?.querySelector('[data-color-value]'); if (output) output.textContent = input.value.toUpperCase(); });
+        const angleOutput = $('#bio-grad-angle-value');
+        if (angleOutput) angleOutput.textContent = `${$('#bio-grad-angle').value}°`;
         ['bio-font', 'bio-btn-style', 'bio-btn-shape', 'bio-btn-shadow'].forEach((id) => $$(`[data-design-select="${id}"]`).forEach((item) => item.setAttribute('aria-pressed', item.dataset.value === document.getElementById(id).value ? 'true' : 'false')));
         $('#bio-btn-frosted').checked = !!b.frosted;
         sync();
