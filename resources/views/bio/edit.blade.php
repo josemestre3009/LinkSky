@@ -389,8 +389,16 @@
                     @if ($page)<a href="{{ url('/'.$page->slug) }}" target="_blank" rel="noopener" class="text-sm font-medium text-brand-600 hover:text-brand-700">View bio</a>@endif
                 </div>
                 <div class="mt-4 flex justify-center">
-                    <div class="overflow-hidden rounded-[2rem] border-[6px] border-slate-900 bg-white shadow-xl" style="width:300px;height:600px">
-                        <iframe id="bio-preview-frame" class="h-full w-full" title="Bio preview"></iframe>
+                    <div class="relative w-full max-w-[330px]">
+                        {{-- Generic modern-phone shell: decoration only; iframe remains the real responsive viewport. --}}
+                        <div class="pointer-events-none absolute -left-[3px] top-28 h-16 w-[3px] rounded-l bg-slate-700"></div>
+                        <div class="pointer-events-none absolute -left-[3px] top-48 h-24 w-[3px] rounded-l bg-slate-700"></div>
+                        <div class="pointer-events-none absolute -right-[3px] top-40 h-24 w-[3px] rounded-r bg-slate-700"></div>
+                        <div class="relative aspect-[9/19.5] overflow-hidden rounded-[3rem] border-[7px] border-slate-950 bg-white shadow-[0_24px_55px_-20px_rgba(15,23,42,.55),inset_0_0_0_1px_rgba(255,255,255,.2)] ring-1 ring-slate-400">
+                            <div class="pointer-events-none absolute left-1/2 top-2 z-10 h-[25px] w-[88px] -translate-x-1/2 rounded-full bg-black shadow-sm"></div>
+                            <div class="pointer-events-none absolute inset-y-2 right-[3px] z-10 w-[3px] rounded-full bg-white/60 blur-[1px]"></div>
+                            <iframe id="bio-preview-frame" class="h-full w-full border-0 bg-white" title="Bio preview"></iframe>
+                        </div>
                     </div>
                 </div>
             </div>
