@@ -1,5 +1,5 @@
-<x-app-layout title="Create link">
-    <x-slot:header>Create link</x-slot:header>
+<x-app-layout :title="__('Create link')">
+    <x-slot:header>{{ __('Create link') }}</x-slot:header>
 
     <div class="mx-auto max-w-2xl">
         @if (session('error'))
@@ -10,7 +10,7 @@
             @include('links.partials.form', [
                 'action' => route('links.store'),
                 'method' => 'POST',
-                'submitLabel' => 'Create link',
+                'submitLabel' => __('Create link'),
                 'link' => null,
                 'domain' => $domain,
                 'suggestion' => $suggestion,

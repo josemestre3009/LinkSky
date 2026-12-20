@@ -1,10 +1,10 @@
-<x-app-layout title="Bulk &amp; import">
-    <x-slot:header>Bulk &amp; import</x-slot:header>
+<x-app-layout :title="__('Bulk & import')">
+    <x-slot:header>{{ __('Bulk & import') }}</x-slot:header>
 
     <div class="mb-5">
         <a href="{{ route('links.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-slate-700">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            Back to links
+            {{ __('Back to links') }}
         </a>
     </div>
 
@@ -37,37 +37,37 @@
     <div class="grid gap-6 lg:grid-cols-2">
         {{-- Paste a list of URLs --}}
         <div class="lf-card p-6">
-            <h3 class="text-base font-semibold text-slate-900">Bulk shorten</h3>
-            <p class="mt-1 text-sm text-slate-500">Paste one URL per line. Each gets an auto-generated short link.</p>
+            <h3 class="text-base font-semibold text-slate-900">{{ __('Bulk shorten') }}</h3>
+            <p class="mt-1 text-sm text-slate-500">{{ __('Paste one URL per line. Each gets an auto-generated short link.') }}</p>
             <form method="POST" action="{{ route('links.bulk.store') }}" class="mt-4 space-y-4">
                 @csrf
                 <textarea name="urls" rows="9" class="lf-input font-mono text-xs" placeholder="https://example.com/page-one&#10;https://example.com/page-two&#10;https://example.com/page-three" required>{{ old('urls') }}</textarea>
                 @error('urls') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
                 @include('links.partials.bulk-meta')
-                <button type="submit" class="lf-btn">Shorten all</button>
+                <button type="submit" class="lf-btn">{{ __('Shorten all') }}</button>
             </form>
         </div>
 
         {{-- Import a CSV / Bitly export --}}
         <div class="lf-card p-6">
-            <h3 class="text-base font-semibold text-slate-900">Import from CSV</h3>
-            <p class="mt-1 text-sm text-slate-500">Upload a CSV or a <span class="font-medium">Bitly export</span>. Columns are auto-detected.</p>
+            <h3 class="text-base font-semibold text-slate-900">{{ __('Import from CSV') }}</h3>
+            <p class="mt-1 text-sm text-slate-500">{{ __('Upload a CSV or a Bitly export. Columns are auto-detected.') }}</p>
             <form method="POST" action="{{ route('links.import') }}" enctype="multipart/form-data" class="mt-4 space-y-4">
                 @csrf
                 <label class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 px-4 py-8 text-center transition hover:border-brand-300 hover:bg-brand-50/40">
                     <svg class="h-7 w-7 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-                    <span class="text-sm font-medium text-slate-600">Choose a .csv file</span>
+                    <span class="text-sm font-medium text-slate-600">{{ __('Choose a .csv file') }}</span>
                     <input type="file" name="file" accept=".csv,text/csv,text/plain" class="block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-slate-200 file:px-3 file:py-1.5 file:text-xs file:font-medium" required>
                 </label>
                 @error('file') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
                 @include('links.partials.bulk-meta')
-                <button type="submit" class="lf-btn">Import CSV</button>
+                <button type="submit" class="lf-btn">{{ __('Import CSV') }}</button>
             </form>
             <details class="mt-4 text-xs text-slate-500">
-                <summary class="cursor-pointer font-medium text-slate-600 [&::-webkit-details-marker]:hidden">Expected format</summary>
+                <summary class="cursor-pointer font-medium text-slate-600 [&::-webkit-details-marker]:hidden">{{ __('Expected format') }}</summary>
                 <p class="mt-2">First row may be a header. Recognised columns: <code class="rounded bg-slate-100 px-1">long url</code>, <code class="rounded bg-slate-100 px-1">alias</code> (or Bitly <code class="rounded bg-slate-100 px-1">bitlink</code>), <code class="rounded bg-slate-100 px-1">title</code>, <code class="rounded bg-slate-100 px-1">tags</code>. With no header, columns are read in that order.</p>
                 <a class="mt-2 inline-block font-medium text-brand-600 hover:underline" download="linkforge-sample.csv"
-                   href="data:text/csv;charset=utf-8,long%20url,alias,title,tags%0Ahttps://example.com/spring,spring,Spring%20landing,sale%0Ahttps://example.com/blog,,Blog%20post,content">Download sample CSV</a>
+                   href="data:text/csv;charset=utf-8,long%20url,alias,title,tags%0Ahttps://example.com/spring,spring,Spring%20landing,sale%0Ahttps://example.com/blog,,Blog%20post,content">{{ __('Download sample CSV') }}</a>
             </details>
         </div>
     </div>

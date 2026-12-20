@@ -1,12 +1,12 @@
-<x-app-layout title="Edit link">
-    <x-slot:header>Edit link</x-slot:header>
+<x-app-layout :title="__('Edit link')">
+    <x-slot:header>{{ __('Edit link') }}</x-slot:header>
 
     <div class="mx-auto max-w-2xl">
         <div class="lf-card p-6 sm:p-8">
             @include('links.partials.form', [
                 'action' => route('links.update', $link),
                 'method' => 'PUT',
-                'submitLabel' => 'Save changes',
+                'submitLabel' => __('Save changes'),
                 'link' => $link,
                 'domain' => $domain,
                 'suggestion' => null,
