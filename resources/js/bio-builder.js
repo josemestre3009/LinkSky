@@ -234,6 +234,7 @@ function init(root) {
     const schedulePreview = () => { clearTimeout(timer); timer = setTimeout(preview, 350); };
 
     async function preview() {
+        const frame = $('#bio-preview-frame');
         const body = new URLSearchParams({
             _token: csrf,
             slug: $('#bio-slug')?.value || 'preview',
@@ -244,9 +245,15 @@ function init(root) {
             blocks: $('#bio-field-blocks').value,
         });
         try {
-            const res = await fetch(root.dataset.previewUrl, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf, 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-            if (res.ok) $('#bio-preview-frame').srcdoc = await res.text();
-        } catch { /* ignore */ }
+            const url = new URL(root.dataset.previewUrl, window.location.href);
+            url.protocol = window.location.protocol;
+            const res = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-TOKEN': csrf, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/html' }, body });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            frame.srcdoc = await res.text();
+        } catch (error) {
+            frame.srcdoc = `<p style="padding:24px;font:14px system-ui;color:#b91c1c">Preview unavailable (${error.message}). Reload the page and try again.</p>`;
+            console.error('Bio preview failed:', error);
+        }
     }
 
     // ---- events ----------------------------------------------------------
