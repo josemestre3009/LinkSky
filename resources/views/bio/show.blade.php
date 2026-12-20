@@ -62,9 +62,8 @@
         .bio-html a { text-decoration: underline; }
         .bio-html ul, .bio-html ol { padding-left: 1.25rem; list-style: revert; }
         .bio-html h1, .bio-html h2, .bio-html h3 { font-weight: 700; }
-        .bio-carousel { scrollbar-width: thin; }
-        .bio-carousel::-webkit-scrollbar { height: 6px; }
-        .bio-carousel::-webkit-scrollbar-thumb { background: color-mix(in srgb, currentColor 25%, transparent); border-radius: 9999px; }
+        .bio-carousel { scrollbar-width: none; }
+        .bio-carousel::-webkit-scrollbar { display: none; }
         @if ($isPreview ?? false)
         html { scrollbar-width: none; }
         html::-webkit-scrollbar { display: none; }
@@ -224,10 +223,19 @@
                         </a>
                         @break
                     @case('carousel')
-                        <div class="bio-carousel flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
-                            @foreach (($content['images'] ?? []) as $img)
-                                <img src="{{ $img }}" alt="" class="h-48 w-72 shrink-0 snap-center rounded-2xl object-cover shadow-sm">
-                            @endforeach
+                        <div class="bio-carousel-wrap group relative" data-carousel>
+                            <div class="bio-carousel flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl shadow-sm">
+                                @foreach (($content['images'] ?? []) as $img)
+                                    <img src="{{ $img }}" alt="" loading="lazy" class="aspect-[4/3] w-full shrink-0 snap-center object-cover">
+                                @endforeach
+                            </div>
+                            @if (count($content['images'] ?? []) > 1)
+                                <button type="button" data-carousel-prev aria-label="Previous image" class="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-xl text-white opacity-0 backdrop-blur transition hover:bg-black/75 group-hover:opacity-100 focus:opacity-100">&lsaquo;</button>
+                                <button type="button" data-carousel-next aria-label="Next image" class="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-xl text-white opacity-0 backdrop-blur transition hover:bg-black/75 group-hover:opacity-100 focus:opacity-100">&rsaquo;</button>
+                                <div class="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/35 px-2 py-1.5 backdrop-blur" data-carousel-dots>
+                                    @foreach (($content['images'] ?? []) as $img)<button type="button" aria-label="Show image {{ $loop->iteration }}" class="h-1.5 w-1.5 rounded-full bg-white/50 transition"></button>@endforeach
+                                </div>
+                            @endif
                         </div>
                         @break
                     @case('paypal')
@@ -321,6 +329,22 @@
             }
             tick();
             setInterval(tick, 1000);
+
+            document.querySelectorAll('[data-carousel]').forEach(function (root) {
+                var track = root.querySelector('.bio-carousel'), slides = Array.from(track.children), dots = Array.from(root.querySelectorAll('[data-carousel-dots] button'));
+                if (slides.length < 2) return;
+                var index = 0, timer;
+                function show(next) { index = (next + slides.length) % slides.length; track.scrollTo({ left: slides[index].offsetLeft, behavior: 'smooth' }); dots.forEach(function (dot, i) { dot.classList.toggle('bg-white', i === index); dot.classList.toggle('bg-white/50', i !== index); }); }
+                function play() { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(index + 1); }, 4000); }
+                function stop() { clearInterval(timer); }
+                root.querySelector('[data-carousel-prev]').onclick = function () { stop(); show(index - 1); play(); };
+                root.querySelector('[data-carousel-next]').onclick = function () { stop(); show(index + 1); play(); };
+                dots.forEach(function (dot, i) { dot.onclick = function () { stop(); show(i); play(); }; });
+                root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', play);
+                root.addEventListener('focusin', stop); root.addEventListener('focusout', play);
+                track.addEventListener('scrollend', function () { index = Math.round(track.scrollLeft / track.clientWidth); show(index); });
+                show(0); play();
+            });
         })();
     </script>
 </body>

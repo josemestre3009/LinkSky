@@ -137,6 +137,19 @@ class QrBioPixelTest extends TestCase
         ])->assertOk()->assertSee('h-6', false);
     }
 
+    public function test_bio_preview_renders_enhanced_carousel(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/bio/preview', [
+            'slug' => 'x',
+            'blocks' => json_encode([['type' => 'carousel', 'text' => "https://example.com/a.jpg\nhttps://example.com/b.jpg"]]),
+        ])->assertOk()
+            ->assertSee('data-carousel-prev', false)
+            ->assertSee('data-carousel-dots', false)
+            ->assertSee('setInterval(function () { show(index + 1); }, 4000)', false);
+    }
+
     public function test_reserved_bio_handle_is_rejected(): void
     {
         $user = User::factory()->create();

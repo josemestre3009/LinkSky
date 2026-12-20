@@ -23,6 +23,14 @@ function init(root) {
         inp.addEventListener('change', () => { if (inp.files[0]) cb(inp.files[0]); });
         inp.click();
     }
+    function pickFiles(cb) {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'image/*';
+        inp.multiple = true;
+        inp.addEventListener('change', () => { if (inp.files.length) cb(Array.from(inp.files)); });
+        inp.click();
+    }
     async function uploadImage(file) {
         const fd = new FormData();
         fd.append('image', file);
@@ -174,6 +182,8 @@ function init(root) {
             }).join('');
             const uploadBtn = blk.type === 'image'
                 ? `<button type="button" data-upload-block="${i}" class="mt-2 text-sm font-medium text-brand-600 hover:text-brand-700">Upload image instead</button>`
+                : ['carousel', 'gallery'].includes(blk.type)
+                    ? `<button type="button" data-upload-images="${i}" class="mt-2 text-sm font-medium text-brand-600 hover:text-brand-700">Upload images</button>`
                 : fileBlocks.includes(blk.type)
                     ? `<button type="button" data-upload-file="${i}" class="mt-2 text-sm font-medium text-brand-600 hover:text-brand-700">Upload file instead</button>`
                     : '';
@@ -288,6 +298,7 @@ function init(root) {
         else if (t.dataset.blockUp != null) { const i = +t.dataset.blockUp; if (i > 0) { [blocks[i - 1], blocks[i]] = [blocks[i], blocks[i - 1]]; renderBlocks(); sync(); } }
         else if (t.dataset.blockDown != null) { const i = +t.dataset.blockDown; if (i < blocks.length - 1) { [blocks[i + 1], blocks[i]] = [blocks[i], blocks[i + 1]]; renderBlocks(); sync(); } }
         else if (t.dataset.uploadBlock != null) { const i = +t.dataset.uploadBlock; pickFile(async (file) => { const url = await uploadImage(file); if (url) { blocks[i].url = url; renderBlocks(); sync(); } }); }
+        else if (t.dataset.uploadImages != null) { const i = +t.dataset.uploadImages; pickFiles(async (files) => { const urls = (await Promise.all(files.map(uploadImage))).filter(Boolean); if (urls.length) { blocks[i].text = [blocks[i].text, ...urls].filter(Boolean).join('\n'); renderBlocks(); sync(); } }); }
         else if (t.dataset.uploadFile != null) { const i = +t.dataset.uploadFile; pickFile(async (file) => { const url = await uploadFile(file); if (url) { blocks[i].url = url; renderBlocks(); sync(); } }, 'audio/*,video/*,application/pdf'); }
     });
     $$('[data-add-block]').forEach((b) => b.addEventListener('click', () => { blocks.push({ type: b.dataset.addBlock, label: '', url: '', text: '' }); renderBlocks(); sync(); }));
