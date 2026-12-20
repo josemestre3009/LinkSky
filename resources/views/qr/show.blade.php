@@ -1,8 +1,8 @@
-<x-app-layout title="QR code">
-    <x-slot:header>QR code</x-slot:header>
+<x-app-layout :title="__('QR code')">
+    <x-slot:header>{{ __('QR code') }}</x-slot:header>
 
     <div class="mb-5 flex items-center gap-3">
-        <a href="{{ route('links.index') }}" class="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" title="Back to links">
+        <a href="{{ route('links.index') }}" class="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" title="{{ __('Back to links') }}">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         </a>
         <a href="{{ $url }}" target="_blank" rel="noopener" class="font-medium text-brand-700 hover:underline">{{ $link->shortUrl() }}</a>
@@ -19,22 +19,22 @@
         <div class="lf-card space-y-5 p-6">
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
-                    <label for="qr-fg" class="lf-label">Foreground</label>
+                    <label for="qr-fg" class="lf-label">{{ __('Foreground') }}</label>
                     <input id="qr-fg" type="color" value="#0f172a" class="h-10 w-full cursor-pointer rounded-lg border border-slate-300 bg-white p-1">
                 </div>
                 <div>
-                    <label for="qr-bg" class="lf-label">Background</label>
+                    <label for="qr-bg" class="lf-label">{{ __('Background') }}</label>
                     <input id="qr-bg" type="color" value="#ffffff" class="h-10 w-full cursor-pointer rounded-lg border border-slate-300 bg-white p-1">
                 </div>
             </div>
 
             <div>
-                <label for="qr-size" class="lf-label">Size <span id="qr-size-val" class="font-normal text-slate-400">320px</span></label>
+                <label for="qr-size" class="lf-label">{{ __('Size') }} <span id="qr-size-val" class="font-normal text-slate-400">320px</span></label>
                 <input id="qr-size" type="range" min="160" max="640" step="20" value="320" class="w-full accent-brand-600">
             </div>
 
             <div>
-                <label class="lf-label">Format</label>
+                <label class="lf-label">{{ __('Format') }}</label>
                 <div class="inline-flex rounded-lg border border-slate-200 p-1">
                     <button type="button" data-fmt="svg" class="qr-fmt rounded-md bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700">SVG</button>
                     <button type="button" data-fmt="png" class="qr-fmt rounded-md px-4 py-1.5 text-sm font-medium text-slate-500">PNG</button>
@@ -48,7 +48,7 @@
                 </a>
             </div>
 
-            <p class="text-xs text-slate-400">Scans of this QR code are tracked as clicks on the link.</p>
+            <p class="text-xs text-slate-400">{{ __('Scans of this QR code are tracked as clicks on the link.') }}</p>
         </div>
     </div>
 

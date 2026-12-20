@@ -10,6 +10,8 @@ import { jsPDF } from 'jspdf';
 const QR_SIZE = 1000;
 
 const root = document.getElementById('qr-builder');
+const translations = JSON.parse(document.getElementById('qr-translations')?.textContent || '{}');
+const t = (text) => translations[text] || text;
 if (root) init(root);
 
 // Saved-thumbnail rendering on the QR index grid.
@@ -282,7 +284,7 @@ function init(root) {
     if (tplCard) {
         $$('#qr-templates .group').forEach(wireChip);
         $('#qr-save-template')?.addEventListener('click', async () => {
-            const name = (prompt('Template name') || '').trim();
+            const name = (prompt(t('Template name')) || '').trim();
             if (!name) return;
             await render();
             try {
@@ -298,7 +300,7 @@ function init(root) {
                 span.className = 'group relative inline-flex';
                 const designAttr = JSON.stringify(tpl.design).replace(/'/g, '&#39;');
                 const safeName = (tpl.name || '').replace(/</g, '&lt;');
-                span.innerHTML = `<button type="button" data-template-design='${designAttr}' class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-400 hover:bg-brand-50">${safeName}</button><button type="button" data-template-delete="${tpl.id}" title="Delete template" class="absolute -right-1.5 -top-1.5 hidden h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[11px] leading-none text-white group-hover:flex">&times;</button>`;
+                span.innerHTML = `<button type="button" data-template-design='${designAttr}' class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-400 hover:bg-brand-50">${safeName}</button><button type="button" data-template-delete="${tpl.id}" title="${t('Delete template')}" class="absolute -right-1.5 -top-1.5 hidden h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[11px] leading-none text-white group-hover:flex">&times;</button>`;
                 $('#qr-templates').appendChild(span);
                 wireChip(span);
             } catch { /* ignore */ }

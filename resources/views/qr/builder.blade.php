@@ -8,9 +8,9 @@
     $val = fn ($k, $d = '') => e($data[$k] ?? $d);
     $dz = fn ($k, $d) => $design[$k] ?? $d;
     $types = [
-        'link' => 'Link', 'text' => 'Text', 'wifi' => 'WiFi', 'vcard' => 'vCard',
-        'email' => 'Email', 'sms' => 'SMS', 'phone' => 'Phone', 'whatsapp' => 'WhatsApp',
-        'event' => 'Event', 'geo' => 'Location', 'crypto' => 'Crypto',
+        'link' => __('Link'), 'text' => __('Text'), 'wifi' => 'WiFi', 'vcard' => 'vCard',
+        'email' => __('Email'), 'sms' => 'SMS', 'phone' => __('Phone'), 'whatsapp' => 'WhatsApp',
+        'event' => __('Event'), 'geo' => __('Location'), 'crypto' => __('Crypto'),
     ];
     $typeIcons = [
         'link' => '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>',
@@ -27,8 +27,13 @@
     ];
 @endphp
 
-<x-app-layout :title="$qr ? 'Edit QR code' : 'Create QR code'">
-    <x-slot:header>{{ $qr ? 'Edit QR code' : 'Create QR code' }}</x-slot:header>
+<x-app-layout :title="$qr ? __('Edit QR code') : __('Create QR code')">
+    <x-slot:header>{{ $qr ? __('Edit QR code') : __('Create QR code') }}</x-slot:header>
+
+    <script type="application/json" id="qr-translations">{!! json_encode([
+        'Template name' => __('Template name'),
+        'Delete template' => __('Delete template'),
+    ], JSON_HEX_TAG | JSON_HEX_APOS) !!}</script>
 
     @if (session('error'))
         <div class="mb-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">{{ session('error') }}</div>
@@ -50,15 +55,15 @@
 
             {{-- Name --}}
             <div class="lf-card p-5">
-                <label class="lf-label" for="qr-name">QR code name</label>
-                <input id="qr-name" name="name" type="text" value="{{ e($qr->name ?? '') }}" class="lf-input" placeholder="e.g. Spring campaign">
+                <label class="lf-label" for="qr-name">{{ __('QR code name') }}</label>
+                <input id="qr-name" name="name" type="text" value="{{ e($qr->name ?? '') }}" class="lf-input" placeholder="{{ __('e.g. Spring campaign') }}">
                 @error('name') <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p> @enderror
 
                 @if (! $boundLink)
                     <label class="mt-4 flex items-center gap-2 text-sm text-slate-600" data-dynamic-wrap @class(['hidden' => $type !== 'link'])>
                         <input type="checkbox" name="is_dynamic" id="qr-dynamic" value="1" @checked($qr->is_dynamic ?? true)
                                class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500/30">
-                        <span><span class="font-medium text-slate-700">Dynamic.</span> Encode a short link so the destination stays editable and every scan is tracked.</span>
+                        <span><span class="font-medium text-slate-700">{{ __('Dynamic.') }}</span> {{ __('Encode a short link so the destination stays editable and every scan is tracked.') }}</span>
                     </label>
                 @endif
             </div>
@@ -66,10 +71,10 @@
             {{-- Design templates --}}
             <div class="lf-card p-5" id="qr-templates-card" data-store-url="{{ route('qr.templates.store') }}" data-destroy-base="{{ url('/qr/templates') }}">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-semibold text-slate-900">Design templates</h3>
+                    <h3 class="text-sm font-semibold text-slate-900">{{ __('Design templates') }}</h3>
                     <button type="button" id="qr-save-template" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 transition hover:text-brand-700">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
-                        Save current design
+                        {{ __('Save current design') }}
                     </button>
                 </div>
                 <div id="qr-templates" class="mt-3 flex flex-wrap gap-2">
@@ -77,11 +82,11 @@
                         <span class="group relative inline-flex">
                             <button type="button" data-template-design='@json($tpl->design)'
                                     class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-400 hover:bg-brand-50">{{ $tpl->name }}</button>
-                            <button type="button" data-template-delete="{{ $tpl->id }}" title="Delete template"
+                            <button type="button" data-template-delete="{{ $tpl->id }}" title="{{ __('Delete template') }}"
                                     class="absolute -right-1.5 -top-1.5 hidden h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[11px] leading-none text-white group-hover:flex">&times;</button>
                         </span>
                     @empty
-                        <p class="text-sm text-slate-400" data-templates-empty>No saved templates yet. Style a code, then choose "Save current design".</p>
+                        <p class="text-sm text-slate-400" data-templates-empty>{{ __('No saved templates yet. Style a code, then choose "Save current design".') }}</p>
                     @endforelse
                 </div>
             </div>
@@ -89,13 +94,13 @@
             {{-- Content type --}}
             @if ($boundLink)
                 <div class="lf-card p-5">
-                    <span class="lf-label">Destination</span>
-                    <p class="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">This QR encodes <span class="font-mono">{{ $boundUrl }}</span> and every scan is tracked on the link.</p>
+                    <span class="lf-label">{{ __('Destination') }}</span>
+                    <p class="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">{{ __('This QR encodes :url and every scan is tracked on the link.', ['url' => $boundUrl]) }}</p>
                     <div data-fields="link" class="hidden"><input data-field="url" type="hidden" value="{{ $boundUrl }}"></div>
                 </div>
             @else
             <div class="lf-card p-5">
-                <span class="lf-label">Content type</span>
+                <span class="lf-label">{{ __('Content type') }}</span>
                 <div class="flex flex-wrap gap-2">
                     @foreach ($types as $key => $label)
                         <button type="button" data-type-btn="{{ $key }}" aria-pressed="{{ $type === $key ? 'true' : 'false' }}"
@@ -113,40 +118,40 @@
                     </div>
                     {{-- Text --}}
                     <div data-fields="text" @class(['hidden' => $type !== 'text'])>
-                        <textarea data-field="text" rows="3" class="lf-input" placeholder="Any text">{{ $val('text') }}</textarea>
+                        <textarea data-field="text" rows="3" class="lf-input" placeholder="{{ __('Any text') }}">{{ $val('text') }}</textarea>
                     </div>
                     {{-- WiFi --}}
                     <div data-fields="wifi" @class(['grid gap-3 sm:grid-cols-2', 'hidden' => $type !== 'wifi'])>
-                        <input data-field="ssid" class="lf-input" placeholder="Network name (SSID)" value="{{ $val('ssid') }}">
-                        <input data-field="password" class="lf-input" placeholder="Password" value="{{ $val('password') }}">
+                        <input data-field="ssid" class="lf-input" placeholder="{{ __('Network name (SSID)') }}" value="{{ $val('ssid') }}">
+                        <input data-field="password" class="lf-input" placeholder="{{ __('Password') }}" value="{{ $val('password') }}">
                         <select data-field="encryption" class="lf-input">
                             @foreach (['WPA' => 'WPA/WPA2', 'WEP' => 'WEP', 'nopass' => 'No password'] as $k => $l)
-                                <option value="{{ $k }}" @selected(($data['encryption'] ?? 'WPA') === $k)>{{ $l }}</option>
+                                <option value="{{ $k }}" @selected(($data['encryption'] ?? 'WPA') === $k)>{{ __($l) }}</option>
                             @endforeach
                         </select>
-                        <label class="flex items-center gap-2 text-sm text-slate-600"><input data-field="hidden" type="checkbox" @checked($data['hidden'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Hidden network</label>
+                        <label class="flex items-center gap-2 text-sm text-slate-600"><input data-field="hidden" type="checkbox" @checked($data['hidden'] ?? false) class="h-4 w-4 rounded border-slate-300 text-brand-600"> {{ __('Hidden network') }}</label>
                     </div>
                     {{-- vCard --}}
                     <div data-fields="vcard" @class(['grid gap-3 sm:grid-cols-2', 'hidden' => $type !== 'vcard'])>
-                        <input data-field="first_name" class="lf-input" placeholder="First name" value="{{ $val('first_name') }}">
-                        <input data-field="last_name" class="lf-input" placeholder="Last name" value="{{ $val('last_name') }}">
+                        <input data-field="first_name" class="lf-input" placeholder="{{ __('First name') }}" value="{{ $val('first_name') }}">
+                        <input data-field="last_name" class="lf-input" placeholder="{{ __('Last name') }}" value="{{ $val('last_name') }}">
                         <input data-field="phone" class="lf-input" placeholder="Phone" value="{{ $val('phone') }}">
                         <input data-field="email" class="lf-input" placeholder="Email" value="{{ $val('email') }}">
-                        <input data-field="org" class="lf-input" placeholder="Company" value="{{ $val('org') }}">
-                        <input data-field="title" class="lf-input" placeholder="Job title" value="{{ $val('title') }}">
-                        <input data-field="website" class="lf-input sm:col-span-2" placeholder="Website" value="{{ $val('website') }}">
-                        <input data-field="address" class="lf-input sm:col-span-2" placeholder="Address" value="{{ $val('address') }}">
+                        <input data-field="org" class="lf-input" placeholder="{{ __('Company') }}" value="{{ $val('org') }}">
+                        <input data-field="title" class="lf-input" placeholder="{{ __('Job title') }}" value="{{ $val('title') }}">
+                        <input data-field="website" class="lf-input sm:col-span-2" placeholder="{{ __('Website') }}" value="{{ $val('website') }}">
+                        <input data-field="address" class="lf-input sm:col-span-2" placeholder="{{ __('Address') }}" value="{{ $val('address') }}">
                     </div>
                     {{-- Email --}}
                     <div data-fields="email" @class(['space-y-3', 'hidden' => $type !== 'email'])>
-                        <input data-field="email" type="email" class="lf-input" placeholder="Recipient email" value="{{ $val('email') }}">
-                        <input data-field="subject" class="lf-input" placeholder="Subject" value="{{ $val('subject') }}">
-                        <textarea data-field="body" rows="2" class="lf-input" placeholder="Message">{{ $val('body') }}</textarea>
+                        <input data-field="email" type="email" class="lf-input" placeholder="{{ __('Recipient email') }}" value="{{ $val('email') }}">
+                        <input data-field="subject" class="lf-input" placeholder="{{ __('Subject') }}" value="{{ $val('subject') }}">
+                        <textarea data-field="body" rows="2" class="lf-input" placeholder="{{ __('Message') }}">{{ $val('body') }}</textarea>
                     </div>
                     {{-- SMS --}}
                     <div data-fields="sms" @class(['space-y-3', 'hidden' => $type !== 'sms'])>
                         <input data-field="phone" class="lf-input" placeholder="Phone number" value="{{ $val('phone') }}">
-                        <textarea data-field="message" rows="2" class="lf-input" placeholder="Message">{{ $val('message') }}</textarea>
+                        <textarea data-field="message" rows="2" class="lf-input" placeholder="{{ __('Message') }}">{{ $val('message') }}</textarea>
                     </div>
                     {{-- Phone --}}
                     <div data-fields="phone" @class(['hidden' => $type !== 'phone'])>
@@ -155,29 +160,29 @@
                     {{-- WhatsApp --}}
                     <div data-fields="whatsapp" @class(['space-y-3', 'hidden' => $type !== 'whatsapp'])>
                         <input data-field="phone" class="lf-input" placeholder="Phone (with country code)" value="{{ $val('phone') }}">
-                        <textarea data-field="message" rows="2" class="lf-input" placeholder="Pre-filled message">{{ $val('message') }}</textarea>
+                        <textarea data-field="message" rows="2" class="lf-input" placeholder="{{ __('Pre-filled message') }}">{{ $val('message') }}</textarea>
                     </div>
                     {{-- Event --}}
                     <div data-fields="event" @class(['grid gap-3 sm:grid-cols-2', 'hidden' => $type !== 'event'])>
-                        <input data-field="summary" class="lf-input sm:col-span-2" placeholder="Event title" value="{{ $val('summary') }}">
-                        <input data-field="location" class="lf-input sm:col-span-2" placeholder="Location" value="{{ $val('location') }}">
-                        <label class="text-xs text-slate-500">Starts<input data-field="start" type="datetime-local" class="lf-input" value="{{ $val('start') }}"></label>
-                        <label class="text-xs text-slate-500">Ends<input data-field="end" type="datetime-local" class="lf-input" value="{{ $val('end') }}"></label>
+                        <input data-field="summary" class="lf-input sm:col-span-2" placeholder="{{ __('Event title') }}" value="{{ $val('summary') }}">
+                        <input data-field="location" class="lf-input sm:col-span-2" placeholder="{{ __('Location') }}" value="{{ $val('location') }}">
+                        <label class="text-xs text-slate-500">{{ __('Starts') }}<input data-field="start" type="datetime-local" class="lf-input" value="{{ $val('start') }}"></label>
+                        <label class="text-xs text-slate-500">{{ __('Ends') }}<input data-field="end" type="datetime-local" class="lf-input" value="{{ $val('end') }}"></label>
                     </div>
                     {{-- Location --}}
                     <div data-fields="geo" @class(['grid gap-3 sm:grid-cols-2', 'hidden' => $type !== 'geo'])>
-                        <input data-field="lat" class="lf-input" placeholder="Latitude" value="{{ $val('lat') }}">
-                        <input data-field="lng" class="lf-input" placeholder="Longitude" value="{{ $val('lng') }}">
+                        <input data-field="lat" class="lf-input" placeholder="{{ __('Latitude') }}" value="{{ $val('lat') }}">
+                        <input data-field="lng" class="lf-input" placeholder="{{ __('Longitude') }}" value="{{ $val('lng') }}">
                     </div>
                     {{-- Crypto --}}
                     <div data-fields="crypto" @class(['grid gap-3 sm:grid-cols-2', 'hidden' => $type !== 'crypto'])>
                         <select data-field="coin" class="lf-input">
                             @foreach (['bitcoin' => 'Bitcoin', 'ethereum' => 'Ethereum', 'litecoin' => 'Litecoin'] as $k => $l)
-                                <option value="{{ $k }}" @selected(($data['coin'] ?? 'bitcoin') === $k)>{{ $l }}</option>
+                                <option value="{{ $k }}" @selected(($data['coin'] ?? 'bitcoin') === $k)>{{ __($l) }}</option>
                             @endforeach
                         </select>
                         <input data-field="amount" class="lf-input" placeholder="Amount (optional)" value="{{ $val('amount') }}">
-                        <input data-field="address" class="lf-input sm:col-span-2" placeholder="Wallet address" value="{{ $val('address') }}">
+                        <input data-field="address" class="lf-input sm:col-span-2" placeholder="{{ __('Wallet address') }}" value="{{ $val('address') }}">
                     </div>
                 </div>
             </div>
@@ -187,26 +192,26 @@
             <div class="lf-card divide-y divide-slate-100">
                 {{-- Shape --}}
                 <div class="p-5">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-900">Shape</h3>
+                    <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Shape') }}</h3>
                     <div class="grid gap-3 sm:grid-cols-3">
                         <label class="text-xs text-slate-500">Body
                             <select id="qr-dots" class="lf-input mt-1">
                                 @foreach (['square' => 'Square', 'dots' => 'Dots', 'rounded' => 'Rounded', 'extra-rounded' => 'Extra rounded', 'classy' => 'Classy', 'classy-rounded' => 'Classy rounded'] as $k => $l)
-                                    <option value="{{ $k }}" @selected($dz('dotsType', 'square') === $k)>{{ $l }}</option>
+                                    <option value="{{ $k }}" @selected($dz('dotsType', 'square') === $k)>{{ __($l) }}</option>
                                 @endforeach
                             </select>
                         </label>
                         <label class="text-xs text-slate-500">Eye frame
                             <select id="qr-eyeframe" class="lf-input mt-1">
                                 @foreach (['square' => 'Square', 'dot' => 'Rounded', 'extra-rounded' => 'Extra rounded'] as $k => $l)
-                                    <option value="{{ $k }}" @selected($dz('eyeFrameType', 'square') === $k)>{{ $l }}</option>
+                                    <option value="{{ $k }}" @selected($dz('eyeFrameType', 'square') === $k)>{{ __($l) }}</option>
                                 @endforeach
                             </select>
                         </label>
                         <label class="text-xs text-slate-500">Eye ball
                             <select id="qr-eyeball" class="lf-input mt-1">
                                 @foreach (['square' => 'Square', 'dot' => 'Dot'] as $k => $l)
-                                    <option value="{{ $k }}" @selected($dz('eyeBallType', 'square') === $k)>{{ $l }}</option>
+                                    <option value="{{ $k }}" @selected($dz('eyeBallType', 'square') === $k)>{{ __($l) }}</option>
                                 @endforeach
                             </select>
                         </label>
@@ -215,22 +220,22 @@
 
                 {{-- Colors --}}
                 <div class="p-5">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-900">Colors</h3>
+                    <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Colors') }}</h3>
                     <label class="flex items-center gap-2 text-sm text-slate-600">
                         <input type="checkbox" id="qr-gradient" @checked($dz('gradient', false)) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Use gradient
                     </label>
                     <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label class="text-xs text-slate-500">Foreground <input type="color" id="qr-fg" value="{{ $dz('fg', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                        <label class="text-xs text-slate-500">Background <input type="color" id="qr-bg" value="{{ $dz('bg', '#ffffff') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                        <label class="text-xs text-slate-500">Gradient start <input type="color" id="qr-grad-start" value="{{ $dz('gradStart', '#10b981') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                        <label class="text-xs text-slate-500">Gradient stop <input type="color" id="qr-grad-stop" value="{{ $dz('gradStop', '#0f766e') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <label class="text-xs text-slate-500">{{ __('Foreground') }} <input type="color" id="qr-fg" value="{{ $dz('fg', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <label class="text-xs text-slate-500">{{ __('Background') }} <input type="color" id="qr-bg" value="{{ $dz('bg', '#ffffff') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <label class="text-xs text-slate-500">{{ __('Gradient start') }} <input type="color" id="qr-grad-start" value="{{ $dz('gradStart', '#10b981') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <label class="text-xs text-slate-500">{{ __('Gradient stop') }} <input type="color" id="qr-grad-stop" value="{{ $dz('gradStop', '#0f766e') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                         <label class="text-xs text-slate-500">Gradient type
                             <select id="qr-grad-type" class="lf-input mt-1">
-                                <option value="linear" @selected($dz('gradType', 'linear') === 'linear')>Linear</option>
-                                <option value="radial" @selected($dz('gradType', 'linear') === 'radial')>Radial</option>
+                                <option value="linear" @selected($dz('gradType', 'linear') === 'linear')>{{ __('Linear') }}</option>
+                                <option value="radial" @selected($dz('gradType', 'linear') === 'radial')>{{ __('Radial') }}</option>
                             </select>
                         </label>
-                        <label class="text-xs text-slate-500">Gradient angle <input type="range" id="qr-grad-rotation" min="0" max="360" value="{{ $dz('gradRotation', 0) }}" class="mt-3 block w-full"></label>
+                        <label class="text-xs text-slate-500">{{ __('Gradient angle') }} <input type="range" id="qr-grad-rotation" min="0" max="360" value="{{ $dz('gradRotation', 0) }}" class="mt-3 block w-full"></label>
                     </div>
                     <label class="mt-3 flex items-center gap-2 text-sm text-slate-600">
                         <input type="checkbox" id="qr-transparent" @checked($dz('transparent', false)) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Transparent background
@@ -239,19 +244,19 @@
                         <input type="checkbox" id="qr-eye-custom" @checked($dz('eyeCustom', false)) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Custom eye colors
                     </label>
                     <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label class="text-xs text-slate-500">Eye frame <input type="color" id="qr-eyeframe-color" value="{{ $dz('eyeFrameColor', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                        <label class="text-xs text-slate-500">Eye ball <input type="color" id="qr-eyeball-color" value="{{ $dz('eyeBallColor', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <label class="text-xs text-slate-500">{{ __('Eye frame') }} <input type="color" id="qr-eyeframe-color" value="{{ $dz('eyeFrameColor', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                        <label class="text-xs text-slate-500">{{ __('Eye ball') }} <input type="color" id="qr-eyeball-color" value="{{ $dz('eyeBallColor', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                     </div>
                 </div>
 
                 {{-- Frame + CTA --}}
                 <div class="p-5">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-900">Frame &amp; call to action</h3>
+                    <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Frame & call to action') }}</h3>
                     <div class="grid gap-3 sm:grid-cols-2">
                         <label class="text-xs text-slate-500">Frame
                             <select id="qr-frame" class="lf-input mt-1">
                                 @foreach (['none' => 'None', 'bottom' => 'Label (bottom)', 'top' => 'Label (top)', 'box' => 'Bordered box', 'phone' => 'Phone mockup', 'badge' => 'Badge'] as $k => $l)
-                                    <option value="{{ $k }}" @selected($dz('frameType', 'none') === $k)>{{ $l }}</option>
+                                    <option value="{{ $k }}" @selected($dz('frameType', 'none') === $k)>{{ __($l) }}</option>
                                 @endforeach
                             </select>
                         </label>
@@ -261,21 +266,21 @@
                         <label class="text-xs text-slate-500">Font
                             <select id="qr-frame-font" class="lf-input mt-1">
                                 @foreach (['sans' => 'Sans serif', 'serif' => 'Serif', 'mono' => 'Monospace'] as $k => $l)
-                                    <option value="{{ $k }}" @selected($dz('frameFont', 'sans') === $k)>{{ $l }}</option>
+                                    <option value="{{ $k }}" @selected($dz('frameFont', 'sans') === $k)>{{ __($l) }}</option>
                                 @endforeach
                             </select>
                         </label>
                         <div class="grid grid-cols-2 gap-3">
-                            <label class="text-xs text-slate-500">Frame color <input type="color" id="qr-frame-color" value="{{ $dz('frameColor', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
-                            <label class="text-xs text-slate-500">Text color <input type="color" id="qr-text-color" value="{{ $dz('textColor', '#ffffff') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Frame color') }} <input type="color" id="qr-frame-color" value="{{ $dz('frameColor', '#0f172a') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
+                            <label class="text-xs text-slate-500">{{ __('Text color') }} <input type="color" id="qr-text-color" value="{{ $dz('textColor', '#ffffff') }}" class="mt-1 block h-9 w-full rounded-lg border border-slate-200"></label>
                         </div>
                     </div>
                 </div>
 
                 {{-- Logo --}}
                 <div class="p-5">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-900">Logo</h3>
-                    <p class="mb-2 text-xs text-slate-500">Quick logos</p>
+                    <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Logo') }}</h3>
+                    <p class="mb-2 text-xs text-slate-500">{{ __('Quick logos') }}</p>
                     <div class="mb-4 flex flex-wrap gap-2">
                         @foreach (['instagram', 'facebook', 'youtube', 'x', 'tiktok', 'whatsapp', 'spotify', 'github'] as $slug)
                             <button type="button" data-logo-preset="{{ $slug }}" title="{{ ucfirst($slug) }}"
@@ -283,49 +288,49 @@
                                 <img src="{{ asset('vendor/social/'.$slug.'.svg') }}" alt="{{ $slug }}" class="h-full w-full">
                             </button>
                         @endforeach
-                        <button type="button" data-logo-preset="" class="flex h-9 items-center rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-500 transition hover:bg-slate-50">None</button>
+                        <button type="button" data-logo-preset="" class="flex h-9 items-center rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-500 transition hover:bg-slate-50">{{ __('None') }}</button>
                     </div>
                     <input type="file" id="qr-logo-file" accept="image/*" class="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand-700">
                     <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label class="text-xs text-slate-500">Logo size <input type="range" id="qr-logo-size" min="0.1" max="0.5" step="0.05" value="{{ $dz('logoSize', 0.3) }}" class="mt-2 block w-full"></label>
-                        <label class="text-xs text-slate-500">Logo margin <input type="range" id="qr-logo-margin" min="0" max="20" value="{{ $dz('logoMargin', 6) }}" class="mt-2 block w-full"></label>
+                        <label class="text-xs text-slate-500">{{ __('Logo size') }} <input type="range" id="qr-logo-size" min="0.1" max="0.5" step="0.05" value="{{ $dz('logoSize', 0.3) }}" class="mt-2 block w-full"></label>
+                        <label class="text-xs text-slate-500">{{ __('Logo margin') }} <input type="range" id="qr-logo-margin" min="0" max="20" value="{{ $dz('logoMargin', 6) }}" class="mt-2 block w-full"></label>
                     </div>
                     <label class="mt-2 flex items-center gap-2 text-sm text-slate-600">
                         <input type="checkbox" id="qr-hidebg" @checked($dz('hideBgDots', true)) class="h-4 w-4 rounded border-slate-300 text-brand-600"> Clear dots behind logo
                     </label>
-                    <button type="button" id="qr-logo-clear" class="mt-3 text-sm font-medium text-slate-500 hover:text-red-600">Remove logo</button>
+                    <button type="button" id="qr-logo-clear" class="mt-3 text-sm font-medium text-slate-500 hover:text-red-600">{{ __('Remove logo') }}</button>
                 </div>
 
                 {{-- Advanced --}}
                 <div class="p-5">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-900">Advanced</h3>
+                    <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ __('Advanced') }}</h3>
                     <div class="grid gap-3 sm:grid-cols-2">
                         <label class="text-xs text-slate-500">Error correction
                             <select id="qr-ecc" class="lf-input mt-1">
                                 @foreach (['L' => 'Low (7%)', 'M' => 'Medium (15%)', 'Q' => 'Quartile (25%)', 'H' => 'High (30%)'] as $k => $l)
-                                    <option value="{{ $k }}" @selected($dz('ecc', 'Q') === $k)>{{ $l }}</option>
+                                    <option value="{{ $k }}" @selected($dz('ecc', 'Q') === $k)>{{ __($l) }}</option>
                                 @endforeach
                             </select>
                         </label>
-                        <label class="text-xs text-slate-500">Quiet zone <input type="range" id="qr-margin" min="0" max="40" value="{{ $dz('margin', 8) }}" class="mt-3 block w-full"></label>
+                        <label class="text-xs text-slate-500">{{ __('Quiet zone') }} <input type="range" id="qr-margin" min="0" max="40" value="{{ $dz('margin', 8) }}" class="mt-3 block w-full"></label>
                     </div>
-                    <p class="mt-3 text-xs text-slate-400">Using a logo or fancy shapes? Raise error correction to keep the code scannable, and test before sharing.</p>
+                    <p class="mt-3 text-xs text-slate-400">{{ __('Using a logo or fancy shapes? Raise error correction to keep the code scannable, and test before sharing.') }}</p>
                 </div>
             </div>
 
             <div class="flex items-center justify-end gap-3">
-                <a href="{{ route('qr.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-700">Cancel</a>
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ $qr ? 'Save changes' : 'Save QR code' }}</button>
+                <a href="{{ route('qr.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-700">{{ __('Cancel') }}</a>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{{ $qr ? __('Save changes') : __('Save QR code') }}</button>
             </div>
         </form>
 
         {{-- ============ PREVIEW (right) ============ --}}
         <div class="lg:sticky lg:top-6 lg:self-start">
             <div class="lf-card p-6">
-                <h3 class="text-sm font-semibold text-slate-900">Live preview</h3>
+                <h3 class="text-sm font-semibold text-slate-900">{{ __('Live preview') }}</h3>
                 <div id="qr-preview" class="mt-4 flex items-center justify-center rounded-xl bg-[length:16px_16px] p-4"
                      style="background-image:linear-gradient(45deg,#f1f5f9 25%,transparent 25%),linear-gradient(-45deg,#f1f5f9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f5f9 75%),linear-gradient(-45deg,transparent 75%,#f1f5f9 75%);background-position:0 0,0 8px,8px -8px,-8px 0"></div>
-                <p class="mt-4 text-xs font-medium text-slate-500">Download</p>
+                <p class="mt-4 text-xs font-medium text-slate-500">{{ __('Download') }}</p>
                 <div class="mt-2 grid grid-cols-3 gap-2">
                     @foreach (['png' => 'PNG', 'svg' => 'SVG', 'jpeg' => 'JPG', 'webp' => 'WebP', 'pdf' => 'PDF'] as $ext => $lbl)
                         <button type="button" data-export="{{ $ext }}" class="rounded-lg border border-slate-200 px-2 py-2 text-xs font-semibold text-slate-600 transition hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700">{{ $lbl }}</button>
